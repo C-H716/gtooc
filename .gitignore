@@ -1,0 +1,9 @@
+/.gradle/
+/.idea/
+/.planning/
+/build/
+/run/
+/docs/
+*.iml
+*.log
+hs_err_pid*.txt

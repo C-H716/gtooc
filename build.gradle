@@ -1,0 +1,91 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.util.Locale
+
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.141'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def dev33GameDirectory = file(providers.gradleProperty('gtoDev33GameDirectory').get())
+def dev33ModsDirectory = new File(dev33GameDirectory, 'mods')
+def dev33AliasDirectory = layout.buildDirectory.dir('moddev/dev33-aliases').get().asFile
+def dev33RunDirectory = layout.projectDirectory.dir('run/dev33').asFile
+
+if (!dev33ModsDirectory.isDirectory()) {
+    throw new GradleException('GTO dev33 mods directory does not exist: ' + dev33ModsDirectory)
+}
+
+def dev33ModJars = dev33ModsDirectory.listFiles()?.findAll {
+    it.isFile() && it.name.toLowerCase(Locale.ROOT).endsWith('.jar')
+}?.sort { it.name } ?: []
+
+def dev33MappedModTargetNames = [
+        'alltheleaks-1.1.6-1.20.1-forge.jar',
+        'leanobject-1.20-26.11.1-forge.jar',
+        'moremorelang-1.0.5.jar',
+        'modernui-forge-1.20.1-3.12.0.1-universal.jar',
+        'patchouli-1.20.1-85-forge.jar',
+        'gtocore-forge-1.20.1-26.11.10.jar',
+        'gtceu-1.20.1-forge-1.20.1-26.11.26.jar',
+        'gtoutils-forge-1.20.1-26.11.7.jar',
+        'datasynclib-forge-1.20.1-26.11.2.jar',
+        'ldlib-forge-1.20.1-1.0.52.a.jar',
+        'appliedenergistics2-forge-1.20.1-15.2611.17.jar',
+        'curios-forge-5.14.1+1.20.1.jar'
+].collect { it.toLowerCase(Locale.ROOT) } as Set
+
+def dev33MappedModJars = dev33ModJars.findAll {
+    dev33MappedModTargetNames.contains(it.name.toLowerCase(Locale.ROOT))
+}
+def missingMappedModNames = dev33MappedModTargetNames - dev33MappedModJars.collect { it.name.toLowerCase(Locale.ROOT) }
+if (!missingMappedModNames.empty) {
+    throw new GradleException('Required GTO dev33 mapped mod JARs are missing: ' + missingMappedModNames)
+}
+
+Files.createDirectories(dev33AliasDirectory.toPath())
+
+legacyForge {
+    version = project.minecraft_version + '-' + project.forge_version
+    parchment {
+        minecraftVersion = project.parchment_minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
+    runs {
+        client {
+            client()
+            gameDirectory.set(dev33RunDirectory)
+        }
+    }
+    mods {
+        gtooc { sourceSet sourceSets.main }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            flatDir { dirs dev33AliasDirectory }
+        }
+        filter { includeGroup 'dev33' }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.parchmentmc.org' }
+}
+
+dev33MappedModJars.each { jar ->
+    def digest = MessageDigest.getInstance('SHA-256').digest(jar.name.getBytes(StandardCharsets.UTF_8))
+    def artifact = 'dev33mod-' + digest[0..7].collect { String.format('%02x', it & 0xff) }.join()
+    def aliasJar = new File(dev33AliasDirectory, artifact + '-1.jar')
+    Files.copy(jar.toPath(), aliasJar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    dependencies.add('modCompileOnly', 'dev33:' + artifact + ':1')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
