@@ -1,9 +1,12 @@
 package com.gtooc;
 
+import com.gtooc.common.data.GTOOCMachines;
+import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -15,10 +18,18 @@ public final class GtoocMod {
 
     public GtoocMod() {
         modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        GTOOCMachines.registerEventListeners(modEventBus);
+        modEventBus.addListener(this::onLoadComplete);
+        AdaptiveHatchLink.registerInteractions();
     }
 
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MOD_ID, path);
+    }
+
+    private void onLoadComplete(FMLLoadCompleteEvent event) {
+        GTOOCMachines.verifyRegistration();
+        LOGGER.info("Registered the adaptive hatch terminal and all four adaptive hatches");
     }
 
     public IEventBus getModEventBus() {

@@ -1,0 +1,119 @@
+package com.gtooc.common.data;
+
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.item.MetaMachineItem;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gtocore.common.data.GTOMachines;
+import com.gtooc.GtoocMod;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+public enum AdaptiveHatchKind {
+    PARALLEL("parallel", "Adaptive Parallel Hatch", hatchFront("gtceu", "parallel_hatch"), 64, 0),
+    OVERCLOCK("overclock", "Adaptive Overclock Hatch",
+            hatchFront("gtocore", "overclock_hatch/overclock_hatch_mk7"), 16, 2),
+    THREAD("thread", "Adaptive Thread Hatch",
+            hatchFront("gtocore", "thread_hatch/thread_hatch_mk7"), 16, 1),
+    ACCELERATE("accelerate", "Adaptive Acceleration Hatch",
+            hatchFront("gtocore", "accelerate_hatch/accelerate_hatch_mk14"), 16, 100);
+
+    private final String name;
+    private final String displayName;
+    private final ResourceLocation front;
+    private final int templateCount;
+    private final int fallback;
+    private PartAbility ability;
+    private MachineDefinition definition;
+
+    AdaptiveHatchKind(String name, String displayName, ResourceLocation front, int templateCount, int fallback) {
+        this.name = name;
+        this.displayName = displayName;
+        this.front = front;
+        this.templateCount = templateCount;
+        this.fallback = fallback;
+    }
+
+    public String id() {
+        return "adaptive_" + name + "_hatch";
+    }
+
+    public PartAbility resolveAbility() {
+        if (this == PARALLEL) return PartAbility.PARALLEL_HATCH;
+        String key = "gtocore.part_ability." + name + "_hatch";
+        return PartAbility.getAll().stream()
+                .filter(candidate -> candidate.getTranslationKey().equals(key))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Missing dev33 part ability " + key));
+    }
+
+    public int templateTier(ItemStack stack) {
+        if (!(stack.getItem() instanceof MetaMachineItem item)) return -1;
+        MachineDefinition candidate = item.getDefinition();
+        if (GtoocMod.MOD_ID.equals(candidate.getId().getNamespace())
+                || !ability.isApplicable(candidate.get())) return -1;
+        return candidate.getTier();
+    }
+
+    public long value(ItemStack template, int tier) {
+        if (tier < 0 || template.getCount() < templateCount) return fallback;
+        return switch (this) {
+            case PARALLEL -> template.is(GTOMachines.INFINITE_PARALLEL_HATCH.asItem())
+                    || template.getItem() instanceof MetaMachineItem item
+                    && item.getDefinition().getId().getPath().equals("super_parallel_hatch")
+                    ? Integer.MAX_VALUE : 64L << Math.clamp(tier - GTValues.IV, 0, GTValues.MAX - GTValues.IV);
+            case OVERCLOCK -> Math.clamp(tier - GTValues.LuV, 2, GTValues.MAX - GTValues.LuV);
+            case THREAD -> 1L << Math.clamp(tier - GTValues.LuV, 0, GTValues.MAX - GTValues.LuV);
+            case ACCELERATE -> 52 - 2L * Math.clamp(tier, GTValues.ULV, GTValues.MAX);
+        };
+    }
+
+    public String labelKey() {
+        return "gtooc.adaptive_hatch." + name;
+    }
+
+    public Component label() {
+        return Component.translatable(labelKey());
+    }
+
+    public String displayName() {
+        return displayName;
+    }
+
+    public String kindName() {
+        return name;
+    }
+
+    public ResourceLocation front() {
+        return front;
+    }
+
+    public int templateCount() {
+        return templateCount;
+    }
+
+    public int fallback() {
+        return fallback;
+    }
+
+    public PartAbility ability() {
+        return ability;
+    }
+
+    public MachineDefinition definition() {
+        return definition;
+    }
+
+    void setAbility(PartAbility ability) {
+        this.ability = ability;
+    }
+
+    void setDefinition(MachineDefinition definition) {
+        this.definition = definition;
+    }
+
+    private static ResourceLocation hatchFront(String namespace, String path) {
+        return new ResourceLocation(namespace, "block/machines/" + path);
+    }
+}

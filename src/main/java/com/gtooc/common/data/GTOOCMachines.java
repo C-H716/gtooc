@@ -1,0 +1,126 @@
+package com.gtooc.common.data;
+
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
+import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.gui.GuiTextures;
+import com.gregtechceu.gtceu.api.gui.editor.EditableMachineUI;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
+import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
+import com.gtocore.common.data.GTOMachines;
+import com.gtooc.GtoocMod;
+import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
+import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
+import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
+import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
+import com.gtooc.common.machine.trait.AdaptiveHatchLink;
+import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
+import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+import java.util.function.Function;
+
+public final class GTOOCMachines {
+    private static final GTRegistrate REGISTRATE = GTRegistrate.create(GtoocMod.MOD_ID);
+    private static MachineDefinition terminal;
+
+    private GTOOCMachines() {}
+
+    public static void registerEventListeners(IEventBus bus) {
+        REGISTRATE.registerEventListeners(bus);
+        AdaptiveHatchLinkItem.ITEMS.register(bus);
+        bus.addListener(GTOOCMachines::addToCreativeTab);
+    }
+
+    public static synchronized void register() {
+        if (terminal != null) return;
+        terminal = REGISTRATE.machine("adaptive_hatch_terminal", AdaptiveHatchTerminalMachine::new)
+                .langValue("Adaptive Hatch Terminal")
+                .tier(GTValues.IV)
+                .rotationState(RotationState.ALL)
+                .renderer(() -> new WorkableTieredHullMachineRenderer(GTValues.MAX,
+                        hatchFront("gtmthings", "wireless_energy_monitor")))
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal"));
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal_link",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription()));
+                })
+                .register();
+        register(AdaptiveHatchKind.PARALLEL, AdaptiveParallelHatchMachine::new);
+        register(AdaptiveHatchKind.OVERCLOCK, nativeFactory(GTOMachines.OVERCLOCK_HATCH));
+        register(AdaptiveHatchKind.THREAD, nativeFactory(GTOMachines.THREAD_HATCH));
+        register(AdaptiveHatchKind.ACCELERATE, AdaptiveAccelerationHatchMachine::new);
+    }
+
+    private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
+            MachineDefinition[] definitions) {
+        // 原生部件类型用于跨配方控制器的扫描。使用最高等级的工厂以覆盖终端的完整模板范围。
+        MachineDefinition definition = definitions[GTValues.MAX];
+        return holder -> (MultiblockPartMachine) definition.createMetaMachine(holder);
+    }
+
+    private static void register(AdaptiveHatchKind kind,
+                                 Function<MetaMachineBlockEntity, MultiblockPartMachine> factory) {
+        kind.setAbility(kind.resolveAbility());
+        kind.setDefinition(REGISTRATE.machine(kind.id(), holder -> {
+                    MultiblockPartMachine machine = factory.apply(holder);
+                    new AdaptiveHatchLink(machine, kind);
+                    return machine;
+                })
+                .langValue(kind.displayName())
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.MAX)
+                .canMultiShared(false)
+                .abilities(kind.ability())
+                .editableUI(new EditableMachineUI(kind.id(), GtoocMod.id(kind.id()),
+                        () -> new WidgetGroup(0, 0, 176, 25), GTOOCMachines::attachLinkPanel))
+                .renderer(() -> new AdaptiveHatchRenderer(kind.front()))
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.link",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription()));
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch." + kind.kindName()));
+                })
+                .register());
+    }
+
+    private static ResourceLocation hatchFront(String namespace, String path) {
+        return new ResourceLocation(namespace, "block/machines/" + path);
+    }
+
+    private static void attachLinkPanel(WidgetGroup group, MetaMachine machine) {
+        group.setBackground(GuiTextures.BACKGROUND);
+        AdaptiveHatchLink link = AdaptiveHatchLink.find(machine);
+        if (link != null) {
+            group.addWidget(new ComponentPanelWidget(6, 8, lines -> lines.add(link.status())));
+        }
+    }
+
+    private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (terminal == null || event.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+        event.accept(terminal.asStack());
+        for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) event.accept(kind.definition().asStack());
+        event.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
+    }
+    public static MachineDefinition terminalDefinition() {
+        return terminal;
+    }
+
+    public static void verifyRegistration() {
+        if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
+            throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");
+        }
+        for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
+            if (kind.definition() == null || !kind.ability().isApplicable(kind.definition().get())) {
+                throw new IllegalStateException("Adaptive hatch failed to register its ability: " + kind.id());
+            }
+        }
+    }
+}
