@@ -3,6 +3,7 @@ package com.gtooc.common.data;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.item.pattern.PatternGeneratorItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -28,16 +29,17 @@ public final class GTOOCCreativeModeTabs {
 
     private static void addItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         MachineDefinition terminal = GTOOCMachines.terminalDefinition();
-        if (terminal == null) return;
-
-        output.accept(terminal.asStack());
-        for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
-            output.accept(kind.definition().asStack());
+        if (terminal != null) {
+            output.accept(terminal.asStack());
+            for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
+                output.accept(kind.definition().asStack());
+            }
         }
         output.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
         MachineDefinition circuitEncoder = GTOOCMachines.circuitEncoderDefinition();
         if (circuitEncoder != null) {
             output.accept(circuitEncoder.asStack());
         }
+        output.accept(PatternGeneratorItem.ITEM.get());
     }
 }

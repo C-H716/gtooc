@@ -40,6 +40,20 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.gtooc]]
+modId="ae2"
+mandatory=true
+versionRange="[15.2611.17,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.gtooc]]
+modId="ldlib"
+mandatory=true
+versionRange="[1.0.52.a,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.gtooc]]
 modId="curios"
 mandatory=false
 versionRange="[5.14.1,)"

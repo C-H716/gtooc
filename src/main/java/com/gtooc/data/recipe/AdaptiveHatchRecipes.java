@@ -1,5 +1,6 @@
 package com.gtooc.data.recipe;
 
+import appeng.core.definitions.AEParts;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
@@ -17,6 +18,7 @@ import com.gtocore.common.data.GTOMachines;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.AdaptiveHatchKind;
 import com.gtooc.common.data.GTOOCMachines;
+import com.gtooc.common.item.pattern.PatternGeneratorItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -28,6 +30,7 @@ import java.util.function.BiPredicate;
 public final class AdaptiveHatchRecipes {
     private static volatile List<GTRecipeDefinition> adaptiveRecipes = List.of();
     private static GTRecipeDefinition circuitEncoderRecipe;
+    private static GTRecipeDefinition patternGeneratorRecipe;
 
     private AdaptiveHatchRecipes() {}
 
@@ -59,6 +62,10 @@ public final class AdaptiveHatchRecipes {
             circuitEncoderRecipe = registerCircuitEncoder();
         }
         type.recipes.putIfAbsent(circuitEncoderRecipe.id, circuitEncoderRecipe);
+        if (patternGeneratorRecipe == null) {
+            patternGeneratorRecipe = registerPatternGenerator();
+        }
+        type.recipes.putIfAbsent(patternGeneratorRecipe.id, patternGeneratorRecipe);
         for (GTRecipeDefinition recipe : adaptiveRecipes) {
             type.recipes.putIfAbsent(recipe.id, recipe);
         }
@@ -97,6 +104,23 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
                 .inputItems(GTBlocks.COIL_HSSG.get().asItem())
                 .outputItems(kind.definition().asStack()).save();
+    }
+
+    private static GTRecipeDefinition registerPatternGenerator() {
+        // GTOLib 的构建器在配方加载结束后返回占位配方。索引重建阶段使用 GTCEu 的基础构建器登记。
+        return new GTRecipeBuilder(GtoocMod.id("pattern_generator"), GTRecipeTypes.ASSEMBLER_RECIPES)
+                .inputItems(GTItems.TERMINAL)
+                .inputItems(AEParts.PATTERN_ENCODING_TERMINAL.asItem())
+                .inputItems(GTItems.TOOL_DATA_STICK, 4)
+                .inputItems(CustomTags.EV_CIRCUITS, 4)
+                .inputItems(GTItems.SENSOR_EV, 2)
+                .inputItems(GTItems.EMITTER_EV, 2)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(PatternGeneratorItem.ITEM.get())
+                .EUt(1920)
+                .tier(GTValues.EV)
+                .duration(600)
+                .save();
     }
 
     private static GTRecipeDefinition registerCircuitEncoder() {
