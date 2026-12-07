@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:block/overlay/front",
+  "textures": {
+    "overlay": "gtooc:block/machine/part/circuit_encoder_hatch_plate"
+  }
+}

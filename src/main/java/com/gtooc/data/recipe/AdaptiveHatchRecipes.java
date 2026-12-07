@@ -9,8 +9,10 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gtocore.common.data.GTOMachines;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.AdaptiveHatchKind;
@@ -25,6 +27,7 @@ import java.util.function.BiPredicate;
 
 public final class AdaptiveHatchRecipes {
     private static volatile List<GTRecipeDefinition> adaptiveRecipes = List.of();
+    private static GTRecipeDefinition circuitEncoderRecipe;
 
     private AdaptiveHatchRecipes() {}
 
@@ -49,8 +52,13 @@ public final class AdaptiveHatchRecipes {
         GtoocMod.LOGGER.info("Registered {} adaptive hatch assembler recipes", recipes.size());
     }
 
-    public static void prepareSearchIndex(GTRecipeType type) {
+    public static synchronized void prepareSearchIndex(GTRecipeType type) {
         if (type != GTRecipeTypes.ASSEMBLER_RECIPES) return;
+        // GTOLib 在生成索引前重建配方表，重建后需按配方定义的实际 ID 恢复条目。
+        if (circuitEncoderRecipe == null) {
+            circuitEncoderRecipe = registerCircuitEncoder();
+        }
+        type.recipes.putIfAbsent(circuitEncoderRecipe.id, circuitEncoderRecipe);
         for (GTRecipeDefinition recipe : adaptiveRecipes) {
             type.recipes.putIfAbsent(recipe.id, recipe);
         }
@@ -89,6 +97,19 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
                 .inputItems(GTBlocks.COIL_HSSG.get().asItem())
                 .outputItems(kind.definition().asStack()).save();
+    }
+
+    private static GTRecipeDefinition registerCircuitEncoder() {
+        return GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder(GtoocMod.id("circuit_encoder_hatch"))
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.MV])
+                .inputItems(CustomTags.MV_CIRCUITS, 4)
+                .inputItems(GTItems.ROBOT_ARM_MV, 2)
+                .inputItems(GTItems.ELECTRONIC_CIRCUIT_MV, 2)
+                .inputFluids(GTMaterials.SolderingAlloy, 288)
+                .outputItems(GTOOCMachines.circuitEncoderDefinition().asStack())
+                .EUt(GTValues.V[GTValues.MV])
+                .duration(400)
+                .save();
     }
 
     private static GTRecipeBuilder assembler(String name) {

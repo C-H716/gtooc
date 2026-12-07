@@ -1,5 +1,13 @@
 {
   "itemGroup.gtooc.main": "GTOOC Adaptive Hatches",
+  "block.gtooc.circuit_encoder_hatch": "Circuit Encoder Hatch",
+  "gtooc.circuit_encoder.gui.title": "Circuit Encoder",
+  "gtooc.circuit_encoder.gui.select_all": "Select All",
+  "gtooc.circuit_encoder.gui.clear_all": "Clear",
+  "gtooc.circuit_encoder.gui.configuration": "Circuit %s",
+  "tooltip.gtooc.circuit_encoder_hatch.intro": "Supplies several programmed circuits without consuming them.",
+  "tooltip.gtooc.circuit_encoder_hatch.mechanism": "Click to toggle circuits 0–32. All circuits are selected by default.",
+  "tooltip.gtooc.circuit_encoder_hatch.limit": "Ordinary ingredients still require an input bus.",
   "gtooc.adaptive_hatch.parallel": "Parallel limit",
   "gtooc.adaptive_hatch.overclock": "Overclock time divisor",
   "gtooc.adaptive_hatch.thread": "Recipe threads",

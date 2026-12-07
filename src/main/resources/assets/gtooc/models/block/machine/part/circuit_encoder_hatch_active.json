@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/overlay/front_emissive",
+  "textures": {
+    "overlay": "gtooc:block/machine/part/circuit_encoder_hatch",
+    "overlay_emissive": "gtooc:block/machine/part/circuit_encoder_hatch_emissive"
+  }
+}

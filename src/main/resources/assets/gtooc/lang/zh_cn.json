@@ -1,5 +1,13 @@
 {
   "itemGroup.gtooc.main": "GTOOC 自适配仓",
+  "block.gtooc.circuit_encoder_hatch": "电路编码仓",
+  "gtooc.circuit_encoder.gui.title": "电路编码仓",
+  "gtooc.circuit_encoder.gui.select_all": "全选",
+  "gtooc.circuit_encoder.gui.clear_all": "清空",
+  "gtooc.circuit_encoder.gui.configuration": "%s 号电路",
+  "tooltip.gtooc.circuit_encoder_hatch.intro": "同时提供多个不消耗的编程电路。",
+  "tooltip.gtooc.circuit_encoder_hatch.mechanism": "点击切换 0–32 号电路，默认全选。",
+  "tooltip.gtooc.circuit_encoder_hatch.limit": "普通原料仍需由输入总线供给。",
   "gtooc.adaptive_hatch.parallel": "最大并行",
   "gtooc.adaptive_hatch.overclock": "超频耗时除数",
   "gtooc.adaptive_hatch.thread": "配方线程",

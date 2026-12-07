@@ -35,5 +35,9 @@ public final class GTOOCCreativeModeTabs {
             output.accept(kind.definition().asStack());
         }
         output.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
+        MachineDefinition circuitEncoder = GTOOCMachines.circuitEncoderDefinition();
+        if (circuitEncoder != null) {
+            output.accept(circuitEncoder.asStack());
+        }
     }
 }

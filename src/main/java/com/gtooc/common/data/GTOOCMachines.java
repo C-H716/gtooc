@@ -7,16 +7,19 @@ import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.gui.editor.EditableMachineUI;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
 import com.gtocore.common.data.GTOMachines;
 import com.gtooc.GtoocMod;
 import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
+import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
+import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -29,6 +32,7 @@ import java.util.function.Function;
 public final class GTOOCMachines {
     private static final GTRegistrate REGISTRATE = GTRegistrate.create(GtoocMod.MOD_ID);
     private static MachineDefinition terminal;
+    private static MachineDefinition circuitEncoder;
 
     private GTOOCMachines() {}
 
@@ -55,6 +59,18 @@ public final class GTOOCMachines {
         register(AdaptiveHatchKind.OVERCLOCK, nativeFactory(GTOMachines.OVERCLOCK_HATCH));
         register(AdaptiveHatchKind.THREAD, nativeFactory(GTOMachines.THREAD_HATCH));
         register(AdaptiveHatchKind.ACCELERATE, AdaptiveAccelerationHatchMachine::new);
+        circuitEncoder = REGISTRATE.machine("circuit_encoder_hatch", CircuitEncoderHatchMachine::new)
+                .langValue("Circuit Encoder Hatch")
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.ULV)
+                .abilities(PartAbility.IMPORT_ITEMS)
+                .renderer(CircuitEncoderHatchRenderer::new)
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.intro"));
+                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.mechanism"));
+                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit"));
+                })
+                .register();
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
@@ -104,7 +120,14 @@ public final class GTOOCMachines {
         return terminal;
     }
 
+    public static MachineDefinition circuitEncoderDefinition() {
+        return circuitEncoder;
+    }
+
     public static void verifyRegistration() {
+        if (circuitEncoder == null || !PartAbility.IMPORT_ITEMS.isApplicable(circuitEncoder.get())) {
+            throw new IllegalStateException("Circuit encoder hatch failed to register its item input ability");
+        }
         if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");
         }

@@ -3,6 +3,7 @@ import java.nio.file.StandardCopyOption
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.util.Locale
+import java.util.zip.ZipFile
 
 plugins {
     id 'java'
@@ -48,6 +49,20 @@ if (!missingMappedModNames.empty) {
 }
 
 Files.createDirectories(dev33AliasDirectory.toPath())
+
+def recipeSearchMod = new File(dev33ModsDirectory, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')
+def recipeSearchLibrary = new File(dev33AliasDirectory, 'RecipeSearch-26.8.4.jar')
+// dev33 的 Forge 运行时通过 JarJar 加载该库，编译类路径需单独读取嵌套 JAR。
+new ZipFile(recipeSearchMod).withCloseable { archive ->
+    def entry = archive.getEntry('META-INF/jarjar/RecipeSearch-26.8.4.jar')
+    if (entry == null) {
+        throw new GradleException('RecipeSearch library is missing from ' + recipeSearchMod)
+    }
+    archive.getInputStream(entry).withCloseable { stream ->
+        Files.copy(stream, recipeSearchLibrary.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+dependencies.add('compileOnly', files(recipeSearchLibrary))
 
 legacyForge {
     version = project.minecraft_version + '-' + project.forge_version
