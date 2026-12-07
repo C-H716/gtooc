@@ -1,8 +1,9 @@
 package com.gtooc;
 
+import com.mojang.logging.LogUtils;
+import com.gtooc.common.data.GTOOCCreativeModeTabs;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
-import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -19,6 +20,7 @@ public final class GtoocMod {
     public GtoocMod() {
         modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         GTOOCMachines.registerEventListeners(modEventBus);
+        GTOOCCreativeModeTabs.register(modEventBus);
         modEventBus.addListener(this::onLoadComplete);
         AdaptiveHatchLink.registerInteractions();
     }

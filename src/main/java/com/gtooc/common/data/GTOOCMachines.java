@@ -21,8 +21,6 @@ import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 
@@ -37,7 +35,6 @@ public final class GTOOCMachines {
     public static void registerEventListeners(IEventBus bus) {
         REGISTRATE.registerEventListeners(bus);
         AdaptiveHatchLinkItem.ITEMS.register(bus);
-        bus.addListener(GTOOCMachines::addToCreativeTab);
     }
 
     public static synchronized void register() {
@@ -103,12 +100,6 @@ public final class GTOOCMachines {
         }
     }
 
-    private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (terminal == null || event.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
-        event.accept(terminal.asStack());
-        for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) event.accept(kind.definition().asStack());
-        event.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
-    }
     public static MachineDefinition terminalDefinition() {
         return terminal;
     }

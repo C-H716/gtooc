@@ -1,4 +1,5 @@
 {
+  "itemGroup.gtooc.main": "GTOOC 自适配仓",
   "gtooc.adaptive_hatch.parallel": "最大并行",
   "gtooc.adaptive_hatch.overclock": "超频耗时除数",
   "gtooc.adaptive_hatch.thread": "配方线程",

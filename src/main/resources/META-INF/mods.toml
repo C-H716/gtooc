@@ -5,8 +5,8 @@ license="All Rights Reserved"
 [[mods]]
 modId="gtooc"
 version="0.1.0-dev33"
-displayName="GTOOC ModDev"
-logoFile="gtooc.png"
+displayName="GTOOC"
+logoFile="gtooc_icon.png"
 description='''
 Development entrypoint for the GTO Odyssey dev33 runtime.
 '''
