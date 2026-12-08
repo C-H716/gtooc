@@ -8,7 +8,7 @@
   "tooltip.gtooc.astral_convergence_nexus": "Advanced Space Elevator assembly module. Requires an operating elevator.",
   "tooltip.gtooc.nebula_reaper": "Advanced Space Elevator mining and drilling module. Requires an operating elevator.",
   "tooltip.gtooc.elevator_module.threads_hint": "128 base recipe threads. One Thread Modifier Hatch adds 128 threads per Astral Array.",
-  "tooltip.gtooc.thread_modifier_hatch": "Install at most one. Each Astral Array adds 128 recipe threads.",
+  "tooltip.gtooc.thread_modifier_hatch": "Fits GTO multiblock thread hatch slots. Install at most one per machine. Each Astral Array adds 128 recipe threads.",
   "gtooc.thread_modifier.gui.title": "Thread Modifier Hatch",
   "gtooc.thread_modifier.gui.slot": "Insert Astral Arrays to add recipe threads.",
   "gui.gtooc.space_elevator.thread_budget": "Thread budget: %s",

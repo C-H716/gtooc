@@ -13,6 +13,7 @@ import com.gtocore.common.data.machines.MultiBlockD;
 import com.gtocore.common.data.machines.MultiBlockH;
 import com.gtolib.\u3164\u08ea\u08ee\u08f1;
 import com.gtooc.GtoocMod;
+import com.gtooc.common.data.AdaptiveHatchKind;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -48,7 +49,7 @@ public final class SpaceElevatorMachines {
                 .rotationState(RotationState.ALL)
                 .tier(GTValues.ULV)
                 .canMultiShared(false)
-                .abilities(THREAD_MODIFIER)
+                .abilities(THREAD_MODIFIER, AdaptiveHatchKind.THREAD.ability())
                 .renderer(() -> new OverlayTieredActiveMachineRenderer(GTValues.ULV, HATCH_MODEL, HATCH_MODEL))
                 .tooltipBuilder((stack, lines) -> lines.add(Component.translatable("tooltip.gtooc.thread_modifier_hatch")))
                 .register();
@@ -94,6 +95,9 @@ public final class SpaceElevatorMachines {
     public static void verifyRegistration() {
         if (modules.size() != 4 || threadModifier == null || !ASTRAL_ARRAY.isPresent()) {
             throw new IllegalStateException("Space elevator modules and their thread components were not registered");
+        }
+        if (!AdaptiveHatchKind.THREAD.ability().isApplicable(threadModifier.get())) {
+            throw new IllegalStateException("Thread modifier hatch failed to register the native thread ability");
         }
         for (var module : modules) {
             if (module.getMountedOn().stream().noneMatch(protocol -> protocol.accepts(module))) {

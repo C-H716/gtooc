@@ -8,7 +8,7 @@
   "tooltip.gtooc.astral_convergence_nexus": "太空电梯的高级组装模块，需接入运行中的太空电梯。",
   "tooltip.gtooc.nebula_reaper": "太空电梯的高级采矿与钻井模块，需接入运行中的太空电梯。",
   "tooltip.gtooc.elevator_module.threads_hint": "基础线程数为 128。可安装一个线程修正仓，仓内每个星阵增加 128 条线程。",
-  "tooltip.gtooc.thread_modifier_hatch": "最多安装一个；每个星阵增加 128 配方线程。",
+  "tooltip.gtooc.thread_modifier_hatch": "可装在 GTO 多方块的线程仓位。每台最多一个，每个星阵增加 128 条配方线程。",
   "gtooc.thread_modifier.gui.title": "线程修正仓",
   "gtooc.thread_modifier.gui.slot": "放入星阵以增加配方线程。",
   "gui.gtooc.space_elevator.thread_budget": "线程预算：%s",

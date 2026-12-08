@@ -5,6 +5,7 @@ var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
 var InsnNode = Java.type('org.objectweb.asm.tree.InsnNode');
 var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
 var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
+var MethodNode = Java.type('org.objectweb.asm.tree.MethodNode');
 var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
 
 function initializeAdaptiveHatches(method) {
@@ -60,6 +61,27 @@ function applyAdaptiveMaintenanceGravity(method) {
     return method;
 }
 
+function addThreadModifierBudget(controller) {
+    var methods = controller.methods.toArray();
+    for (var i = 0; i < methods.length; i++) {
+        if (methods[i].name === 'getThread' && methods[i].desc === '()I') {
+            throw new Error('gtooc: WorkableMultiblockMachine already declares getThread()I');
+        }
+    }
+    // 配方控制器继承此方法后仍可覆写线程预算。Forge 转换时 GTOLib 接口的方法体尚未装载。
+    var method = new MethodNode(Opcodes.ACC_PUBLIC, 'getThread', '()I', null, null);
+    method.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
+    method.instructions.add(ASMAPI.buildMethodCall(
+        'com/gtooc/common/machine/multiblock/space/ThreadModifierPartMachine', 'getThreadBudget',
+        '(Lcom/gregtechceu/gtceu/api/machine/multiblock/WorkableMultiblockMachine;)I', ASMAPI.MethodType.STATIC));
+    method.instructions.add(new InsnNode(Opcodes.IRETURN));
+    method.maxLocals = 1;
+    method.maxStack = 1;
+    controller.methods.add(method);
+    ASMAPI.log('INFO', 'gtooc: installed thread modifier budget on workable multiblocks');
+    return controller;
+}
+
 var COREMOD = {
     'initialize_adaptive_hatches': {
         'target': {
@@ -89,6 +111,13 @@ var COREMOD = {
                 + 'Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;)Z'
         },
         'transformer': applyAdaptiveMaintenanceGravity
+    },
+    'add_thread_modifier_budget': {
+        'target': {
+            'type': 'CLASS',
+            'name': 'com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine'
+        },
+        'transformer': addThreadModifierBudget
     }
 };
 
