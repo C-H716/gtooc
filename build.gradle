@@ -10,10 +10,17 @@ plugins {
     id 'net.neoforged.moddev.legacyforge' version '2.0.141'
 }
 
+version = mod_version
+group = 'com.gtooc'
+base {
+    archivesName = 'gtooc'
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-def dev33GameDirectory = file(providers.gradleProperty('gtoDev33GameDirectory').get())
-def dev33ModsDirectory = new File(dev33GameDirectory, 'mods')
+def dev33GameDirectory = file(providers.gradleProperty('gtoDev33GameDirectory').getOrElse('run/dev33'))
+def dev33ModsDirectory = file(providers.gradleProperty('gtoDev33ModsDirectory')
+        .getOrElse(new File(dev33GameDirectory, 'mods').path))
 def dev33AliasDirectory = layout.buildDirectory.dir('moddev/dev33-aliases').get().asFile
 def dev33RunDirectory = layout.projectDirectory.dir('run/dev33').asFile
 
@@ -103,4 +110,11 @@ dev33MappedModJars.each { jar ->
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand 'version': project.version
+    }
 }
