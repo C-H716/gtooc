@@ -3,6 +3,7 @@ package com.gtooc.common.data;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.item.pattern.PatternBufferCutItem;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.item.pattern.PatternGeneratorItem;
 import net.minecraft.core.registries.Registries;
@@ -44,5 +45,6 @@ public final class GTOOCCreativeModeTabs {
         }
         SpaceElevatorMachines.addToCreativeTab(output);
         output.accept(PatternGeneratorItem.ITEM.get());
+        output.accept(PatternBufferCutItem.ITEM.get());
     }
 }

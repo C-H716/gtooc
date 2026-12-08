@@ -3,6 +3,7 @@ package com.gtooc;
 import com.mojang.logging.LogUtils;
 import com.gtooc.common.data.GTOOCCreativeModeTabs;
 import com.gtooc.common.data.GTOOCMachines;
+import com.gtooc.common.item.pattern.PatternBufferCutItem;
 import com.gtooc.common.item.pattern.PatternGeneratorItem;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +23,7 @@ public final class GtoocMod {
         modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         GTOOCMachines.registerEventListeners(modEventBus);
         PatternGeneratorItem.register(modEventBus);
+        PatternBufferCutItem.register(modEventBus);
         GTOOCCreativeModeTabs.register(modEventBus);
         modEventBus.addListener(this::onLoadComplete);
         AdaptiveHatchLink.registerInteractions();

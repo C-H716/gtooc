@@ -23,6 +23,16 @@ GTL-Enhancedcore
 - `src/main/java/com/gtooc/common/machine/multiblock/part/AdaptiveMaintenanceHatchMachine.java` 及重力条件接入基于 GTL-Enhancedcore 的自适应维护仓行为适配。正面模型及贴图来自该项目，模型命名空间已调整。参见 [上游维护仓](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/94d025ed7ebd48bfc071875b64201e7c51337838/src/main/java/com/gtl/enhancedcore/common/machine/hatch/AdaptiveMaintenanceHatchMachine.java)。
 - `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分翻译条目复用或改写自该项目；整个文件还包含 GTOOC 文案。
 
+GTLCore
+-------
+
+项目：https://github.com/GNSW/GTLCore
+作者：POWSDSSAG、EasterFG、Maple（来源项目 `mods.toml`）
+许可证：GNU Lesser General Public License v3.0，许可证文本见包内 `META-INF/LICENSE-GTL-Enhancedcore.txt`。
+
+- 样板总成剪切工具的交互与提示基于 [GTLCore 工具实现](https://github.com/GNSW/GTLCore/blob/925e5f47b0a871041b888c337f5f0b866f7c2b9e/src/main/java/org/gtlcore/gtlcore/common/item/MEPatternBufferCutBehavior.java)。库存转移适配 GTO dev33，并参考 [GTL-Enhancedcore 的转移保护](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/94d025ed7ebd48bfc071875b64201e7c51337838/src/main/java/com/gtl/enhancedcore/mixin/gtlcore/IvPatternBufferCutToolMixin.java)。
+- `assets/gtooc/models/item/me_pattern_buffer_cut.json`、`assets/gtooc/textures/item/me_pattern_buffer_cut.png`：来自 GTLCore 1.2.3.2-fix4。贴图与上游字节一致，模型命名空间已调整。
+
 GTLAdditions
 ------------
 

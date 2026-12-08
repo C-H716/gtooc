@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="LGPL-3.0; see META-INF/NOTICE-GTOOC.txt for GTL-Enhancedcore, GTLAdditions and GTCEu attributions"
+license="LGPL-3.0; see META-INF/NOTICE-GTOOC.txt for GTL-Enhancedcore, GTLCore, GTLAdditions and GTCEu attributions"
 
 [[mods]]
 modId="gtooc"

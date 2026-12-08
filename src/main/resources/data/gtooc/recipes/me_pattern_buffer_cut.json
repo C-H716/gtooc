@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ae2:memory_card"
+    }
+  ],
+  "result": {
+    "item": "gtooc:me_pattern_buffer_cut"
+  }
+}
