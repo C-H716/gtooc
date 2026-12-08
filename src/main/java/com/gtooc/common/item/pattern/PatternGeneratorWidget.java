@@ -1,6 +1,9 @@
 package com.gtooc.common.item.pattern;
 
+import appeng.api.client.AEKeyRendering;
 import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
+import appeng.api.stacks.AmountFormat;
 import appeng.api.stacks.GenericStack;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.item.MetaMachineItem;
@@ -9,11 +12,13 @@ import com.hepdd.gtmthings.common.item.VirtualItemProviderBehavior;
 import com.hepdd.gtmthings.data.CustomItems;
 import com.lowdragmc.lowdraglib.gui.factory.HeldItemUIFactory;
 import com.lowdragmc.lowdraglib.gui.texture.*;
+import com.lowdragmc.lowdraglib.gui.util.ClickData;
 import com.lowdragmc.lowdraglib.gui.widget.*;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -30,9 +35,10 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private static final int STATE = 100, TYPE = 101, CIRCUIT = 102, WHITE = 103, CLEAR = 104,
             PAGE = 105, SELECT = 106, SELECT_ALL = 107, GENERATE = 108, CANCEL = 109, FILL = 110,
             COLUMNS = 111, INCLUDE_TAG = 112, EXPORT_PRESET = 113, APPLY_PRESET = 114, INSPECT_PRESET = 115,
-            CLEAR_BYPRODUCTS = 116,
-            PRESET_FILE = 120, PRESET_PREVIEW = 121;
+            CLEAR_BYPRODUCTS = 116, OPEN_OUTPUTS = 117, SET_OUTPUTS = 118,
+            PRESET_FILE = 120, PRESET_PREVIEW = 121, RECIPE_OUTPUTS = 122;
     private static final int BATCH_PER_TICK = 8;
+    private static final int OUTPUT_COLUMNS = 9, OUTPUT_CELL_SIZE = 30;
     private final HeldItemUIFactory.HeldItemHolder holder;
     private final PatternGeneratorSettings settings;
     private final WidgetGroup main = new WidgetGroup(0, 0, WIDTH, 158);
@@ -40,10 +46,14 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private final int[] selectedFilterSlots = new int[4];
     private final WidgetGroup circuits = new WidgetGroup(0, 0, WIDTH, 158);
     private final WidgetGroup previews = new WidgetGroup(0, 0, WIDTH, HEIGHT);
+    private final WidgetGroup recipeOutputs = new WidgetGroup(0, 0, WIDTH, HEIGHT);
     private final WidgetGroup presets = new WidgetGroup(0, 0, WIDTH, HEIGHT);
     private final WidgetGroup savePreset = new WidgetGroup(0, 0, WIDTH, 158);
     private final WidgetGroup inventory = new WidgetGroup(0, 0, WIDTH, HEIGHT);
     private final DraggableScrollableWidgetGroup grid = new DraggableScrollableWidgetGroup(10, 64, 290, 128)
+            .setYScrollBarWidth(4).setYBarStyle(new ColorRectTexture(0xff9495a3), GuiTextures.VANILLA_BUTTON)
+            .setUseScissor(true).setDraggable(false);
+    private final DraggableScrollableWidgetGroup outputGrid = new DraggableScrollableWidgetGroup(10, 68, 290, 112)
             .setYScrollBarWidth(4).setYBarStyle(new ColorRectTexture(0xff9495a3), GuiTextures.VANILLA_BUTTON)
             .setUseScissor(true).setDraggable(false);
     private final DraggableScrollableWidgetGroup presetList = new DraggableScrollableWidgetGroup(10, 62, 126, 142)
@@ -68,6 +78,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private final SelectorWidget typeSelector;
     private final ButtonWidget generationButton, cancelButton, selectAllButton, previousButton, nextButton, fillButton, mainFillButton;
     private final ButtonWidget byproductsButton;
+    private final ButtonWidget saveOutputsButton;
     private final SelectorWidget columns;
     private final ButtonWidget previewButton, applyPresetButton, savePresetButton;
     private final PatternGeneratorGhostWidget machineSlot;
@@ -75,6 +86,9 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private PatternGeneratorPresetFiles.Preset chosenPreset;
     private String inspectedMachine = "", inspectedMode = "";
     private int inspectedAvailable, inspectedMissing, presetRequest;
+    private final Set<AEKey> keptOutputs = new LinkedHashSet<>();
+    private String outputRecipe = "";
+    private int outputRevision;
 
     private record Preview(String id, int circuit, long eut, String tier,
                            List<GenericStack> inputs, List<GenericStack> outputs, boolean checked) {}
@@ -161,6 +175,19 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         previews.addWidget(byproductsButton);
         previews.addWidget(columns);
 
+        recipeOutputs.addWidget(label(10, 26, "choose_outputs"));
+        recipeOutputs.addWidget(text(10, 40, 290, 12, () -> outputRecipe));
+        recipeOutputs.addWidget(text(10, 54, 290, 12, () -> tr("choose_outputs_hint")));
+        outputGrid.setClientSideWidget();
+        outputGrid.setBackground(GuiTextures.BACKGROUND_INVERSE);
+        recipeOutputs.addWidget(outputGrid);
+        recipeOutputs.addWidget(text(10, 186, 290, 15, () -> tr("output_count", keptOutputs.size(),
+                PatternGeneratorRecipes.MAX_PATTERN_OUTPUTS)));
+        recipeOutputs.addWidget(button(10, 214, 88, 18, () -> tr("cancel_outputs"), () -> show(previews)));
+        recipeOutputs.addWidget(button(106, 214, 94, 18, () -> tr("default_outputs"), () -> submitOutputs(Set.of())));
+        saveOutputsButton = button(208, 214, 92, 18, () -> tr("save_outputs"), () -> submitOutputs(keptOutputs));
+        recipeOutputs.addWidget(saveOutputsButton);
+
         buildFilters(); buildCircuits();
         presets.addWidget(button(10, 24, 60, 18, () -> tr("back_main"), () -> show(main)));
         presets.addWidget(text(76, 24, 132, 18, () -> tr("presets")));
@@ -196,7 +223,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         savePreset.addWidget(button(160, 140, 140, 16, () -> tr("open_folder"), this::openPresetDirectory));
         // 页面弹窗可能覆盖背包槽位，页面需优先接收输入。
         bindInventory(); addWidget(inventory);
-        for (WidgetGroup view : List.of(main, filters, circuits, previews, presets, savePreset)) addWidget(view);
+        for (WidgetGroup view : List.of(main, filters, circuits, previews, recipeOutputs, presets, savePreset)) addWidget(view);
         show(main); updateControls();
     }
 
@@ -332,8 +359,9 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     }
     private static String tr(String suffix, Object... arguments) { return Component.translatable(PREFIX + suffix, arguments).getString(); }
     private void show(WidgetGroup view) {
-        for (WidgetGroup group : List.of(main, filters, circuits, previews, presets, savePreset)) group.setVisible(group == view);
-        inventory.setVisible(view != previews && view != presets && view != filters);
+        for (WidgetGroup group : List.of(main, filters, circuits, previews, recipeOutputs, presets, savePreset)) group.setVisible(group == view);
+        inventory.setVisible(view != previews && view != recipeOutputs && view != presets && view != filters);
+        if (view != recipeOutputs) outputRecipe = "";
     }
     private List<String> typeLabels() {
         return types.stream().map(type -> Component.translatable(PatternGeneratorRecipes.typeTranslation(type)).getString()
@@ -369,6 +397,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         previewButton.setActive(!types.isEmpty());
         applyPresetButton.setActive(editable && chosenPreset != null && inspectedAvailable > 0);
         savePresetButton.setActive(editable && ready && !whiteDirty && !presetName.isBlank() && selected > 0 && !saveRequested);
+        saveOutputsButton.setActive(editable && !keptOutputs.isEmpty() && keptOutputs.size() <= PatternGeneratorRecipes.MAX_PATTERN_OUTPUTS);
         generationButton.setHoverTooltips(List.of(Component.translatable(PREFIX + "generate_hint")));
     }
 
@@ -385,6 +414,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
             lines.add(name.append(" × " + stack.amount()));
         }
         lines.add(Component.translatable(PREFIX + "preview_outputs"));
+        if (value.outputs().isEmpty()) lines.add(Component.translatable(PREFIX + "output_missing"));
         for (var stack : value.outputs()) lines.add(stack.what().getDisplayName().copy().append(" × " + stack.amount()));
         lines.add(Component.literal(value.id()));
         return lines;
@@ -410,7 +440,9 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         ItemStack icon = value.outputs().isEmpty() ? ItemStack.EMPTY : PatternGeneratorGhostWidget.display(value.outputs().getFirst());
         // 物品图标使用原始 16 像素尺寸，避免列宽变化引起图标拉伸。
         var cell = new RecipeCell(x, y, width, value, icon, selectable);
-        cell.setHoverTooltips(previewDetails(value)); cell.setClientSideWidget(); return cell;
+        var tooltips = previewDetails(value);
+        if (selectable) tooltips.add(Component.translatable(PREFIX + "open_outputs_hint"));
+        cell.setHoverTooltips(tooltips); cell.setClientSideWidget(); return cell;
     }
 
     private final class RecipeCell extends ButtonWidget {
@@ -423,7 +455,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
                     new ColorBorderTexture(1, value.checked() && selectable ? 0xff477447 : 0xff9696a5)), click -> {});
             this.value = value; this.selectable = selectable;
             iconTexture = new ItemStackTexture(icon);
-            nameTexture = new TextTexture((value.outputs().isEmpty() ? "" : value.outputs().getFirst().what().getDisplayName().getString()).replace("%", "%%"))
+            nameTexture = new TextTexture((value.outputs().isEmpty() ? value.id() : value.outputs().getFirst().what().getDisplayName().getString()).replace("%", "%%"))
                     .setWidth(Math.max(1, width - 30)).setType(TextTexture.TextType.LEFT_HIDE).setColor(0xff303030).setDropShadow(false);
             checkTexture = new TextTexture("✓").setColor(0xff265226).setDropShadow(false);
             setOnPressCallback(click -> { if (click.isRemote && selectable && pendingCount == 0 && ready)
@@ -431,15 +463,57 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         }
         @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
             if (!grid.isMouseOverElement(mouseX, mouseY) || !isMouseOverElement(mouseX, mouseY)) return false;
+            if (selectable && button == 0 && new ClickData().isShiftClick) {
+                if (pendingCount == 0 && queuedTransfers == 0 && ready && !whiteDirty) {
+                    outputRecipe = value.id();
+                    send(OPEN_OUTPUTS, b -> { b.writeVarInt(revision); b.writeUtf(value.id(), 256); });
+                    playButtonClickSound();
+                }
+                return true;
+            }
             return super.mouseClicked(mouseX, mouseY, button);
         }
         @Override public void drawInBackground(GuiGraphics graphics, int mx, int my, float partial) {
             super.drawInBackground(graphics, mx, my, partial);
             iconTexture.draw(graphics, mx, my, getPosition().x + 1, getPosition().y, 16, 16);
-            if (getSize().width >= 64 && !value.outputs().isEmpty())
+            if (getSize().width >= 64)
                 nameTexture.draw(graphics, mx, my, getPosition().x + 19, getPosition().y, getSize().width - 30, 17);
             if (selectable && value.checked())
                 checkTexture.draw(graphics, mx, my, getPosition().x + getSize().width - 9, getPosition().y + 3, 8, 11);
+        }
+    }
+
+    private final class OutputCell extends ButtonWidget {
+        private final AEKey key;
+        private final TextTexture amount;
+        private final ColorBorderTexture selectedBorder = new ColorBorderTexture(2, 0xff477447);
+
+        private OutputCell(int x, int y, GenericStack stack) {
+            super(x, y, OUTPUT_CELL_SIZE - 2, OUTPUT_CELL_SIZE - 2, GuiTextures.SLOT, click -> {});
+            key = stack.what();
+            amount = new TextTexture(key.formatAmount(stack.amount(), AmountFormat.SLOT)).setDropShadow(false);
+            setOnPressCallback(click -> {
+                if (click.isRemote && !keptOutputs.remove(key)) keptOutputs.add(key);
+                updateControls();
+            });
+            var tooltip = new ArrayList<>(AEKeyRendering.getTooltip(key));
+            tooltip.add(Component.literal(key.formatAmount(stack.amount(), AmountFormat.FULL)));
+            setHoverTooltips(tooltip);
+            setClientSideWidget();
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            return button == 0 && outputGrid.isMouseOverElement(mouseX, mouseY) && super.mouseClicked(mouseX, mouseY, button);
+        }
+
+        @Override
+        public void drawInBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+            super.drawInBackground(graphics, mouseX, mouseY, partialTicks);
+            int x = getPosition().x, y = getPosition().y;
+            AEKeyRendering.drawInGui(Minecraft.getInstance(), graphics, x + 6, y + 3, key);
+            amount.draw(graphics, mouseX, mouseY, x + 1, y + 18, getSize().width - 2, 9);
+            if (keptOutputs.contains(key)) selectedBorder.draw(graphics, mouseX, mouseY, x, y, getSize().width, getSize().height);
         }
     }
 
@@ -582,12 +656,12 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private void refreshPreview() {
         int start = page * PatternGeneratorLayout.capacity(settings.previewColumns);
         previewPage = matching.stream().skip(start).limit(PatternGeneratorLayout.capacity(settings.previewColumns))
-                .map(entry -> preview(entry, !unchecked.contains(entry.id()), settings.clearByproducts)).toList();
+                .map(entry -> preview(entry, !unchecked.contains(entry.id()), settings)).toList();
     }
 
-    private static Preview preview(PatternGeneratorRecipes.Entry entry, boolean checked, boolean clearByproducts) {
+    private static Preview preview(PatternGeneratorRecipes.Entry entry, boolean checked, PatternGeneratorSettings settings) {
         return new Preview(entry.id(), entry.circuit(), entry.recipe().getInputEUt(), PatternGeneratorRecipes.voltageTier(entry.recipe()),
-                entry.encodedInputs(), entry.patternOutputs(clearByproducts), checked);
+                entry.encodedInputs(), entry.patternOutputs(settings), checked);
     }
 
     private void save() {
@@ -638,6 +712,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         if (id == STATE) readState(buffer);
         else if (id == PRESET_FILE) receivePresetFile(buffer);
         else if (id == PRESET_PREVIEW) receivePresetPreview(buffer);
+        else if (id == RECIPE_OUTPUTS) receiveRecipeOutputs(buffer);
         else super.readUpdateInfo(id, buffer);
     }
 
@@ -645,6 +720,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         var tag = settings.write();
         tag.remove("pending");
         tag.remove("transferRecipes"); tag.remove("transferConfiguration");
+        tag.remove(PatternGeneratorSettings.RECIPE_OUTPUTS);
         tag.putInt("transferCount", queuedTransfers);
         buffer.writeNbt(tag);
         buffer.writeVarInt(revision); buffer.writeVarInt(page); buffer.writeVarInt(count); buffer.writeVarInt(selected);
@@ -677,7 +753,12 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         for (int i = 0; i < size; i++) values.add(readPreview(buffer));
         previewPage = List.copyOf(values);
         if (!ready && !whiteDirty) { whiteDirty = true; editAt = System.currentTimeMillis() - 250; }
-        if (holder.isRemote()) rebuildGrid();
+        if (holder.isRemote()) {
+            rebuildGrid();
+            if (recipeOutputs.isVisible() && (revision != outputRevision || !ready || pendingCount > 0 || queuedTransfers > 0)) {
+                show(previews);
+            }
+        }
         updateControls();
     }
 
@@ -715,9 +796,84 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         return List.copyOf(result);
     }
 
+    private void receiveRecipeOutputs(FriendlyByteBuf buffer) {
+        int expected = buffer.readVarInt();
+        String recipe = buffer.readUtf(256);
+        var options = readStacks(buffer);
+        var kept = readStacks(buffer);
+        if (!holder.isRemote() || !previews.isVisible() || expected != revision || !outputRecipe.equals(recipe)) return;
+
+        outputRevision = expected;
+        keptOutputs.clear();
+        kept.forEach(stack -> keptOutputs.add(stack.what()));
+        outputGrid.clearAllWidgets();
+        outputGrid.setScrollYOffset(0);
+        for (int i = 0; i < options.size(); i++) {
+            int x = 10 + i % OUTPUT_COLUMNS * OUTPUT_CELL_SIZE;
+            int y = 5 + i / OUTPUT_COLUMNS * OUTPUT_CELL_SIZE;
+            outputGrid.addWidget(new OutputCell(x, y, options.get(i)).setId("pattern_generator.output." + i));
+        }
+        show(recipeOutputs);
+        updateControls();
+    }
+
+    private void submitOutputs(Set<AEKey> outputs) {
+        if (outputRevision != revision || !ready || pendingCount > 0 || queuedTransfers > 0) return;
+        String recipe = outputRecipe;
+        send(SET_OUTPUTS, buffer -> {
+            buffer.writeVarInt(outputRevision);
+            buffer.writeUtf(recipe, 256);
+            buffer.writeVarInt(outputs.size());
+            for (AEKey key : outputs) AEKey.writeKey(buffer, key);
+        });
+        show(previews);
+    }
+
+    private void editRecipeOutputs(int action, FriendlyByteBuf buffer) {
+        int expected = buffer.readVarInt();
+        String recipe = buffer.readUtf(256);
+        var entry = expected == revision && ready ? matching.stream()
+                .filter(candidate -> candidate.id().equals(recipe)).findFirst().orElse(null) : null;
+        if (entry == null || !PatternGeneratorRecipes.isCurrent(entry.recipe())
+                || !PatternGeneratorRecipes.describe(entry.recipe()).encodedOutputs().equals(entry.encodedOutputs())) {
+            feedback = Component.translatable(PREFIX + "output_changed");
+            push();
+            return;
+        }
+
+        var options = entry.selectableOutputs();
+        if (action == OPEN_OUTPUTS) {
+            writeUpdateInfo(RECIPE_OUTPUTS, response -> {
+                response.writeVarInt(revision);
+                response.writeUtf(recipe, 256);
+                writeStacks(response, options);
+                writeStacks(response, entry.patternOutputs(settings));
+            });
+            return;
+        }
+
+        int size = readSize(buffer, PatternGeneratorRecipes.MAX_PATTERN_OUTPUTS);
+        var allowed = new HashSet<AEKey>();
+        options.forEach(stack -> allowed.add(stack.what()));
+        var kept = new HashSet<AEKey>();
+        for (int i = 0; i < size; i++) {
+            AEKey key = AEKey.readKey(buffer);
+            if (!allowed.contains(key) || !kept.add(key)) {
+                feedback = Component.translatable(PREFIX + "output_changed");
+                push();
+                return;
+            }
+        }
+        if (kept.isEmpty()) settings.recipeOutputs.remove(recipe);
+        else settings.recipeOutputs.put(recipe, Set.copyOf(kept));
+        rebuild(false);
+        save();
+        push();
+    }
+
     @Override
     public void handleClientAction(int id, FriendlyByteBuf buffer) {
-        if (id < TYPE || id > CLEAR_BYPRODUCTS) { super.handleClientAction(id, buffer); return; }
+        if (id < TYPE || id > SET_OUTPUTS) { super.handleClientAction(id, buffer); return; }
         if (holder.isRemote() || holder.isInvalid()) return;
         if (id == EXPORT_PRESET) { exportPreset(buffer); return; }
         if (id == APPLY_PRESET || id == INSPECT_PRESET) { importPreset(id, buffer); return; }
@@ -729,12 +885,13 @@ public final class PatternGeneratorWidget extends WidgetGroup {
             int expected = buffer.readVarInt();
             if (running || pendingCount > 0 || expected != revision || !ready || !(holder.getPlayer() instanceof ServerPlayer player)) { push(); return; }
             if (settings.transferRecipes.isEmpty() && selected > 0) {
-                var chosen = matching.stream().filter(entry -> !unchecked.contains(entry.id())).toList();
+                var chosen = matching.stream().filter(entry -> !unchecked.contains(entry.id())).map(PatternGeneratorRecipes.Entry::id).toList();
                 if (chosen.size() > PatternGeneratorPresetFiles.MAX_RECIPES) {
                     feedback = Component.translatable(PREFIX + "fill_too_many", PatternGeneratorPresetFiles.MAX_RECIPES); push(); return;
                 }
-                settings.transferConfiguration = settings.configuration();
-                for (var entry : chosen) { settings.transferRecipes.add(entry.id()); unchecked.add(entry.id()); }
+                settings.transferConfiguration = settings.configuration(chosen);
+                settings.transferRecipes.addAll(chosen);
+                unchecked.addAll(chosen);
                 if (settings.generatorId == null) settings.generatorId = UUID.randomUUID();
                 queuedTransfers = settings.transferRecipes.size(); selected = 0;
             }
@@ -787,6 +944,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
             push(); return;
         }
         if (pendingCount > 0 || queuedTransfers > 0) { push(); return; }
+        if (id == OPEN_OUTPUTS || id == SET_OUTPUTS) { editRecipeOutputs(id, buffer); return; }
         if (id == TYPE) {
             String chosen = buffer.readUtf(256);
             if (types.stream().anyMatch(type -> type.registryName.toString().equals(chosen))) {
@@ -841,7 +999,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
             writeUpdateInfo(PRESET_FILE, b -> b.writeBoolean(false)); return;
         }
         var ids = matching.stream().filter(entry -> !unchecked.contains(entry.id())).map(PatternGeneratorRecipes.Entry::id).toList();
-        var config = settings.configuration();
+        var config = settings.configuration(ids);
         try {
             var preset = PatternGeneratorPresetFiles.create(name, player.getName().getString(), player.getUUID().toString(), config.toString(), ids);
             // 发送保存请求前按本地文件格式的容量上限校验。
@@ -899,7 +1057,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
                     .filter(entry -> wanted.contains(entry.id())).toList();
             if (action == INSPECT_PRESET) {
                 int token = request;
-                List<Preview> samples = available.stream().limit(150).map(entry -> preview(entry, false, candidate.clearByproducts)).toList();
+                List<Preview> samples = available.stream().limit(150).map(entry -> preview(entry, false, candidate)).toList();
                 writeUpdateInfo(PRESET_PREVIEW, b -> {
                     b.writeVarInt(token); b.writeBoolean(true); b.writeItem(candidate.machine);
                     b.writeUtf(PatternGeneratorRecipes.typeTranslation(type), 256);
@@ -964,7 +1122,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
                 if (types.stream().noneMatch(type -> type == entry.recipe().recipeType)
                         || !entry.recipe().recipeType.registryName.toString().equals(settings.recipeType))
                     throw new IllegalArgumentException("Recipe no longer belongs to the selected machine mode");
-                ItemStack pattern = PatternGeneratorRecipes.encode(entry, player, settings.clearByproducts);
+                ItemStack pattern = PatternGeneratorRecipes.encode(entry, player, settings);
                 if (pattern.isEmpty()) throw new IllegalStateException("Recipe cannot be encoded: " + id);
                 PatternGeneratorTransfer.mark(pattern, settings);
                 player.getInventory().placeItemBackInInventory(pattern);

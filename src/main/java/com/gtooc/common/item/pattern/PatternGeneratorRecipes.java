@@ -18,6 +18,7 @@ import com.hepdd.gtmthings.data.CustomItems;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -32,7 +33,7 @@ import net.minecraft.world.item.ItemStack;
 final class PatternGeneratorRecipes {
     static final String ENCODER_NAME_TAG = "gtoxht:encoder_name";
     private static final int MAX_PATTERN_INPUTS = 81;
-    private static final int MAX_PATTERN_OUTPUTS = 27;
+    static final int MAX_PATTERN_OUTPUTS = 27;
 
     private PatternGeneratorRecipes() {}
 
@@ -45,17 +46,30 @@ final class PatternGeneratorRecipes {
             return !encodedInputs.isEmpty() && encodedInputs.size() <= MAX_PATTERN_INPUTS && !encodedOutputs.isEmpty();
         }
 
-        List<GenericStack> patternOutputs(boolean clearByproducts) {
-            if (!clearByproducts || encodedOutputs.size() < 2) return encodedOutputs;
+        List<GenericStack> selectableOutputs() {
+            return mergeOutputs(null);
+        }
 
-            var primary = encodedOutputs.getFirst().what();
-            long amount = encodedOutputs.stream().filter(stack -> stack.what().equals(primary))
-                    .mapToLong(GenericStack::amount).sum();
-            return List.of(new GenericStack(primary, amount));
+        List<GenericStack> patternOutputs(PatternGeneratorSettings settings) {
+            var selected = settings.recipeOutputs.get(id());
+            if (selected != null) return mergeOutputs(selected);
+            if (!settings.clearByproducts || encodedOutputs.size() < 2) return encodedOutputs;
+            return mergeOutputs(Set.of(encodedOutputs.getFirst().what()));
+        }
+
+        private List<GenericStack> mergeOutputs(Set<AEKey> selected) {
+            var merged = new LinkedHashMap<AEKey, GenericStack>();
+            for (var stack : encodedOutputs) {
+                if (selected == null || selected.contains(stack.what())) {
+                    merged.merge(stack.what(), stack, GenericStack::sum);
+                }
+            }
+            return List.copyOf(merged.values());
         }
 
         boolean matches(PatternGeneratorSettings settings) {
-            return (settings.clearByproducts || encodedOutputs.size() <= MAX_PATTERN_OUTPUTS)
+            return (settings.clearByproducts || encodedOutputs.size() <= MAX_PATTERN_OUTPUTS
+                    || settings.recipeOutputs.containsKey(id()))
                     && PatternGeneratorFilter.matchesCircuit(settings.circuit, circuit)
                     && settings.allowsGhosts(inputs, true) && settings.allowsGhosts(outputs, false)
                     && PatternGeneratorFilter.allows(inputs, PatternGeneratorFilter.keywords(settings.inputWhite),
@@ -117,7 +131,7 @@ final class PatternGeneratorRecipes {
                 List.copyOf(encodedInputs), List.copyOf(encodedOutputs));
     }
 
-    static ItemStack encode(Entry entry, ServerPlayer player, boolean clearByproducts) {
+    static ItemStack encode(Entry entry, ServerPlayer player, PatternGeneratorSettings settings) {
         if (!isCurrent(entry.recipe()) || !entry.canEncode()) {
             throw new IllegalArgumentException("Recipe missing or changed: " + entry.id());
         }
@@ -126,9 +140,9 @@ final class PatternGeneratorRecipes {
                 || !current.encodedOutputs().equals(entry.encodedOutputs()) || current.circuit() != entry.circuit()) {
             throw new IllegalArgumentException("Recipe contents changed: " + entry.id());
         }
-        var outputs = entry.patternOutputs(clearByproducts);
-        if (outputs.size() > MAX_PATTERN_OUTPUTS) {
-            throw new IllegalArgumentException("Too many pattern outputs: " + entry.id());
+        var outputs = entry.patternOutputs(settings);
+        if (outputs.isEmpty() || outputs.size() > MAX_PATTERN_OUTPUTS) {
+            throw new IllegalArgumentException("Invalid pattern output count: " + entry.id());
         }
         ItemStack encoded = PatternDetailsHelper.encodeProcessingPattern(entry.encodedInputs().toArray(GenericStack[]::new),
                 outputs.toArray(GenericStack[]::new));

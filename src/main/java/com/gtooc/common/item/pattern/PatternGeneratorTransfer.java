@@ -142,7 +142,7 @@ public final class PatternGeneratorTransfer {
                 try {
                     var recipe = mode == null ? null : PatternGeneratorRecipes.find(mode, id);
                     if (recipe == null) throw new IllegalArgumentException("Machine mode or recipe changed: " + id);
-                    ItemStack pattern = PatternGeneratorRecipes.encode(PatternGeneratorRecipes.describe(recipe), player, config.clearByproducts);
+                    ItemStack pattern = PatternGeneratorRecipes.encode(PatternGeneratorRecipes.describe(recipe), player, config);
                     if (pattern.isEmpty()) throw new IllegalArgumentException("Empty encoded pattern: " + id);
                     if (insert(target, pattern, 1) != 1) {
                         saveQueue(player, tool, queue);

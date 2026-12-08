@@ -1,11 +1,17 @@
 package com.gtooc.common.item.pattern;
 
 import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.BitSet;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -16,12 +22,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import appeng.api.stacks.AEItemKey;
 
 /** 设置保存在手持物品堆栈中，物品行为单例不持有设置。 */
 public final class PatternGeneratorSettings {
     public static final String TAG = "GTLPatternSettings";
     public static final int FILTER_SLOTS = 7;
+    static final String RECIPE_OUTPUTS = "recipeOutputs";
     public ItemStack machine = ItemStack.EMPTY;
     public String recipeType = "";
     public int circuit = PatternGeneratorFilter.ANY_CIRCUIT;
@@ -32,6 +38,7 @@ public final class PatternGeneratorSettings {
     public final String[] inputBlackTag = emptyTags(), outputBlackTag = emptyTags();
     public int previewColumns = PatternGeneratorLayout.DEFAULT_COLUMNS;
     public boolean clearByproducts;
+    final Map<String, Set<AEKey>> recipeOutputs = new HashMap<>();
     public final GenericStack[] inputBlack = new GenericStack[FILTER_SLOTS];
     public final GenericStack[] outputBlack = new GenericStack[FILTER_SLOTS];
     public final BitSet inputNamedItems = new BitSet(), inputNamedFluids = new BitSet();
@@ -73,6 +80,19 @@ public final class PatternGeneratorSettings {
         previewColumns = tag.contains("previewColumns") ? PatternGeneratorLayout.columns(tag.getInt("previewColumns"))
                 : PatternGeneratorLayout.DEFAULT_COLUMNS;
         clearByproducts = tag.getBoolean("clearByproducts");
+        recipeOutputs.clear();
+        var savedOutputs = tag.getCompound(RECIPE_OUTPUTS);
+        for (String id : savedOutputs.getAllKeys()) {
+            if (!PatternGeneratorPresetFiles.validRecipeId(id)) continue;
+            if (!(savedOutputs.get(id) instanceof ListTag keys) || keys.size() > PatternGeneratorRecipes.MAX_PATTERN_OUTPUTS) continue;
+            var outputs = new HashSet<AEKey>();
+            for (Tag savedKey : keys) {
+                if (!(savedKey instanceof CompoundTag keyTag)) continue;
+                AEKey key = AEKey.fromTagGeneric(keyTag);
+                if (key instanceof AEItemKey || key instanceof AEFluidKey) outputs.add(key);
+            }
+            recipeOutputs.put(id, Set.copyOf(outputs));
+        }
         readSlots(tag.getList("inputGhosts", Tag.TAG_COMPOUND), inputBlack);
         readSlots(tag.getList("outputGhosts", Tag.TAG_COMPOUND), outputBlack);
         readTags(tag, "inputBlackTags", inputBlack, inputBlackTag);
@@ -106,6 +126,15 @@ public final class PatternGeneratorSettings {
         tag.put("outputBlackTags", writeTags(outputBlackTag));
         tag.putInt("previewColumns", previewColumns);
         if (clearByproducts) tag.putBoolean("clearByproducts", true);
+        if (!recipeOutputs.isEmpty()) {
+            var savedOutputs = new CompoundTag();
+            recipeOutputs.forEach((id, outputs) -> {
+                var keys = new ListTag();
+                outputs.forEach(key -> keys.add(key.toTagGeneric()));
+                savedOutputs.put(id, keys);
+            });
+            tag.put(RECIPE_OUTPUTS, savedOutputs);
+        }
         tag.put("inputGhosts", writeSlots(inputBlack));
         tag.put("outputGhosts", writeSlots(outputBlack));
         var transfers = new ListTag();
@@ -191,6 +220,15 @@ public final class PatternGeneratorSettings {
         CompoundTag tag = write();
         tag.remove("pending"); tag.remove("generatorId"); tag.remove("transferArmed");
         tag.remove("transferRecipes"); tag.remove("transferConfiguration");
+        return tag;
+    }
+
+    CompoundTag configuration(List<String> recipes) {
+        var tag = configuration();
+        var outputs = tag.getCompound(RECIPE_OUTPUTS);
+        var included = Set.copyOf(recipes);
+        outputs.getAllKeys().stream().filter(id -> !included.contains(id)).toList().forEach(outputs::remove);
+        if (outputs.isEmpty()) tag.remove(RECIPE_OUTPUTS);
         return tag;
     }
 
