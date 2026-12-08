@@ -67,9 +67,8 @@ final class ReaperRecipeSupport {
 
     private static long capacity(GTRecipe recipe) {
         if (recipe.parallels <= 0 || recipe.scale <= 0) return 0;
-        long limit = Math.min(ParallelLogic.MAX_PARALLEL / recipe.parallels,
-                Math.min(Math.min(recipe.itemInputs.maxScalable(), recipe.itemOutputs.maxScalable()),
-                        Math.min(recipe.fluidInputs.maxScalable(), recipe.fluidOutputs.maxScalable())) / recipe.scale);
+        // GTCEu 根据最大可缩放配方项计算倍率上限。空输入或输出列表不应将并行上限降为零。
+        long limit = Math.min(ParallelLogic.MAX_PARALLEL / recipe.parallels, recipe.maxModifier());
         limit = chanceLimit(limit, recipe, recipe.itemOutputs);
         return chanceLimit(limit, recipe, recipe.fluidOutputs);
     }

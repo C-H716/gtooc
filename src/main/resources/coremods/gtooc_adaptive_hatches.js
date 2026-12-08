@@ -1,10 +1,5 @@
 var ASMAPI = Java.type('net.minecraftforge.coremod.api.ASMAPI');
 var Opcodes = Java.type('org.objectweb.asm.Opcodes');
-var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
-var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
-
-var MACHINE = 'com/gregtechceu/gtceu/api/machine/feature/IRecipeLogicMachine';
-var FIND_DESC = '(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;Ljava/util/function/BiPredicate;Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;)Z';
 
 function initializeAdaptiveHatches(method) {
     var nodes = method.instructions.toArray();
@@ -23,9 +18,8 @@ function initializeAdaptiveHatches(method) {
     return method;
 }
 
-function installAdaptiveRecipes(method) {
+function registerRecipes(method) {
     var nodes = method.instructions.toArray();
-    var registered = false;
     for (var i = 0; i < nodes.length; i++) {
         var node = nodes[i];
         if (node.getOpcode() === Opcodes.INVOKESTATIC
@@ -33,44 +27,13 @@ function installAdaptiveRecipes(method) {
             && node.name === 'init' && node.desc === '()V') {
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/SpaceElevatorRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
-            registered = true;
-        }
-        if (node.getOpcode() === Opcodes.RETURN) {
-            if (!registered) throw new Error('gtooc: space elevator recipe registration anchor not found');
+            // 在 GTOLib 重建配方表前登记，确保附属配方参与原生索引构建。
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
-                'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'install', '()V', ASMAPI.MethodType.STATIC));
-            ASMAPI.log('INFO', 'gtooc: added adaptive recipe registration after GTO data initialization');
+                'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             return method;
         }
     }
-    throw new Error('gtooc: return was not found in Data.commonInit()V');
-}
-
-function prepareAdaptiveRecipeIndex(method) {
-    var before = new InsnList();
-    before.add(new VarInsnNode(Opcodes.ALOAD, 0));
-    before.add(ASMAPI.buildMethodCall('com/gtooc/data/recipe/AdaptiveHatchRecipes', 'prepareSearchIndex',
-        '(Lcom/gregtechceu/gtceu/api/recipe/GTRecipeType;)V', ASMAPI.MethodType.STATIC));
-    method.instructions.insert(before);
-    ASMAPI.log('INFO', 'gtooc: restored adaptive recipes before GTOLib search index creation');
-    return method;
-}
-
-function fallbackAdaptiveRecipes(method) {
-    var nodes = method.instructions.toArray();
-    for (var i = 0; i < nodes.length; i++) {
-        var node = nodes[i];
-        if (node.getOpcode() === Opcodes.INVOKEINTERFACE
-            && node.owner === MACHINE
-            && node.name === 'findRecipe'
-            && node.desc === FIND_DESC) {
-            method.instructions.set(node, ASMAPI.buildMethodCall('com/gtooc/data/recipe/AdaptiveHatchRecipes', 'findRecipe',
-                '(L' + MACHINE + ';' + FIND_DESC.substring(1), ASMAPI.MethodType.STATIC));
-            ASMAPI.log('INFO', 'gtooc: added adaptive recipe fallback to RecipeLogic');
-            return method;
-        }
-    }
-    throw new Error('gtooc: IRecipeLogicMachine.findRecipe() call was not found in RecipeLogic.findAndHandleRecipe()');
+    throw new Error('gtooc: recipe registration anchor was not found in Data.commonInit()V');
 }
 
 var COREMOD = {
@@ -90,25 +53,7 @@ var COREMOD = {
             'methodName': 'commonInit',
             'methodDesc': '()V'
         },
-        'transformer': installAdaptiveRecipes
-    },
-    'prepare_adaptive_hatch_search_index': {
-        'target': {
-            'type': 'METHOD',
-            'class': 'com.gregtechceu.gtceu.api.recipe.GTRecipeType',
-            'methodName': 'initDB',
-            'methodDesc': '()V'
-        },
-        'transformer': prepareAdaptiveRecipeIndex
-    },
-    'adaptive_hatch_recipe_fallback': {
-        'target': {
-            'type': 'METHOD',
-            'class': 'com.gregtechceu.gtceu.api.machine.trait.RecipeLogic',
-            'methodName': 'findAndHandleRecipe',
-            'methodDesc': '()Z'
-        },
-        'transformer': fallbackAdaptiveRecipes
+        'transformer': registerRecipes
     }
 };
 

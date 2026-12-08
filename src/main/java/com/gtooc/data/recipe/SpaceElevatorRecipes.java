@@ -79,7 +79,7 @@ public final class SpaceElevatorRecipes {
 
     private static GTRecipeBuilder assembly(String result, long eut, int duration, int tier, int solder,
                                             String researchItem, int researchTier, int cwu, int totalCwu) {
-        return GTRecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder(GtoocMod.id(result))
+        return new GTRecipeBuilder(GtoocMod.id(result), GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
                 .EUt(eut).duration(duration).tier(tier)
                 .inputFluids(GTMaterials.SolderingAlloy, solder)
                 .outputItems(item(GtoocMod.id(result)))
