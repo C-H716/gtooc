@@ -94,6 +94,7 @@
   "gtooc.gui.pattern_generator.clear_byproducts": "清除副产物",
   "gtooc.gui.pattern_generator.clear_byproducts_hint": "为未单独配置的配方只保留第一种产物。",
   "gtooc.gui.pattern_generator.restore_outputs": "恢复全部产物",
+  "gtooc.gui.pattern_generator.custom_outputs": "已单独配置产物",
   "gtooc.gui.pattern_generator.open_outputs_hint": "Shift + 左键：选择此配方的产物",
   "gtooc.gui.pattern_generator.choose_outputs": "选择配方产物",
   "gtooc.gui.pattern_generator.choose_outputs_hint": "点击槽位切换产物，悬停查看名称和数量。",

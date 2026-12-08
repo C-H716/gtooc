@@ -94,6 +94,7 @@
   "gtooc.gui.pattern_generator.clear_byproducts": "Clear byproducts",
   "gtooc.gui.pattern_generator.clear_byproducts_hint": "Keep only the first output of recipes without an output override.",
   "gtooc.gui.pattern_generator.restore_outputs": "Restore all outputs",
+  "gtooc.gui.pattern_generator.custom_outputs": "Custom outputs saved",
   "gtooc.gui.pattern_generator.open_outputs_hint": "Shift + left-click to choose this recipe's outputs",
   "gtooc.gui.pattern_generator.choose_outputs": "Choose Recipe Outputs",
   "gtooc.gui.pattern_generator.choose_outputs_hint": "Click a slot to toggle its output. Hover for the name and amount.",

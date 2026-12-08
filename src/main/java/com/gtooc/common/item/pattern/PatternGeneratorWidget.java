@@ -91,7 +91,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private int outputRevision;
 
     private record Preview(String id, int circuit, long eut, String tier,
-                           List<GenericStack> inputs, List<GenericStack> outputs, boolean checked) {}
+                           List<GenericStack> inputs, List<GenericStack> outputs, boolean checked, boolean customOutputs) {}
 
     public PatternGeneratorWidget(HeldItemUIFactory.HeldItemHolder holder) {
         super(0, 0, WIDTH, HEIGHT);
@@ -441,8 +441,19 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         // 物品图标使用原始 16 像素尺寸，避免列宽变化引起图标拉伸。
         var cell = new RecipeCell(x, y, width, value, icon, selectable);
         var tooltips = previewDetails(value);
+        if (value.customOutputs()) tooltips.add(Component.translatable(PREFIX + "custom_outputs"));
         if (selectable) tooltips.add(Component.translatable(PREFIX + "open_outputs_hint"));
         cell.setHoverTooltips(tooltips); cell.setClientSideWidget(); return cell;
+    }
+
+    private static GuiTextureGroup recipeCellBackground(Preview value, boolean selectable) {
+        boolean checked = selectable && value.checked();
+        if (value.customOutputs()) {
+            return new GuiTextureGroup(new ColorRectTexture(checked ? 0xffa6c9ed : 0xffc8def4),
+                    new ColorBorderTexture(1, 0xff4c76a4));
+        }
+        return new GuiTextureGroup(new ColorRectTexture(checked ? 0xffb7c7b7 : 0xffd3d3dc),
+                new ColorBorderTexture(1, checked ? 0xff477447 : 0xff9696a5));
     }
 
     private final class RecipeCell extends ButtonWidget {
@@ -451,8 +462,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
         private final TextTexture nameTexture, checkTexture;
         private final boolean selectable;
         private RecipeCell(int x, int y, int width, Preview value, ItemStack icon, boolean selectable) {
-            super(x, y, width, 17, new GuiTextureGroup(new ColorRectTexture(value.checked() && selectable ? 0xffb7c7b7 : 0xffd3d3dc),
-                    new ColorBorderTexture(1, value.checked() && selectable ? 0xff477447 : 0xff9696a5)), click -> {});
+            super(x, y, width, 17, recipeCellBackground(value, selectable), click -> {});
             this.value = value; this.selectable = selectable;
             iconTexture = new ItemStackTexture(icon);
             nameTexture = new TextTexture((value.outputs().isEmpty() ? value.id() : value.outputs().getFirst().what().getDisplayName().getString()).replace("%", "%%"))
@@ -661,7 +671,7 @@ public final class PatternGeneratorWidget extends WidgetGroup {
 
     private static Preview preview(PatternGeneratorRecipes.Entry entry, boolean checked, PatternGeneratorSettings settings) {
         return new Preview(entry.id(), entry.circuit(), entry.recipe().getInputEUt(), PatternGeneratorRecipes.voltageTier(entry.recipe()),
-                entry.encodedInputs(), entry.patternOutputs(settings), checked);
+                entry.encodedInputs(), entry.patternOutputs(settings), checked, settings.recipeOutputs.containsKey(entry.id()));
     }
 
     private void save() {
@@ -765,13 +775,15 @@ public final class PatternGeneratorWidget extends WidgetGroup {
     private static void writePreview(FriendlyByteBuf buffer, Preview value) {
         buffer.writeUtf(value.id(), 256); buffer.writeVarInt(value.circuit()); buffer.writeLong(value.eut());
         buffer.writeUtf(value.tier(), 32); buffer.writeBoolean(value.checked());
+        buffer.writeBoolean(value.customOutputs());
         writeStacks(buffer, value.inputs()); writeStacks(buffer, value.outputs());
     }
 
     private static Preview readPreview(FriendlyByteBuf buffer) {
         String id = buffer.readUtf(256); int circuit = buffer.readVarInt(); long eut = buffer.readLong();
         String tier = buffer.readUtf(32); boolean checked = buffer.readBoolean();
-        return new Preview(id, circuit, eut, tier, readStacks(buffer), readStacks(buffer), checked);
+        boolean customOutputs = buffer.readBoolean();
+        return new Preview(id, circuit, eut, tier, readStacks(buffer), readStacks(buffer), checked, customOutputs);
     }
 
     private static int readSize(FriendlyByteBuf buffer, int maximum) {
