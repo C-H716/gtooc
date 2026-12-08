@@ -1,5 +1,11 @@
 var ASMAPI = Java.type('net.minecraftforge.coremod.api.ASMAPI');
 var Opcodes = Java.type('org.objectweb.asm.Opcodes');
+var FrameNode = Java.type('org.objectweb.asm.tree.FrameNode');
+var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
+var InsnNode = Java.type('org.objectweb.asm.tree.InsnNode');
+var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
+var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
+var VarInsnNode = Java.type('org.objectweb.asm.tree.VarInsnNode');
 
 function initializeAdaptiveHatches(method) {
     var nodes = method.instructions.toArray();
@@ -36,6 +42,24 @@ function registerRecipes(method) {
     throw new Error('gtooc: recipe registration anchor was not found in Data.commonInit()V');
 }
 
+function applyAdaptiveMaintenanceGravity(method) {
+    var nativeCheck = new LabelNode();
+    var check = new InsnList();
+    // 仅含自适配维护仓的已成型控制器同时满足两档重力条件。
+    check.add(new VarInsnNode(Opcodes.ALOAD, 1));
+    check.add(ASMAPI.buildMethodCall(
+        'com/gtooc/common/machine/multiblock/part/AdaptiveMaintenanceHatchMachine', 'satisfiesGravity',
+        '(Lcom/gregtechceu/gtceu/api/recipe/handler/IRecipeHandlerHolder;)Z', ASMAPI.MethodType.STATIC));
+    check.add(new JumpInsnNode(Opcodes.IFEQ, nativeCheck));
+    check.add(new InsnNode(Opcodes.ICONST_1));
+    check.add(new InsnNode(Opcodes.IRETURN));
+    check.add(nativeCheck);
+    check.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+    method.instructions.insert(check);
+    ASMAPI.log('INFO', 'gtooc: installed adaptive maintenance hatch gravity support');
+    return method;
+}
+
 var COREMOD = {
     'initialize_adaptive_hatches': {
         'target': {
@@ -54,6 +78,17 @@ var COREMOD = {
             'methodDesc': '()V'
         },
         'transformer': registerRecipes
+    },
+    'apply_adaptive_maintenance_gravity': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gtocore.common.recipe.condition.GravityCondition',
+            'methodName': 'testCondition',
+            'methodDesc': '(Lcom/gregtechceu/gtceu/api/recipe/handler/IRecipeHandlerHolder;'
+                + 'Lcom/gregtechceu/gtceu/api/recipe/handler/RecipeHandlerUnit;'
+                + 'Lcom/gregtechceu/gtceu/api/recipe/GTRecipeDefinition;)Z'
+        },
+        'transformer': applyAdaptiveMaintenanceGravity
     }
 };
 

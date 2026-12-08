@@ -20,6 +20,7 @@ GTL-Enhancedcore
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch.png`：基于 GTL-Enhancedcore 电路编码仓贴图修改。
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_emissive.png`：与 GTL-Enhancedcore 上游贴图字节一致。
 - `assets/gtooc/models/item/pattern_generator.json`、`assets/gtooc/textures/item/pattern_generator.png`：由 GTL-Enhancedcore 样板生成器资源移植；贴图与上游字节一致，模型命名空间已调整。
+- `src/main/java/com/gtooc/common/machine/multiblock/part/AdaptiveMaintenanceHatchMachine.java` 及重力条件接入基于 GTL-Enhancedcore 的自适应维护仓行为适配。正面模型及贴图来自该项目，模型命名空间已调整。参见 [上游维护仓](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/94d025ed7ebd48bfc071875b64201e7c51337838/src/main/java/com/gtl/enhancedcore/common/machine/hatch/AdaptiveMaintenanceHatchMachine.java)。
 - `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分翻译条目复用或改写自该项目；整个文件还包含 GTOOC 文案。
 
 GTLAdditions

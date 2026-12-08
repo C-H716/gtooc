@@ -2,6 +2,7 @@ package com.gtooc.data.recipe;
 
 import appeng.core.definitions.AEParts;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -9,6 +10,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTOMachines;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtooc.GtoocMod;
@@ -56,6 +58,7 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(GTOMachines.ACCELERATE_HATCH[GTValues.UV])
                 .save();
 
+        registerMaintenanceHatch();
         registerCircuitEncoder();
         registerPatternGenerator();
     }
@@ -68,6 +71,24 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(CustomTags.UV_CIRCUITS, 4)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
                 .outputItems(kind.definition().asStack());
+    }
+
+    private static void registerMaintenanceHatch() {
+        MachineDefinition hatch = GTOOCMachines.adaptiveMaintenanceHatchDefinition();
+        int tier = GTValues.MAX;
+        new GTRecipeBuilder(hatch.getId(), GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+                .EUt(GTValues.VA[tier]).tier(tier).duration(12_000)
+                .inputItems(GTMachines.HULL[tier])
+                .inputItems(GTMachines.AUTO_MAINTENANCE_HATCH, 4)
+                .inputItems(GTItems.ROBOT_ARM_UHV, 8)
+                .inputItems(GTItems.SENSOR_UHV, 8)
+                .inputItems(GTOMachines.CRYSTAL_EXCITER[GTValues.OpV], 2)
+                .inputItems(GTOItems.COSMIC_MAINFRAME, 4)
+                .inputItems(CustomTags.MAX_CIRCUITS, 8)
+                .inputFluids(GTMaterials.SolderingAlloy, 9_216)
+                .inputFluids(GTOMaterials.Polyetheretherketone, 4_608)
+                .outputItems(hatch.asStack())
+                .save();
     }
 
     private static void registerPatternGenerator() {

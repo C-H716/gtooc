@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
 import com.gtocore.common.data.GTOMachines;
 import com.gtooc.GtoocMod;
@@ -18,6 +19,7 @@ import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
+import com.gtooc.common.machine.multiblock.part.AdaptiveMaintenanceHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
@@ -33,6 +35,7 @@ import java.util.function.Function;
 public final class GTOOCMachines {
     private static final GTRegistrate REGISTRATE = GTRegistrate.create(GtoocMod.MOD_ID);
     private static MachineDefinition terminal;
+    private static MachineDefinition adaptiveMaintenanceHatch;
     private static MachineDefinition circuitEncoder;
 
     private GTOOCMachines() {}
@@ -61,6 +64,20 @@ public final class GTOOCMachines {
         register(AdaptiveHatchKind.OVERCLOCK, nativeFactory(GTOMachines.OVERCLOCK_HATCH));
         register(AdaptiveHatchKind.THREAD, nativeFactory(GTOMachines.THREAD_HATCH));
         register(AdaptiveHatchKind.ACCELERATE, AdaptiveAccelerationHatchMachine::new);
+        adaptiveMaintenanceHatch = REGISTRATE.machine("adaptive_maintenance_hatch", AdaptiveMaintenanceHatchMachine::new)
+                .langValue("Adaptive Maintenance Hatch")
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.MAX)
+                .canMultiShared(false)
+                .abilities(PartAbility.MAINTENANCE)
+                .renderer(() -> new OverlayTieredMachineRenderer(GTValues.MAX,
+                        GtoocMod.id("block/machine/part/adaptive_maintenance_hatch")))
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.intro"));
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.cleanroom"));
+                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.gravity"));
+                })
+                .register();
         circuitEncoder = REGISTRATE.machine("circuit_encoder_hatch", CircuitEncoderHatchMachine::new)
                 .langValue("Circuit Encoder Hatch")
                 .rotationState(RotationState.ALL)
@@ -123,11 +140,18 @@ public final class GTOOCMachines {
         return terminal;
     }
 
+    public static MachineDefinition adaptiveMaintenanceHatchDefinition() {
+        return adaptiveMaintenanceHatch;
+    }
+
     public static MachineDefinition circuitEncoderDefinition() {
         return circuitEncoder;
     }
 
     public static void verifyRegistration() {
+        if (adaptiveMaintenanceHatch == null || !PartAbility.MAINTENANCE.isApplicable(adaptiveMaintenanceHatch.get())) {
+            throw new IllegalStateException("Adaptive maintenance hatch failed to register its maintenance ability");
+        }
         if (circuitEncoder == null || !PartAbility.IMPORT_ITEMS.isApplicable(circuitEncoder.get())) {
             throw new IllegalStateException("Circuit encoder hatch failed to register its item input ability");
         }

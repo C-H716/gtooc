@@ -33,7 +33,7 @@ public final class GtoocMod {
 
     private void onLoadComplete(FMLLoadCompleteEvent event) {
         GTOOCMachines.verifyRegistration();
-        LOGGER.info("Registered the adaptive hatch terminal, all four adaptive hatches, and the circuit encoder hatch");
+        LOGGER.info("Registered the adaptive hatch terminal, five adaptive hatches, and the circuit encoder hatch");
     }
 
     public IEventBus getModEventBus() {

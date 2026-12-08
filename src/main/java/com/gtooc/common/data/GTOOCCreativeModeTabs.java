@@ -35,6 +35,7 @@ public final class GTOOCCreativeModeTabs {
             for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
                 output.accept(kind.definition().asStack());
             }
+            output.accept(GTOOCMachines.adaptiveMaintenanceHatchDefinition().asStack());
         }
         output.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
         MachineDefinition circuitEncoder = GTOOCMachines.circuitEncoderDefinition();
