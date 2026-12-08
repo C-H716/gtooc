@@ -2,7 +2,6 @@ package com.gtooc.data.recipe;
 
 import appeng.core.definitions.AEParts;
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -11,6 +10,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gtocore.common.data.GTOMachines;
+import com.gtocore.common.data.GTOMaterials;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.AdaptiveHatchKind;
 import com.gtooc.common.data.GTOOCMachines;
@@ -25,40 +25,53 @@ public final class AdaptiveHatchRecipes {
     private AdaptiveHatchRecipes() {}
 
     public static void register() {
-        MachineDefinition terminal = GTOOCMachines.terminalDefinition();
-        assembler("adaptive_hatch_terminal")
+        assembler("adaptive_hatch_terminal", GTValues.IV, 400)
                 .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
                 .inputItems(GTItems.EMITTER_IV, 4)
                 .inputItems(GTItems.SENSOR_IV, 4)
                 .inputItems(GTBlocks.COIL_HSSG.get().asItem())
-                .outputItems(terminal.asStack()).save();
-        hatch(AdaptiveHatchKind.PARALLEL, new ItemStack(Objects.requireNonNull(
-                ForgeRegistries.ITEMS.getValue(new ResourceLocation("gtceu", "iv_parallel_hatch")),
-                "IV parallel hatch is not registered")));
-        hatch(AdaptiveHatchKind.OVERCLOCK, first(GTOMachines.OVERCLOCK_HATCH));
-        hatch(AdaptiveHatchKind.THREAD, first(GTOMachines.THREAD_HATCH));
-        hatch(AdaptiveHatchKind.ACCELERATE, first(GTOMachines.ACCELERATE_HATCH));
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(GTOOCMachines.terminalDefinition().asStack())
+                .save();
+
+        assembler(AdaptiveHatchKind.PARALLEL.id(), GTValues.IV, 400)
+                .inputItems(new ItemStack(Objects.requireNonNull(
+                        ForgeRegistries.ITEMS.getValue(new ResourceLocation("gtceu", "iv_parallel_hatch")),
+                        "IV parallel hatch is not registered")))
+                .inputItems(GTItems.SENSOR_IV, 4)
+                .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
+                .inputItems(GTBlocks.COIL_HSSG.get().asItem())
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
+                .outputItems(AdaptiveHatchKind.PARALLEL.definition().asStack())
+                .save();
+
+        uvHatch(AdaptiveHatchKind.OVERCLOCK)
+                .inputItems(GTOMachines.OVERCLOCK_HATCH[GTValues.UV])
+                .save();
+        // dev33 原生 UV 线程仓的制造配方消耗 UHV 电路。
+        uvHatch(AdaptiveHatchKind.THREAD)
+                .inputItems(GTItems.ROBOT_ARM_UV, 4)
+                .save();
+        uvHatch(AdaptiveHatchKind.ACCELERATE)
+                .inputItems(GTOMachines.ACCELERATE_HATCH[GTValues.UV])
+                .save();
+
         registerCircuitEncoder();
         registerPatternGenerator();
     }
 
-    private static ItemStack first(MachineDefinition[] machines) {
-        for (MachineDefinition machine : machines) {
-            if (machine != null) return machine.asStack();
-        }
-        throw new IllegalStateException("No native hatch is registered for the adaptive hatch recipe");
-    }
-
-    private static void hatch(AdaptiveHatchKind kind, ItemStack part) {
-        assembler(kind.id()).inputItems(part)
-                .inputItems(GTItems.SENSOR_IV, 4)
-                .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
-                .inputItems(GTBlocks.COIL_HSSG.get().asItem())
-                .outputItems(kind.definition().asStack()).save();
+    private static GTRecipeBuilder uvHatch(AdaptiveHatchKind kind) {
+        return assembler(kind.id(), GTValues.UV, 600)
+                .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.UV])
+                .inputItems(GTMachines.HULL[GTValues.UV])
+                .inputItems(GTItems.SENSOR_UV, 4)
+                .inputItems(CustomTags.UV_CIRCUITS, 4)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
+                .outputItems(kind.definition().asStack());
     }
 
     private static void registerPatternGenerator() {
-        recipe("pattern_generator")
+        assembler("pattern_generator", GTValues.EV, 600)
                 .inputItems(GTItems.TERMINAL)
                 .inputItems(AEParts.PATTERN_ENCODING_TERMINAL.asItem())
                 .inputItems(GTItems.TOOL_DATA_STICK, 4)
@@ -67,33 +80,23 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(GTItems.EMITTER_EV, 2)
                 .inputFluids(GTMaterials.SolderingAlloy, 576)
                 .outputItems(PatternGeneratorItem.ITEM.get())
-                .EUt(1920)
-                .tier(GTValues.EV)
-                .duration(600)
                 .save();
     }
 
     private static void registerCircuitEncoder() {
-        recipe("circuit_encoder_hatch")
-                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.MV])
-                .inputItems(CustomTags.MV_CIRCUITS, 4)
-                .inputItems(GTItems.ROBOT_ARM_MV, 2)
-                .inputItems(GTItems.ELECTRONIC_CIRCUIT_MV, 2)
-                .inputFluids(GTMaterials.SolderingAlloy, 288)
+        assembler("circuit_encoder_hatch", GTValues.HV, 600)
+                .inputItems(GTMachines.ITEM_IMPORT_BUS[GTValues.HV])
+                .inputItems(CustomTags.HV_CIRCUITS, 4)
+                .inputItems(GTItems.ROBOT_ARM_HV, 2)
+                .inputItems(GTItems.SENSOR_HV, 2)
+                .inputFluids(GTMaterials.SolderingAlloy, 576)
                 .outputItems(GTOOCMachines.circuitEncoderDefinition().asStack())
-                .EUt(GTValues.V[GTValues.MV])
-                .duration(400)
                 .save();
     }
 
-    private static GTRecipeBuilder assembler(String name) {
-        return recipe(name)
-                .inputFluids(GTMaterials.SolderingAlloy, 576)
-                .EUt(GTValues.VA[GTValues.IV])
-                .duration(400);
-    }
-
-    private static GTRecipeBuilder recipe(String name) {
-        return new GTRecipeBuilder(GtoocMod.id(name), GTRecipeTypes.ASSEMBLER_RECIPES);
+    private static GTRecipeBuilder assembler(String name, int tier, int duration) {
+        return new GTRecipeBuilder(GtoocMod.id(name), GTRecipeTypes.ASSEMBLER_RECIPES)
+                .EUt(GTValues.VA[tier]).tier(tier)
+                .duration(duration);
     }
 }
