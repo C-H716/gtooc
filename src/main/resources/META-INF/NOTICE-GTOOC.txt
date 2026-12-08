@@ -1,0 +1,47 @@
+GTOOC 版权与第三方来源
+======================
+
+本文件记录 GTOOC 中可追溯的代码与资源来源。GTOOC 项目整体按 GNU Lesser General Public License v3.0（LGPL-3.0）发布；本声明仅用于归属说明，不改变任何上游许可证，也不为来源未明的素材补授许可。
+
+GTOOC 原创与修改内容
+--------------------
+
+由 C-H716 为本项目新增或修改的代码与资源，版权归 C-H716 所有（Copyright © 2026 C-H716），并按 LGPL-3.0 发布。此声明不涵盖下文列出的第三方衍生内容。
+
+GTL-Enhancedcore
+----------------
+
+项目：https://github.com/hongshaotimo/GTL-Enhancedcore
+作者：S_Fast（来源项目 `mods.toml`）
+许可证：GNU Lesser General Public License v3.0。许可证文本随包提供于 `META-INF/LICENSE-GTL-Enhancedcore.txt`。
+
+- `src/main/java/com/gtooc/common/machine/multiblock/part/CircuitEncoderHatchMachine.java`：由 C-H716 基于 GTL-Enhancedcore 电路编码仓实现移植和修改。可追溯的上游实现为 [CircuitEncoderHatchMachine.java](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/4c8ed1ae/src/main/java/com/gtl/enhancedcore/common/machine/hatch/CircuitEncoderHatchMachine.java)。
+- `assets/gtooc/models/block/machine/part/circuit_encoder_hatch.json`、`circuit_encoder_hatch_active.json`：基于 GTL-Enhancedcore 对应模型移植，命名空间按 GTOOC 调整。
+- `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch.png`：基于 GTL-Enhancedcore 电路编码仓贴图修改。
+- `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_emissive.png`：与 GTL-Enhancedcore 上游贴图字节一致。
+- `assets/gtooc/models/item/pattern_generator.json`、`assets/gtooc/textures/item/pattern_generator.png`：由 GTL-Enhancedcore 样板生成器资源移植；贴图与上游字节一致，模型命名空间已调整。
+- `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分翻译条目复用或改写自该项目；整个文件还包含 GTOOC 文案。
+
+GTLAdditions
+------------
+
+项目：https://github.com/AaAdoniSsS/GTLAdditions
+作者：Adonis（アドニス）、ShuYing（疏影）；结构与材质署名为疏影（来源项目 `gradle.properties` 与 `mods.toml`）。
+许可证：GNU Lesser General Public License v3.0。许可证文本随包提供于 `META-INF/LICENSE-GTLAdditions.txt`。
+
+- `src/main/java/com/gtooc/common/machine/multiblock/space/SpaceElevatorStructures.java`：改编自 GTLAdditions 的星穹聚合枢纽与星云收割者实现；原作者为 Adonis、疏影。
+- `assets/gtooc/models/item/astral_array.json`、`assets/gtooc/textures/item/astral_array.png`：星阵模型与贴图移植自 GTLAdditions；贴图与上游字节一致，模型命名空间已调整。
+- `assets/gtooc/models/block/machine/part/thread_modifier_hatch.json`、`assets/gtooc/textures/block/machine/part/thread_modifier_hatch.png`：线程修正仓模型与贴图改编自 GTLAdditions；贴图与上游字节一致，模型及资源路径按 GTOOC 结构调整。
+- 上述两项动画配置 `.png.mcmeta`：由 C-H716 为 GTOOC 调整。
+- `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分条目复用或改写自 GTL-Enhancedcore 及 GTLAdditions；整个文件还包含 GTOOC 文案。
+
+GTCEu 来源与 GTOOC 修改
+-----------------------
+
+- `assets/gtooc/textures/item/adaptive_hatch_link_flash.png`：原始素材来自 [GTCEu / GregTech CEu Modern](https://github.com/GregTechCEu/GregTech-Modern) 的闪存贴图，由 C-H716 在此基础上修改，用于 GTOOC 的自适配仓绑定闪存。该文件不是 GTL-Enhancedcore 或 GTLAdditions 的原始资源。
+- `assets/gtooc/textures/item/adaptive_hatch_link_flash.png.mcmeta`：配合上述修改后的闪存贴图使用，由 C-H716 为 GTOOC 添加的动画配置。
+- `assets/gtooc/models/item/adaptive_hatch_link_card.json`：GTOOC 定制模型，引用上述修改后的闪存贴图。
+
+- `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_plate.png` 与对应模型：由 C-H716 在电路编码仓移植过程中制作或修改；当前可用的 GTL-Enhancedcore 源码树中未找到同名上游文件。
+- `gtooc.png`、`gtooc_icon.png`：当前资料不能确认素材作者或对应许可证，暂不声明其来源。
+- `src/main/resources/data/gtooc/recipes/adaptive_hatch_link_card.json`：GTOOC 新增的绑定闪存合成配方。
