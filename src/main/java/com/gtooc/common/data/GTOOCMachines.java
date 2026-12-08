@@ -20,6 +20,7 @@ import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
+import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -39,6 +40,7 @@ public final class GTOOCMachines {
     public static void registerEventListeners(IEventBus bus) {
         REGISTRATE.registerEventListeners(bus);
         AdaptiveHatchLinkItem.ITEMS.register(bus);
+        SpaceElevatorMachines.registerItems(bus);
     }
 
     public static synchronized void register() {
@@ -71,6 +73,7 @@ public final class GTOOCMachines {
                     lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit"));
                 })
                 .register();
+        SpaceElevatorMachines.register(REGISTRATE);
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
@@ -128,6 +131,7 @@ public final class GTOOCMachines {
         if (circuitEncoder == null || !PartAbility.IMPORT_ITEMS.isApplicable(circuitEncoder.get())) {
             throw new IllegalStateException("Circuit encoder hatch failed to register its item input ability");
         }
+        SpaceElevatorMachines.verifyRegistration();
         if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");
         }

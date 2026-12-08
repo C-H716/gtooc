@@ -33,6 +33,13 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.gtooc]]
+modId="gtolib"
+mandatory=true
+versionRange="[26.11.10,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.gtooc]]
 modId="gtceu"
 mandatory=true
 versionRange="[26.11.26,)"

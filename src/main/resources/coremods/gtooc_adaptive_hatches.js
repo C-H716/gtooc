@@ -25,9 +25,19 @@ function initializeAdaptiveHatches(method) {
 
 function installAdaptiveRecipes(method) {
     var nodes = method.instructions.toArray();
+    var registered = false;
     for (var i = 0; i < nodes.length; i++) {
-        if (nodes[i].getOpcode() === Opcodes.RETURN) {
-            method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
+        var node = nodes[i];
+        if (node.getOpcode() === Opcodes.INVOKESTATIC
+            && node.owner === 'com/gregtechceu/gtceu/data/recipe/misc/RecyclingRecipes'
+            && node.name === 'init' && node.desc === '()V') {
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/SpaceElevatorRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            registered = true;
+        }
+        if (node.getOpcode() === Opcodes.RETURN) {
+            if (!registered) throw new Error('gtooc: space elevator recipe registration anchor not found');
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'install', '()V', ASMAPI.MethodType.STATIC));
             ASMAPI.log('INFO', 'gtooc: added adaptive recipe registration after GTO data initialization');
             return method;
