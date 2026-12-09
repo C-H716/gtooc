@@ -8,7 +8,6 @@ import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.transfer.key.KeyInventory;
 import com.gtocore.\u3164\u08ec\u08e4\u08e5;
 import com.gtocore.\u3164\u08fa\u08ef\u08e6;
-import io.netty.buffer.Unpooled;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -20,8 +19,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
@@ -49,7 +48,7 @@ final class PatternBufferTransfer {
         return null;
     }
 
-    String cut(ItemStack tool, CompoundTag data) {
+    String cut(ServerLevel level, CompoundTag preview) {
         if (hasProxies()) return "linked";
         if (!isIdle()) return "busy";
         if (hasUnfinishedPattern()) return "unfinished";
@@ -73,13 +72,17 @@ final class PatternBufferTransfer {
         var shared = saveStock(sharedStock());
         if (savedPatterns.isEmpty() && shared.isEmpty()) return "empty_source";
 
-        data.put("patterns", savedPatterns);
-        data.put("shared", shared);
-        data.putString("name", buffer.\u3164\u08fd\u08e5\u08fd());
-        data.putString("source", buffer.getDefinition().asItem().getDescriptionId());
-        data.putString("dimension", buffer.getLevel().dimension().location().toString());
-        data.putLong("position", buffer.getPos().asLong());
-        if (!fitsItemSync(tool, data)) return "too_large";
+        String name = buffer.\u3164\u08fd\u08e5\u08fd();
+        var payload = new CompoundTag();
+        payload.put("patterns", savedPatterns);
+        payload.put("shared", shared);
+        payload.putString("name", name);
+        preview.putUUID(PatternBufferCutStorage.PAYLOAD_ID, PatternBufferCutStorage.get(level).store(payload));
+        preview.putInt("patternCount", savedPatterns.size());
+        preview.putString("name", name);
+        preview.putString("source", buffer.getDefinition().asItem().getDescriptionId());
+        preview.putString("dimension", level.dimension().location().toString());
+        preview.putLong("position", buffer.getPos().asLong());
 
         for (int i = 0; i < savedPatterns.size(); i++) {
             int index = savedPatterns.getCompound(i).getInt("slot");
@@ -120,7 +123,7 @@ final class PatternBufferTransfer {
             }
             lastSlot = originalSlot;
             int index = compact ? i : originalSlot;
-            ItemStack pattern = ItemStack.of(saved.getCompound("pattern"));
+            ItemStack pattern = ItemStack.of(saved.getCompound("pattern").copy());
             if (pattern.isEmpty() || pattern.getCount() > patterns.getSlotLimit(index)
                     || !patterns.isItemValid(index, pattern)) {
                 return "incompatible";
@@ -240,7 +243,7 @@ final class PatternBufferTransfer {
             for (int i = 0; i < contents.size(); i++) {
                 var tag = contents.getCompound(i);
                 int slot = tag.getInt("slot");
-                var stack = GenericStack.readTag(tag);
+                var stack = GenericStack.readTag(tag.copy());
                 if (!tag.contains("slot", Tag.TAG_INT) || slot < 0 || slot >= storage.size() || !slots.add(slot)
                         || stack == null || stack.amount() <= 0 || !storage.acceptsEmpty(slot, stack.what())
                         || stack.amount() > Math.min(storage.slotLimit(slot), storage.limitFor(stack.what()))
@@ -255,21 +258,6 @@ final class PatternBufferTransfer {
 
     private static void clearStock(Map<String, KeyInventory<?>> stores) {
         stores.values().forEach(KeyInventory::clear);
-    }
-
-    private static boolean fitsItemSync(ItemStack tool, CompoundTag data) {
-        // 使用背包同步读取物品时的 NBT 限额，在移出样板之前验证完整标签可以同步。
-        var tag = tool.hasTag() ? tool.getTag().copy() : new CompoundTag();
-        tag.put(PatternBufferCutItem.CUT_DATA, data);
-        var packet = new FriendlyByteBuf(Unpooled.buffer());
-        try {
-            packet.writeNbt(tag);
-            return packet.readNbt() != null;
-        } catch (RuntimeException error) {
-            return false;
-        } finally {
-            packet.release();
-        }
     }
 
     private record PatternWrite(int slot, ItemStack pattern, boolean enabled, List<StockWrite> stock) {}

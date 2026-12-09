@@ -20,7 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class PatternBufferCutItem extends Item {
-    static final String CUT_DATA = "PatternBufferCut";
+    private static final String CUT_DATA = "PatternBufferCut";
     private static final String TOOLTIP = "tooltip.gtooc.me_pattern_buffer_cut.";
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GtoocMod.MOD_ID);
     public static final RegistryObject<PatternBufferCutItem> ITEM =
@@ -51,7 +51,7 @@ public final class PatternBufferCutItem extends Item {
                 message = "already_loaded";
             } else {
                 data = new CompoundTag();
-                message = buffer.cut(stack, data);
+                message = buffer.cut(player.serverLevel(), data);
                 if (message.equals("cut")) {
                     stack.addTagElement(CUT_DATA, data);
                     player.getInventory().setChanged();
@@ -60,8 +60,13 @@ public final class PatternBufferCutItem extends Item {
         } else if (data == null) {
             message = "empty_tool";
         } else {
-            message = buffer.paste(data);
+            var payloadId = data.hasUUID(PatternBufferCutStorage.PAYLOAD_ID)
+                    ? data.getUUID(PatternBufferCutStorage.PAYLOAD_ID) : null;
+            var storage = payloadId == null ? null : PatternBufferCutStorage.get(player.serverLevel());
+            CompoundTag payload = storage == null ? data : storage.find(payloadId);
+            message = payload == null ? "missing" : buffer.paste(payload);
             if (message.equals("pasted")) {
+                if (storage != null) storage.remove(payloadId);
                 stack.removeTagKey(CUT_DATA);
                 player.getInventory().setChanged();
             }
@@ -84,8 +89,9 @@ public final class PatternBufferCutItem extends Item {
         CompoundTag data = stack.getTagElement(CUT_DATA);
         if (data == null) return;
 
-        tooltip.add(Component.translatable(TOOLTIP + "patterns",
-                data.getList("patterns", Tag.TAG_COMPOUND).size()).withStyle(ChatFormatting.GOLD));
+        int count = data.contains("patternCount", Tag.TAG_INT) ? data.getInt("patternCount")
+                : data.getList("patterns", Tag.TAG_COMPOUND).size();
+        tooltip.add(Component.translatable(TOOLTIP + "patterns", count).withStyle(ChatFormatting.GOLD));
         String name = data.getString("name");
         Component source = name.isEmpty() ? Component.translatable(data.getString("source")) : Component.literal(name);
         tooltip.add(Component.translatable(TOOLTIP + "source", source).withStyle(ChatFormatting.AQUA));

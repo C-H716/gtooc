@@ -163,7 +163,7 @@
   "message.gtooc.me_pattern_buffer_cut.stock_without_pattern": "Empty the catalysts and circuit from slots that have no pattern.",
   "message.gtooc.me_pattern_buffer_cut.occupied": "Clear the target's patterns, catalysts and circuits before pasting.",
   "message.gtooc.me_pattern_buffer_cut.too_small": "The target has too few pattern slots.",
-  "message.gtooc.me_pattern_buffer_cut.too_large": "These contents exceed the item sync limit. Transfer them in smaller batches.",
+  "message.gtooc.me_pattern_buffer_cut.missing": "This save has no matching cut contents for the tool.",
   "message.gtooc.me_pattern_buffer_cut.incompatible": "The target cannot accept these patterns or configurations.",
   "message.gtooc.pattern_generator.fill_complete": "Inserted %s patterns",
   "message.gtooc.pattern_generator.fill_empty": "No patterns to fill. Generate patterns or move closer to their drops.",

@@ -163,7 +163,7 @@
   "message.gtooc.me_pattern_buffer_cut.stock_without_pattern": "请取出未安装样板的槽位中存放的催化剂和电路。",
   "message.gtooc.me_pattern_buffer_cut.occupied": "请先清空目标总成的样板、催化剂和电路。",
   "message.gtooc.me_pattern_buffer_cut.too_small": "目标总成的样板槽位不足。",
-  "message.gtooc.me_pattern_buffer_cut.too_large": "剪切内容超过物品同步上限，请分批搬移。",
+  "message.gtooc.me_pattern_buffer_cut.missing": "当前存档找不到该工具对应的剪切内容。",
   "message.gtooc.me_pattern_buffer_cut.incompatible": "目标总成无法接收这些样板或配置。",
   "message.gtooc.pattern_generator.fill_complete": "已填入 %s 张样板",
   "message.gtooc.pattern_generator.fill_empty": "没有可填入的样板，请先生成样板或靠近掉落的样板",
