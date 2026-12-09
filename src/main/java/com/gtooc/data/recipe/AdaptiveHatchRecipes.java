@@ -52,7 +52,7 @@ public final class AdaptiveHatchRecipes {
                 .save();
         // dev33 原生 UV 线程仓的制造配方消耗 UHV 电路。
         uvHatch(AdaptiveHatchKind.THREAD)
-                .inputItems(GTItems.ROBOT_ARM_UV, 4)
+                .inputItems(GTOMachines.THREAD_HATCH[GTValues.UV])
                 .save();
         uvHatch(AdaptiveHatchKind.ACCELERATE)
                 .inputItems(GTOMachines.ACCELERATE_HATCH[GTValues.UV])
