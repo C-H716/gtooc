@@ -25,6 +25,26 @@ function initializeAdaptiveHatches(method) {
     return method;
 }
 
+function registerRecipeTypes(method) {
+    var nodes = method.instructions.toArray();
+    for (var i = 1; i < nodes.length; i++) {
+        var node = nodes[i];
+        var registry = nodes[i - 1];
+        if (node.getOpcode() === Opcodes.INVOKEVIRTUAL
+            && node.owner === 'com/gregtechceu/gtceu/api/registry/GTRegistry$RL'
+            && node.name === 'freeze' && node.desc === '()V'
+            && registry.getOpcode() === Opcodes.GETSTATIC
+            && registry.owner === 'com/gregtechceu/gtceu/api/registry/GTRegistries'
+            && registry.name === 'RECIPE_TYPES') {
+            // GTOLib 的附属模组列表仅包含原生附属模组，配方类型须在注册表冻结前登记。
+            method.instructions.insertBefore(registry, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/GTOOCRecipeTypes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            return method;
+        }
+    }
+    throw new Error('gtooc: recipe type registry freeze anchor was not found in GTRecipeTypes.init()V');
+}
+
 function registerRecipes(method) {
     var nodes = method.instructions.toArray();
     for (var i = 0; i < nodes.length; i++) {
@@ -34,6 +54,8 @@ function registerRecipes(method) {
             && node.name === 'init' && node.desc === '()V') {
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/SpaceElevatorRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/MineralLiberationFlotationRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             // 在 GTOLib 重建配方表前登记，确保附属配方参与原生索引构建。
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
@@ -83,6 +105,15 @@ function addThreadModifierBudget(controller) {
 }
 
 var COREMOD = {
+    'register_gtooc_recipe_types': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gregtechceu.gtceu.common.data.GTRecipeTypes',
+            'methodName': 'init',
+            'methodDesc': '()V'
+        },
+        'transformer': registerRecipeTypes
+    },
     'initialize_adaptive_hatches': {
         'target': {
             'type': 'METHOD',

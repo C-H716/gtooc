@@ -43,6 +43,10 @@ public final class GTOOCCreativeModeTabs {
         if (circuitEncoder != null) {
             output.accept(circuitEncoder.asStack());
         }
+        MachineDefinition flotation = GTOOCMachines.mineralLiberationFlotationDefinition();
+        if (flotation != null) {
+            output.accept(flotation.asStack());
+        }
         SpaceElevatorMachines.addToCreativeTab(output);
         output.accept(PatternGeneratorItem.ITEM.get());
         output.accept(PatternBufferCutItem.ITEM.get());

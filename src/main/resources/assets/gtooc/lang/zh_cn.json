@@ -1,5 +1,12 @@
 {
   "itemGroup.gtooc.main": "GTOOC",
+  "block.gtooc.mineral_liberation_flotation_complex": "澄渊研浮联合机",
+  "gtooc.mineral_liberation_flotation": "联合研磨浮选",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.intro": "在 UHV 单步完成矿物解离与浮选。",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.batch": "每批处理 64 个粗矿或 2 个矿石方块，产出 3000 mB 对应矿物泡沫。",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.reagents": "每批消耗 1000 mB 蒸馏水，捕收剂和松节油消耗同产量原生浮选用量的 25%。",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.duration": "基础耗时 60 秒，富集硅岩为 120 秒。支持并行仓与普通超频。",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.hatches": "184 个仓位可替换为能源仓、激光靶仓、维护仓、并行仓或物品与流体 I/O 仓。",
   "block.gtooc.astral_foundry_nexus": "星穹铸造枢纽",
   "block.gtooc.stellar_prospecting_nexus": "星域勘采枢纽",
   "block.gtooc.mega_stellar_prospecting_nexus": "巨型星域勘采枢纽",

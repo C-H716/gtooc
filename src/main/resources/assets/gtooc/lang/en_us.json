@@ -1,5 +1,12 @@
 {
   "itemGroup.gtooc.main": "GTOOC",
+  "block.gtooc.mineral_liberation_flotation_complex": "Mineral Liberation-Flotation Complex",
+  "gtooc.mineral_liberation_flotation": "Integrated Liberation and Flotation",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.intro": "Combines mineral liberation and flotation in one UHV process.",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.batch": "Processes 64 raw ores or 2 ore blocks into 3,000 mB of the corresponding mineral froth per batch.",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.reagents": "Consumes 1,000 mB of distilled water and 25% of the collector and turpentine required by standard flotation for the same output.",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.duration": "Base duration is 60 seconds, or 120 seconds for enriched naquadah. Supports parallel hatches and standard overclocking.",
+  "tooltip.gtooc.mineral_liberation_flotation_complex.hatches": "184 positions accept energy hatches, laser targets, maintenance and parallel hatches, or item and fluid I/O.",
   "block.gtooc.astral_foundry_nexus": "Astral Foundry Nexus",
   "block.gtooc.stellar_prospecting_nexus": "Stellar Domain Prospecting Nexus",
   "block.gtooc.mega_stellar_prospecting_nexus": "Mega Stellar Domain Prospecting Nexus",

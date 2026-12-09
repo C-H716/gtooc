@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.gui.editor.EditableMachineUI;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
@@ -17,6 +18,7 @@ import com.gtooc.GtoocMod;
 import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
 import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveMaintenanceHatchMachine;
@@ -24,6 +26,7 @@ import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
+import com.gtooc.data.recipe.MineralLiberationFlotationRecipes;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.minecraft.network.chat.Component;
@@ -37,6 +40,7 @@ public final class GTOOCMachines {
     private static MachineDefinition terminal;
     private static MachineDefinition adaptiveMaintenanceHatch;
     private static MachineDefinition circuitEncoder;
+    private static MultiblockMachineDefinition mineralLiberationFlotation;
 
     private GTOOCMachines() {}
 
@@ -91,6 +95,7 @@ public final class GTOOCMachines {
                 })
                 .register();
         SpaceElevatorMachines.register(REGISTRATE);
+        mineralLiberationFlotation = MineralLiberationFlotationMachine.register(REGISTRATE);
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
@@ -148,6 +153,10 @@ public final class GTOOCMachines {
         return circuitEncoder;
     }
 
+    public static MultiblockMachineDefinition mineralLiberationFlotationDefinition() {
+        return mineralLiberationFlotation;
+    }
+
     public static void verifyRegistration() {
         if (adaptiveMaintenanceHatch == null || !PartAbility.MAINTENANCE.isApplicable(adaptiveMaintenanceHatch.get())) {
             throw new IllegalStateException("Adaptive maintenance hatch failed to register its maintenance ability");
@@ -156,6 +165,9 @@ public final class GTOOCMachines {
             throw new IllegalStateException("Circuit encoder hatch failed to register its item input ability");
         }
         SpaceElevatorMachines.verifyRegistration();
+        if (mineralLiberationFlotation == null || MineralLiberationFlotationRecipes.type() == null) {
+            throw new IllegalStateException("Mineral Liberation-Flotation Complex failed to register");
+        }
         if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");
         }
