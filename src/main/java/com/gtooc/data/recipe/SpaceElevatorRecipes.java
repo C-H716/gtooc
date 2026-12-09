@@ -19,7 +19,7 @@ public final class SpaceElevatorRecipes {
     private SpaceElevatorRecipes() {}
 
     public static void register() {
-        assembly("astral_convergence_nexus", GTValues.OpV, 9600, 32_768, "assembler_module", 4096)
+        assembly("astral_foundry_nexus", GTValues.OpV, 9600, 32_768, "assembler_module", 4096)
                 .inputItems(gto("space_elevator"), 32)
                 .inputItems(gto("assembler_module"), 32)
                 .inputItems(gto("space_elevator_power_module_5"), 32)
@@ -31,7 +31,7 @@ public final class SpaceElevatorRecipes {
                 .inputItems(GTItems.ROBOT_ARM_OpV, 8)
                 .save();
 
-        assembly("nebula_reaper", GTValues.UXV, 3600, 20_480, "resource_collection_module", 1024)
+        assembly("stellar_prospecting_nexus", GTValues.UXV, 3600, 20_480, "resource_collection_module", 1024)
                 .inputItems(gto("space_elevator"), 16)
                 .inputItems(gto("resource_collection_module"), 32)
                 .inputItems(gto("advanced_infinite_driller"), 32)
@@ -44,8 +44,8 @@ public final class SpaceElevatorRecipes {
                 .inputItems(GTItems.FIELD_GENERATOR_UXV, 8)
                 .save();
 
-        upgrade("giant_nebula_reaper", "nebula_reaper", "mega_se_mining");
-        upgrade("giant_astral_convergence_nexus", "astral_convergence_nexus", "mega_se_assembler");
+        upgrade("mega_stellar_prospecting_nexus", "stellar_prospecting_nexus", "mega_se_mining");
+        upgrade("mega_astral_foundry_nexus", "astral_foundry_nexus", "mega_se_assembler");
 
         assembly("thread_modifier_hatch", GTValues.MAX, 14_400, 65_536, "max_field_generator", 16_384)
                 .inputItems(gto("eye_of_harmony"), 4)

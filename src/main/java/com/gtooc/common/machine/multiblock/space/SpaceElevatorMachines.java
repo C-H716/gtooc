@@ -55,13 +55,13 @@ public final class SpaceElevatorMachines {
                 .register();
 
         modules = List.of(
-                registerModule(registrate, "astral_convergence_nexus", "Space Elevator Assembly Module",
+                registerModule(registrate, "astral_foundry_nexus", "Astral Foundry Nexus",
                         MultiBlockD.ASSEMBLER_MODULE, SpaceElevatorStructures::pattern, false, false),
-                registerModule(registrate, "nebula_reaper", "Space Elevator Resource Collection Module",
+                registerModule(registrate, "stellar_prospecting_nexus", "Stellar Domain Prospecting Nexus",
                         MultiBlockD.RESOURCE_COLLECTION_MODULE, SpaceElevatorStructures::pattern, false, true),
-                registerModule(registrate, "giant_nebula_reaper", "Mega Space Elevator Resource Collection Module",
+                registerModule(registrate, "mega_stellar_prospecting_nexus", "Mega Stellar Domain Prospecting Nexus",
                         MultiBlockH.MEGA_RESOURCE_MINING, SpaceElevatorStructures::megaReaperPattern, true, true),
-                registerModule(registrate, "giant_astral_convergence_nexus", "Mega Space Elevator Assembly Module",
+                registerModule(registrate, "mega_astral_foundry_nexus", "Mega Astral Foundry Nexus",
                         MultiBlockH.MEGA_ASSEMBLER, SpaceElevatorStructures::megaAstralConvergenceNexusPattern, true, false));
     }
 

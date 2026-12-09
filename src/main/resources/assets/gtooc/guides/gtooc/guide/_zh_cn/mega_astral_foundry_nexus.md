@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: 巨型太空电梯装配模块
-  icon: gtooc:giant_astral_convergence_nexus
+  title: 巨构星穹铸造枢纽
+  icon: gtooc:mega_astral_foundry_nexus
   parent: index.md
   position: 110
 item_ids:
-  - gtooc:giant_astral_convergence_nexus
+  - gtooc:mega_astral_foundry_nexus
 ---
 
-# 巨型太空电梯装配模块
+# 巨构星穹铸造枢纽
 
-<BlockImage id="gtooc:giant_astral_convergence_nexus" scale="4" />
+<BlockImage id="gtooc:mega_astral_foundry_nexus" scale="4" />
 
 该模块用于通天之路巨型太空电梯的组装。按 EMI 中的 **15 × 6 × 5** 结构预览搭建，并将其安装到巨型组装位置。连接的太空电梯成型且运行后，模块才会推进配方。
 

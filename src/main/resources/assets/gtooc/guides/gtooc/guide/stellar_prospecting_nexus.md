@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: Space Elevator Resource Collection Module
-  icon: gtooc:nebula_reaper
+  title: Stellar Domain Prospecting Nexus
+  icon: gtooc:stellar_prospecting_nexus
   parent: index.md
   position: 90
 item_ids:
-  - gtooc:nebula_reaper
+  - gtooc:stellar_prospecting_nexus
 ---
 
-# Space Elevator Resource Collection Module
+# Stellar Domain Prospecting Nexus
 
-<BlockImage id="gtooc:nebula_reaper" scale="4" />
+<BlockImage id="gtooc:stellar_prospecting_nexus" scale="4" />
 
 The module collects resources for the standard GTO space elevator. Build the **3 × 5 × 5** structure preview and mount it in the elevator's resource collection module position. The connected elevator must be formed and running before recipes can progress.
 

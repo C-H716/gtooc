@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: 太空电梯装配模块
-  icon: gtooc:astral_convergence_nexus
+  title: 星穹铸造枢纽
+  icon: gtooc:astral_foundry_nexus
   parent: index.md
   position: 80
 item_ids:
-  - gtooc:astral_convergence_nexus
+  - gtooc:astral_foundry_nexus
 ---
 
-# 太空电梯装配模块
+# 星穹铸造枢纽
 
-<BlockImage id="gtooc:astral_convergence_nexus" scale="4" />
+<BlockImage id="gtooc:astral_foundry_nexus" scale="4" />
 
 该模块用于 GTO 标准太空电梯的组装。按 EMI 中的 **3 × 5 × 5** 结构预览搭建，并将其安装到电梯的组装模块位置。连接的太空电梯成型且运行后，模块才会推进配方。
 

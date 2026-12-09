@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: 巨型太空电梯资源采集模块
-  icon: gtooc:giant_nebula_reaper
+  title: 巨构星域勘采枢纽
+  icon: gtooc:mega_stellar_prospecting_nexus
   parent: index.md
   position: 100
 item_ids:
-  - gtooc:giant_nebula_reaper
+  - gtooc:mega_stellar_prospecting_nexus
 ---
 
-# 巨型太空电梯资源采集模块
+# 巨构星域勘采枢纽
 
-<BlockImage id="gtooc:giant_nebula_reaper" scale="4" />
+<BlockImage id="gtooc:mega_stellar_prospecting_nexus" scale="4" />
 
 该模块用于通天之路巨型太空电梯的资源采集。按 EMI 中的 **15 × 6 × 5** 结构预览搭建，并将其安装到巨型资源采集位置。模块并行上限由电梯电力模块等级决定。
 

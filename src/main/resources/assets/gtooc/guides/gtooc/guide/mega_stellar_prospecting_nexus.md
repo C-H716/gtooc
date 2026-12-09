@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: Mega Space Elevator Resource Collection Module
-  icon: gtooc:giant_nebula_reaper
+  title: Mega Stellar Domain Prospecting Nexus
+  icon: gtooc:mega_stellar_prospecting_nexus
   parent: index.md
   position: 100
 item_ids:
-  - gtooc:giant_nebula_reaper
+  - gtooc:mega_stellar_prospecting_nexus
 ---
 
-# Mega Space Elevator Resource Collection Module
+# Mega Stellar Domain Prospecting Nexus
 
-<BlockImage id="gtooc:giant_nebula_reaper" scale="4" />
+<BlockImage id="gtooc:mega_stellar_prospecting_nexus" scale="4" />
 
 The module collects resources for the Road of Heaven mega space elevator. Build the **15 × 6 × 5** structure preview and mount it in the mega resource mining position. It uses the elevator's power module tier to determine its parallel limit.
 

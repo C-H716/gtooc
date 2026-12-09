@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: Mega Space Elevator Assembly Module
-  icon: gtooc:giant_astral_convergence_nexus
+  title: Mega Astral Foundry Nexus
+  icon: gtooc:mega_astral_foundry_nexus
   parent: index.md
   position: 110
 item_ids:
-  - gtooc:giant_astral_convergence_nexus
+  - gtooc:mega_astral_foundry_nexus
 ---
 
-# Mega Space Elevator Assembly Module
+# Mega Astral Foundry Nexus
 
-<BlockImage id="gtooc:giant_astral_convergence_nexus" scale="4" />
+<BlockImage id="gtooc:mega_astral_foundry_nexus" scale="4" />
 
 The module provides assembly capability for the Road of Heaven mega space elevator. Build the **15 × 6 × 5** structure preview and mount it in the mega assembler position. The connected elevator must be formed and running before recipes can progress.
 

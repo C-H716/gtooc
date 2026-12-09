@@ -1,16 +1,16 @@
 ---
 navigation:
-  title: Space Elevator Assembly Module
-  icon: gtooc:astral_convergence_nexus
+  title: Astral Foundry Nexus
+  icon: gtooc:astral_foundry_nexus
   parent: index.md
   position: 80
 item_ids:
-  - gtooc:astral_convergence_nexus
+  - gtooc:astral_foundry_nexus
 ---
 
-# Space Elevator Assembly Module
+# Astral Foundry Nexus
 
-<BlockImage id="gtooc:astral_convergence_nexus" scale="4" />
+<BlockImage id="gtooc:astral_foundry_nexus" scale="4" />
 
 The module provides assembly capability for the standard GTO space elevator. Build the **3 × 5 × 5** structure preview and mount it in the elevator's assembly module position. The connected elevator must be formed and running before recipes can progress.
 
