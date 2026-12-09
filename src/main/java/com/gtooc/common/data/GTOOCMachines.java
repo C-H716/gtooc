@@ -18,6 +18,7 @@ import com.gtooc.GtoocMod;
 import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
 import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
@@ -26,6 +27,7 @@ import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
+import com.gtooc.data.recipe.LanthanideRefiningRecipes;
 import com.gtooc.data.recipe.MineralLiberationFlotationRecipes;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -41,6 +43,7 @@ public final class GTOOCMachines {
     private static MachineDefinition adaptiveMaintenanceHatch;
     private static MachineDefinition circuitEncoder;
     private static MultiblockMachineDefinition mineralLiberationFlotation;
+    private static MultiblockMachineDefinition lanthanideRefiningHub;
 
     private GTOOCMachines() {}
 
@@ -96,6 +99,7 @@ public final class GTOOCMachines {
                 .register();
         SpaceElevatorMachines.register(REGISTRATE);
         mineralLiberationFlotation = MineralLiberationFlotationMachine.register(REGISTRATE);
+        lanthanideRefiningHub = LanthanideRefiningHub.register(REGISTRATE);
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
@@ -157,6 +161,10 @@ public final class GTOOCMachines {
         return mineralLiberationFlotation;
     }
 
+    public static MultiblockMachineDefinition lanthanideRefiningHubDefinition() {
+        return lanthanideRefiningHub;
+    }
+
     public static void verifyRegistration() {
         if (adaptiveMaintenanceHatch == null || !PartAbility.MAINTENANCE.isApplicable(adaptiveMaintenanceHatch.get())) {
             throw new IllegalStateException("Adaptive maintenance hatch failed to register its maintenance ability");
@@ -167,6 +175,9 @@ public final class GTOOCMachines {
         SpaceElevatorMachines.verifyRegistration();
         if (mineralLiberationFlotation == null || MineralLiberationFlotationRecipes.type() == null) {
             throw new IllegalStateException("Mineral Liberation-Flotation Complex failed to register");
+        }
+        if (lanthanideRefiningHub == null || LanthanideRefiningRecipes.type() == null) {
+            throw new IllegalStateException("Lanthanide Co-Extraction Refining Hub failed to register");
         }
         if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");

@@ -47,6 +47,10 @@ public final class GTOOCCreativeModeTabs {
         if (flotation != null) {
             output.accept(flotation.asStack());
         }
+        MachineDefinition refinery = GTOOCMachines.lanthanideRefiningHubDefinition();
+        if (refinery != null) {
+            output.accept(refinery.asStack());
+        }
         SpaceElevatorMachines.addToCreativeTab(output);
         output.accept(PatternGeneratorItem.ITEM.get());
         output.accept(PatternBufferCutItem.ITEM.get());

@@ -13,6 +13,7 @@ public final class GTOOCRecipeTypes {
 
     public static void register() {
         MineralLiberationFlotationRecipes.registerType();
+        LanthanideRefiningRecipes.registerType();
     }
 
     static GTRecipeType register(ResourceLocation id, int itemInputs, int itemOutputs, int fluidInputs, int fluidOutputs) {
