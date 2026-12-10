@@ -2,6 +2,7 @@ package com.gtooc.common.machine.multiblock;
 
 import appeng.api.stacks.AEItemKey;
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
+import com.gregtechceu.gtceu.api.gui.fancy.FancyMachineUIWidget;
 import com.gregtechceu.gtceu.api.machine.ConditionalSubscriptionHandler;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -17,6 +18,7 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.uipro.window.WindowAnchor;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
@@ -35,6 +37,7 @@ import com.gtolib.\u3164\u08fe\u08e6\u08f4;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.data.recipe.ArcanicAstrographRecipes;
 import com.hepdd.gtmthings.utils.TeamUtil;
+import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -69,8 +72,9 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     public static final String ID = "arcanic_astrograph";
     private static final String TEXT = "tooltip.gtooc." + ID + ".";
     private static final int BASE_PARALLEL = 2048;
-    private static final int ARRAY_LIMIT = 42_441;
-    private static final long FLUID_RESERVE = 1_024_000_000L;
+    private static final int INITIAL_RECIPE_SEARCH_INTERVAL = 5;
+    static final int ARRAY_LIMIT = 42_441;
+    static final long FLUID_RESERVE = 1_024_000_000L;
     private static final BigInteger COSMOS_BASE_STARTUP_EU = BigInteger.valueOf(5_277_655_810_867_200L);
     private static final BigInteger COMPRESSION_STARTUP_EU = BigInteger.valueOf(Long.MAX_VALUE);
 
@@ -83,10 +87,10 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private int bufferedArrays;
     @SaveToDisk
     private int pendingCompressedOutputs;
-    @SaveToDisk
     @SyncToClient
     @Nullable
     private ResourceLocation simulationDimension;
+    @SaveToDisk
     private long hydrogen;
     @SaveToDisk
     private long helium;
@@ -101,13 +105,13 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private final ConditionalSubscriptionHandler reserves;
     private final \u3164\u08f7\u08fc\u08e4 wirelessPort;
     private int overclockStage;
+    @Nullable
+    private GTRecipe renderedRecipe;
 
     private ArcanicAstrographMachine(MetaMachineBlockEntity holder) {
         super(holder);
         reserves = new ConditionalSubscriptionHandler(this, this::update, 20, this::isFormed);
         // 无线能源账户默认使用 GTCEu 在放置控制器时记录的所有者；已有星阵所有者数据优先保留。
-    @Nullable
-    private GTRecipe renderedRecipe;
         wirelessPort = new \u3164\u08f7\u08fc\u08e4(\u3164\u08fe\u08e6\u08f4.HARMONY, new WirelessContext(), 0);
     }
 
@@ -197,6 +201,72 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         return parallelAmount >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) parallelAmount;
     }
 
+    int getInstalledArrays() {
+        return installedArrays;
+    }
+
+    int getConfiguredParallelLimit() {
+        return BASE_PARALLEL + installedArrays;
+    }
+
+    int getBufferedArrays() {
+        return bufferedArrays;
+    }
+
+    int getPendingCompressedOutputs() {
+        return pendingCompressedOutputs;
+    }
+
+    long getHydrogenReserve() {
+        return hydrogen;
+    }
+
+    long getHeliumReserve() {
+        return helium;
+    }
+
+    int getHarmonyTier() {
+        return harmonyTier;
+    }
+
+    int getHarmonyRuns() {
+        return harmonyRuns;
+    }
+
+    int getOverclockStage() {
+        return overclockStage;
+    }
+
+    boolean isCompressionModeSelected() {
+        return getRecipeType() == ArcanicAstrographRecipes.compressionType();
+    }
+
+    @Override
+    public void setActiveRecipeType(int index) {
+        int previous = getActiveRecipeType();
+        super.setActiveRecipeType(index);
+        if (previous == index || !(getLevel() instanceof ServerLevel)) {
+            return;
+        }
+        getHolder().setChanged();
+        var logic = getRecipeLogic();
+        // 空闲搜索的退避属于旧模式。运行中的配方继续执行，完成后按新模式搜索。
+        if (!logic.isActive() && logic.interval > INITIAL_RECIPE_SEARCH_INTERVAL) {
+            logic.unsubscribe();
+            logic.interval = INITIAL_RECIPE_SEARCH_INTERVAL;
+            logic.updateTickSubscription();
+        }
+    }
+
+    BigInteger getWirelessStored() {
+        // 对应 GTOCore 26.11.10 API 的 EnergyPort.account().totalStorage()；dev33 运行时 JAR 混淆了相关成员名，编译调用须匹配其二进制名称。
+        return wirelessPort.\u3164\u08e6\u08e8\u08fb().\u3164\u08e5\u08f3\u08f0();
+    }
+
+    Component getWirelessStorageReadout() {
+        return GridReadouts.storage(wirelessPort.\u3164\u08e6\u08e8\u08fb());
+    }
+
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
@@ -279,6 +349,10 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     @Override
     public boolean findRecipe(GTRecipeType type, BiPredicate<RecipeHandlerUnit, GTRecipeDefinition> check,
                               @Nullable GTRecipeDefinition lockedRecipe) {
+        if (lockedRecipe != null && lockedRecipe.recipeType != type) {
+            getRecipeLogic().setLockedRecipe(null);
+            lockedRecipe = null;
+        }
         if (type != ArcanicAstrographRecipes.compressionType()) {
             return super.findRecipe(type, check, lockedRecipe);
         }
@@ -373,7 +447,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     }
 
     @Nullable
-    private UUID wirelessOwner() {
+    UUID wirelessOwner() {
         return arrayOwner == null ? getOwnerUUID() : arrayOwner;
     }
 
@@ -381,22 +455,22 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         return recipe.data.getInt(GTORecipeDataKeys.TIER);
     }
 
-    private static int highestSimulationTier() {
+    static int highestSimulationTier() {
         return GTORecipeTypes.COSMOS_SIMULATION_RECIPES.recipes.values().stream()
                 .mapToInt(recipe -> recipe.data.getInt(GTORecipeDataKeys.TIER))
                 .max()
                 .orElse(1);
     }
 
-    private int runsForUpgrade() {
+    int runsForUpgrade() {
         return 17 + 4 * harmonyTier;
     }
 
-    private static boolean isCompression(GTRecipe recipe) {
+    static boolean isCompression(GTRecipe recipe) {
         return recipe != null && recipe.definition.recipeType == ArcanicAstrographRecipes.compressionType();
     }
 
-    private BigInteger startupCost(boolean compression) {
+    BigInteger startupCost(boolean compression) {
         return compression ? COMPRESSION_STARTUP_EU : COSMOS_BASE_STARTUP_EU.shiftLeft(3 * overclockStage - 1);
     }
 
@@ -451,7 +525,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         super.afterWorking();
     }
 
-    private double compressionChance() {
+    double compressionChance() {
         return 0.3 + 0.7 * Math.pow(installedArrays / (double) ARRAY_LIMIT, 1.5);
     }
 
@@ -487,6 +561,26 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     }
 
     @Override
+    public Widget createMainPage(FancyMachineUIWidget widget) {
+        return ArcanicAstrographFlowPage.create(this, widget);
+    }
+
+    @Override
+    public boolean hasPlayerInventory() {
+        return false;
+    }
+
+    @Override
+    public boolean windowHasPlayerInventory() {
+        return true;
+    }
+
+    @Override
+    public WindowAnchor windowAnchor() {
+        return WindowAnchor.CENTER;
+    }
+
+    @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void customText(List readouts) {
         // dev33 的 GTOLib 编译声明省略了 List 的类型参数，运行时该列表由多方块页面填充组件。
@@ -504,20 +598,26 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             lines.add(Component.translatable(TEXT + "owner", TeamUtil.getName(level, owner)));
             lines.add(GridReadouts.storage(wirelessPort.\u3164\u08e6\u08e8\u08fb()));
         }
-        lines.add(Component.translatable(TEXT + "stage", overclockStage));
-        if (overclockStage > 0) {
-            lines.add(Component.translatable(TEXT + "cosmos_startup", FormattingUtil.formatNumbers(startupCost(false))));
+        boolean compression = isCompressionModeSelected();
+        if (compression) {
+            lines.add(Component.translatable(TEXT + "compression_startup", FormattingUtil.formatNumbers(COMPRESSION_STARTUP_EU)));
+        } else {
+            lines.add(Component.translatable(TEXT + "stage", overclockStage));
+            if (overclockStage > 0) {
+                lines.add(Component.translatable(TEXT + "cosmos_startup", FormattingUtil.formatNumbers(startupCost(false))));
+            }
         }
-        lines.add(Component.translatable(TEXT + "compression_startup", FormattingUtil.formatNumbers(COMPRESSION_STARTUP_EU)));
         lines.add(Component.translatable(TEXT + "hydrogen", FormattingUtil.formatNumbers(hydrogen),
                 FormattingUtil.formatNumbers(FLUID_RESERVE)));
         lines.add(Component.translatable(TEXT + "helium", FormattingUtil.formatNumbers(helium),
                 FormattingUtil.formatNumbers(FLUID_RESERVE)));
         lines.add(Component.translatable(TEXT + "arrays", installedArrays, ARRAY_LIMIT));
         lines.add(Component.translatable(TEXT + "parallel", BASE_PARALLEL + installedArrays));
-        lines.add(Component.translatable(TEXT + "compression_chance",
-                String.format(Locale.ROOT, "%.2f%%", compressionChance() * 100)));
-        lines.add(Component.translatable(TEXT + "buffer", bufferedArrays, pendingCompressedOutputs));
+        if (compression) {
+            lines.add(Component.translatable(TEXT + "compression_chance",
+                    String.format(Locale.ROOT, "%.2f%%", compressionChance() * 100)));
+            lines.add(Component.translatable(TEXT + "buffer", bufferedArrays, pendingCompressedOutputs));
+        }
     }
 
     private final class WirelessContext implements \u3164\u08f7\u08fc\u08e4.\u3164\u08f8\u08e9\u08fb {
