@@ -15,7 +15,7 @@ item_ids:
 
 Research the Eye of Harmony with a blank Microcosm in a Research Station, then craft the controller in the Suprachronal Assembly Line. Build the **33 × 33 × 33** structure shown in EMI and connect item and fluid inputs and outputs.
 
-By default, the controller uses the placing player's wireless energy account, so it can run before any arrays are installed. Sneak-right-click the formed controller to install Astral Arrays. If the placer is not recorded, the first successful installation binds the installer’s wireless energy account, and further installations require the same player. The machine starts at 2,048 parallel, gains one per ordinary array, and gains 1,024 per <ItemLink id="gtooc:compressed_astral_array" />. The 42,441-array cap gives 44,489 maximum parallel. Breaking the controller returns its arrays.
+By default, the controller uses the placing player's wireless energy account, so it can run before any arrays are installed. Any player may sneak-right-click the formed controller to install Astral Arrays. If the placer is not recorded, the first installation that accepts at least one array binds the installer’s wireless energy account; an installation that accepts zero arrays does not bind an account. The machine starts at 2,048 parallel, gains one per ordinary array, and gains 1,024 per <ItemLink id="gtooc:compressed_astral_array" />. The 42,441-array cap gives 44,489 maximum parallel. Breaking the controller returns its arrays.
 
 Each run consumes 1,024,000,000 mB each of hydrogen and helium, plus a one-time wireless energy payment. Multiple fluid input hatches can supply the two reserves. Use circuits 1–4 to set the Cosmos Simulation overclock stage. Running simulation recipes at the current tier unlocks higher tiers.
 

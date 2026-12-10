@@ -135,13 +135,14 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     }
 
     public int installArrays(UUID player, int stackSize, boolean compressed) {
-        if (!isFormed() || (arrayOwner != null && !arrayOwner.equals(player))) {
+        UUID owner = wirelessOwner();
+        if (!isFormed()) {
             return 0;
         }
         int equivalent = compressed ? COMPRESSION_RATIO : 1;
         int accepted = Math.max(0, Math.min(stackSize, (ARRAY_LIMIT - installedArrays) / equivalent));
         if (accepted > 0) {
-            arrayOwner = player;
+            arrayOwner = owner == null ? player : owner;
             installedArrays += accepted * equivalent;
             getHolder().setChanged();
             getRecipeLogic().updateTickSubscription();
