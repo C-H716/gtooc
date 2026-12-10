@@ -1,6 +1,8 @@
 package com.gtooc.client.renderer.machine;
 
 import com.gtooc.GtoocMod;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -50,7 +52,15 @@ public final class AstrographCelestialLayers extends RenderStateShard {
         event.registerShader(new ShaderInstance(event.getResourceProvider(), id("astrograph_surface"),
                 DefaultVertexFormat.POSITION_COLOR_TEX), shader -> surfaceShader = shader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), id("astrograph_glow"),
-                DefaultVertexFormat.POSITION_COLOR_TEX), shader -> glowShader = shader);
+                DefaultVertexFormat.POSITION_COLOR_TEX) {
+            @Override
+            public void apply() {
+                super.apply();
+                // 先沿用原版纹理着色器的混合缓存，再为当前辉光批次设置加法混合。
+                // 将加法混合登记到着色器缓存会使原版暗角绘制覆盖其专用混合因子。
+                RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+            }
+        }, shader -> glowShader = shader);
     }
 
     static void renderSpace(PoseStack pose, MultiBufferSource buffers) {

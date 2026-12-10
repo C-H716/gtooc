@@ -1,5 +1,5 @@
 {
-  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1"},
+  "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
   "vertex": "gtooc:astrograph",
   "fragment": "gtooc:astrograph",
   "attributes": ["Position", "Color", "UV0"],
