@@ -19,12 +19,14 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gto.datasynclib.annotations.SaveToDisk;
+import com.gto.datasynclib.annotations.SyncToClient;
 import com.gtocore.\u3164\u08f6\u08e4\u08e9;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTORecipeDataKeys;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.wireless.energy.GridReadouts;
 import com.gtocore.common.wireless.energy.WirelessIdle;
+import com.gtooc.client.renderer.machine.ArcanicAstrographRenderer;
 import com.gtolib.\u3164\u08f7\u08fc\u08e4;
 import com.gtolib.\u3164\u08fa\u08f7\u08ee;
 import com.gtolib.\u3164\u08fb\u08e7\u08fe;
@@ -70,7 +72,10 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private static final BigInteger COMPRESSION_STARTUP_EU = BigInteger.valueOf(Long.MAX_VALUE);
 
     @SaveToDisk
+    @SyncToClient
     private int installedArrays;
+    @SyncToClient
+    private boolean compressionCycleActive;
     @SaveToDisk
     private int bufferedArrays;
     @SaveToDisk
@@ -104,8 +109,8 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
                 .nonYAxisRotation()
                 .recipeTypes(GTORecipeTypes.COSMOS_SIMULATION_RECIPES, ArcanicAstrographRecipes.compressionType())
                 .appearanceBlock(GTOBlocks.CREATE_CASING::get)
-                .workableCasingRenderer(ResourceLocation.fromNamespaceAndPath("gtocore", "block/casings/create_casing"),
-                        ResourceLocation.fromNamespaceAndPath("gtocore", "block/multiblock/cosmos_simulation"))
+                .renderer(ArcanicAstrographRenderer::new)
+                .hasTESR(true)
                 .structure(ArcanicAstrographMachine::structure)
                 .partAppearance((machine, direction, position) -> GTBlocks.HIGH_POWER_CASING.get().defaultBlockState())
                 .tips(Component.translatable(TEXT + "intro"), Component.translatable(TEXT + "arrays_hint"),
@@ -150,6 +155,28 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         return accepted;
     }
 
+    public boolean isCompressionCycleActive() {
+        return compressionCycleActive;
+    }
+
+    private void setCompressionCycleActive(boolean active) {
+        if (compressionCycleActive != active) {
+            compressionCycleActive = active;
+            requestSync();
+        }
+    }
+
+    /** 根据已安装星阵数计算轨道展示使用的并行规模。 */
+    public int getOrbitParallelAmount() {
+        if (installedArrays <= 0) {
+            return BASE_PARALLEL;
+        }
+        int exponent = (int) Math.floor(Math.log(8.0 * installedArrays) / Math.log(1.7));
+        long additional = (long) (Math.pow(2.0, exponent) * 128.0);
+        long parallelAmount = BASE_PARALLEL + additional;
+        return parallelAmount >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) parallelAmount;
+    }
+
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
@@ -162,6 +189,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
 
     @Override
     public void onStructureInvalid() {
+        setCompressionCycleActive(false);
         reserves.unsubscribe();
         super.onStructureInvalid();
     }
@@ -274,6 +302,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         if (!consumed) {
             return false;
         }
+        setCompressionCycleActive(compression);
         hydrogen -= FLUID_RESERVE;
         helium -= FLUID_RESERVE;
         if (!compression && harmonyTier < highestSimulationTier() && harmonyTier == recipeTier(recipe)
@@ -334,9 +363,13 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     public void onWorking() {
         super.onWorking();
         var logic = getRecipeLogic();
-        if (getLevel() instanceof ServerLevel level && isCompression(logic.getLastRecipe())
-                && logic.getProgress() % 10 == 0) {
-            collectArrays(level);
+        if (getLevel() instanceof ServerLevel level) {
+            boolean compression = isCompression(logic.getLastRecipe());
+            // 存档恢复后以正在执行的配方重建客户端渲染状态。
+            setCompressionCycleActive(compression);
+            if (compression && logic.getProgress() % 10 == 0) {
+                collectArrays(level);
+            }
         }
     }
 
@@ -373,6 +406,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             }
             flushCompressedOutputs();
         }
+        setCompressionCycleActive(false);
         super.afterWorking();
     }
 

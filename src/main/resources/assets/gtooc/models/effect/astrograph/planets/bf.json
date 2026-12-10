@@ -1,0 +1,13 @@
+{
+  "parent": "gtooc:effect/astrograph/planet_cube",
+  "ambientocclusion": false,
+  "textures": {
+    "down": "gtooc:effect/astrograph/planets/bf/bottom",
+    "up": "gtooc:effect/astrograph/planets/bf/top",
+    "north": "gtooc:effect/astrograph/planets/bf/back",
+    "south": "gtooc:effect/astrograph/planets/bf/front",
+    "west": "gtooc:effect/astrograph/planets/bf/left",
+    "east": "gtooc:effect/astrograph/planets/bf/right",
+    "particle": "gtooc:effect/astrograph/planets/bf/back"
+  }
+}
