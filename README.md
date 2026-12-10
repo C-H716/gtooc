@@ -50,6 +50,12 @@ GTOOC 是面向 GTO 0.6.0-dev33 的 Minecraft 1.20.1 Forge 扩展模组，添加
 - **样板生成工具**：按机器、配方类型、电路和材料条件筛选配方，预览后免费生成样板；支持本地预设导入与分享。
 - **样板总成剪切工具**：搬移空闲 ME 样板总成中的样板和配置。
 
+### FTB Quests 任务章节
+
+安装 FTB Quests 后，GTOOC 会自动添加“GTOOC 扩展”任务章节。章节按样板工具、自适配仓、高阶多方块和太空电梯分类，并使用电压图标标识相应内容的制造阶段。
+
+更新旧章节时会尝试保留已有任务和子任务 ID，并将原章节归档到 `config/ftbquests/legacy_chapters`。章节内容和 ID 的维护规则见 [FTB Quests 章节维护](docs/ftbquests_chapter.md)。
+
 ## 安装
 
 将 `gtooc-<版本>.jar` 放入使用上述环境的 Forge `mods` 目录，并确保整合包中的必需模组版本符合表格。GTOOC 是针对 GTO 0.6.0-dev33 构建的扩展，不应与其他 GTO 版本混用。
