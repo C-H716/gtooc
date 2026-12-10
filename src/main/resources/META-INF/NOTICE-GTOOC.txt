@@ -66,6 +66,7 @@ GTLAdditions
 GTCEu 来源与 GTOOC 修改
 -----------------------
 
+- `assets/gtceu/models/block/machine/hull_machine.json`、`assets/gtceu/models/block/overlay/front.json` 与 `front_emissive.json`：开发参考模型，直接提取自 GTCEu GTO Edition 26.11.26，文件与该版本 JAR 中的对应资源字节一致。项目：https://github.com/GregTech-Odyssey/GregTech-Modern/；作者：KilaBash、screret、serenibyss、Tech22、YoungOnion、Mikerooni、Ghostipedia 及其他贡献者；许可证：LGPL-3.0，依据该 JAR 的 `META-INF/mods.toml`。这些参考模型不打包到 GTOOC JAR。
 - `assets/gtooc/textures/item/adaptive_hatch_link_flash.png`：原始素材来自 [GTCEu / GregTech CEu Modern](https://github.com/GregTechCEu/GregTech-Modern) 的闪存贴图，由 C-H716 在此基础上修改，用于 GTOOC 的自适配仓绑定闪存。该文件不是 GTL-Enhancedcore 或 GTLAdditions 的原始资源。
 - `assets/gtooc/textures/item/adaptive_hatch_link_flash.png.mcmeta`：配合上述修改后的闪存贴图使用，由 C-H716 为 GTOOC 添加的动画配置。
 - `assets/gtooc/models/item/adaptive_hatch_link_card.json`：GTOOC 定制模型，引用上述修改后的闪存贴图。
