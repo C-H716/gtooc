@@ -38,7 +38,7 @@ public final class AdaptiveHatchRecipes {
 
         assembler(AdaptiveHatchKind.PARALLEL.id(), GTValues.IV, 400)
                 .inputItems(new ItemStack(Objects.requireNonNull(
-                        ForgeRegistries.ITEMS.getValue(new ResourceLocation("gtceu", "iv_parallel_hatch")),
+                        ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("gtceu", "iv_parallel_hatch")),
                         "IV parallel hatch is not registered")))
                 .inputItems(GTItems.SENSOR_IV, 4)
                 .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.IV])
@@ -79,14 +79,15 @@ public final class AdaptiveHatchRecipes {
         new GTRecipeBuilder(hatch.getId(), GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
                 .EUt(GTValues.VA[tier]).tier(tier).duration(12_000)
                 .inputItems(GTMachines.HULL[tier])
-                .inputItems(GTMachines.AUTO_MAINTENANCE_HATCH, 4)
-                .inputItems(GTItems.ROBOT_ARM_UHV, 8)
-                .inputItems(GTItems.SENSOR_UHV, 8)
-                .inputItems(GTOMachines.CRYSTAL_EXCITER[GTValues.OpV], 2)
-                .inputItems(GTOItems.COSMIC_MAINFRAME, 4)
-                .inputItems(CustomTags.MAX_CIRCUITS, 8)
-                .inputFluids(GTMaterials.SolderingAlloy, 9_216)
-                .inputFluids(GTOMaterials.Polyetheretherketone, 4_608)
+                .inputItems(GTOMachines.LAW_CLEANING_MAINTENANCE_HATCH)
+                .inputItems(GTOMachines.GRAVITY_HATCH)
+                .inputItems(GTOItems.MAX_ROBOT_ARM, 2)
+                .inputItems(GTOItems.MAX_SENSOR, 2)
+                .inputItems(GTOItems.MAX_EMITTER, 2)
+                .inputItems(GTOItems.INTEGRATED_CONTROL_CORE_MAX)
+                .inputItems(CustomTags.MAX_CIRCUITS, 4)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 2_304)
+                .inputFluids(GTOMaterials.Polyetheretherketone, 1_152)
                 .outputItems(hatch.asStack())
                 .save();
     }

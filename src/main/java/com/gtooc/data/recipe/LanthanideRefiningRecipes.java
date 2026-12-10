@@ -5,12 +5,13 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
-import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gtocore.common.data.machines.MultiBlockB;
+import com.gtocore.common.data.machines.MultiBlockD;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
@@ -93,7 +94,7 @@ public final class LanthanideRefiningRecipes {
         // 每批固定输出32份常规稀土粉与256份钐粉，体现钐氧化物专属支线的额外产量。
         // 硝酸按旧线每16份钐精粉消耗200mB浸出液的配方比例折算。
         GTRecipeBuilder builder = new GTRecipeBuilder(GtoocMod.id("samarium_refined"), type)
-                .inputItems(requiredItem(new ResourceLocation("gtocore", "samarium_refined_dust")), SAMARIUM_REFINED_DUST)
+                .inputItems(requiredItem(ResourceLocation.fromNamespaceAndPath("gtocore", "samarium_refined_dust")), SAMARIUM_REFINED_DUST)
                 .inputItems(TagPrefix.dust, GTMaterials.Carbon, SAMARIUM_REFINED_CARBON)
                 .inputFluids(GTMaterials.Chlorine, 400_000)
                 .inputFluids(GTMaterials.NitricAcid, 1_600)
@@ -125,18 +126,21 @@ public final class LanthanideRefiningRecipes {
     private static void registerController() {
         GTRecipeBuilder builder = new GTRecipeBuilder(
                 GtoocMod.id("equipment/" + LanthanideRefiningHub.ID), GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+                .inputItems(MultiBlockB.DIGESTION_TANK)
+                .inputItems(MultiBlockD.DISSOLVING_TANK)
                 .inputItems(GTMachines.HULL[GTValues.LuV])
-                .inputItems(GTBlocks.COMPUTER_CASING.get().asItem(), 8)
-                .inputItems(TagPrefix.foil, GTMaterials.Europium, 64)
-                .inputItems(CustomTags.LuV_CIRCUITS, 8)
-                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 4)
-                .inputItems(GTItems.SENSOR_LuV, 2)
-                .inputItems(GTItems.EMITTER_LuV, 2)
-                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.Polytetrafluoroethylene, 8)
-                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.NiobiumTitanium, 4)
-                .inputFluids(GTMaterials.Europium, 2_304)
-                .inputFluids(GTMaterials.SolderingAlloy, 4_608)
-                .inputFluids(GTMaterials.Polytetrafluoroethylene, 2_304)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.TungstenSteel, 4)
+                .inputItems(TagPrefix.plateDouble, GTMaterials.StainlessSteel, 4)
+                .inputItems(TagPrefix.foil, GTMaterials.Europium, 32)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTItems.ELECTRIC_PUMP_LuV, 2)
+                .inputItems(GTItems.SENSOR_LuV)
+                .inputItems(GTItems.EMITTER_LuV)
+                .inputItems(TagPrefix.pipeLargeFluid, GTMaterials.Polytetrafluoroethylene, 4)
+                .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.NiobiumTitanium, 2)
+                .inputFluids(GTMaterials.Europium, 1_152)
+                .inputFluids(GTMaterials.SolderingAlloy, 2_304)
+                .inputFluids(GTMaterials.Polytetrafluoroethylene, 1_152)
                 .outputItems(GTOOCMachines.lanthanideRefiningHubDefinition())
                 .EUt(GTValues.VA[GTValues.LuV]).tier(GTValues.LuV)
                 .duration(2_400);

@@ -114,6 +114,6 @@ public enum AdaptiveHatchKind {
     }
 
     private static ResourceLocation hatchFront(String namespace, String path) {
-        return new ResourceLocation(namespace, "block/machines/" + path);
+        return ResourceLocation.fromNamespaceAndPath(namespace, "block/machines/" + path);
     }
 }

@@ -16,6 +16,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.uipro.window.WindowAnchor;
@@ -24,10 +25,10 @@ import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
 import com.gtocore.\u3164\u08f6\u08e4\u08e9;
 import com.gtocore.common.data.GTOBlocks;
+import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTORecipeDataKeys;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.wireless.energy.GridReadouts;
-import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.wireless.energy.WirelessIdle;
 import com.gtooc.client.renderer.machine.ArcanicAstrographRenderer;
 import com.gtolib.\u3164\u08f7\u08fc\u08e4;
@@ -39,11 +40,11 @@ import com.gtooc.data.recipe.ArcanicAstrographRecipes;
 import com.hepdd.gtmthings.utils.TeamUtil;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -55,11 +56,11 @@ import org.jetbrains.annotations.Nullable;
 import java.math.BigInteger;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.BiPredicate;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.abilities;
-import java.util.Objects;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.any;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.controller;
@@ -83,13 +84,13 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private int installedArrays;
     @SyncToClient
     private boolean compressionCycleActive;
+    @SyncToClient
+    @Nullable
+    private ResourceLocation simulationDimension;
     @SaveToDisk
     private int bufferedArrays;
     @SaveToDisk
     private int pendingCompressedOutputs;
-    @SyncToClient
-    @Nullable
-    private ResourceLocation simulationDimension;
     @SaveToDisk
     private long hydrogen;
     @SaveToDisk
@@ -125,8 +126,24 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
                 .hasTESR(true)
                 .structure(ArcanicAstrographMachine::structure)
                 .partAppearance((machine, direction, position) -> GTBlocks.HIGH_POWER_CASING.get().defaultBlockState())
-                .tips(Component.translatable(TEXT + "intro"), Component.translatable(TEXT + "arrays_hint"),
-                        Component.translatable(TEXT + "compression_hint"))
+                .tips(
+                        Tips.summary(Component.translatable(TEXT + "intro")),
+                        Tips.heading(Component.translatable(TEXT + "power_heading")),
+                        Tips.requirement(Component.translatable(TEXT + "power")),
+                        Tips.detail(Component.translatable(TEXT + "startup")),
+                        Tips.heading(Component.translatable(TEXT + "simulation_heading")),
+                        Tips.requirement(Component.translatable(TEXT + "circuits")),
+                        Tips.stat(Component.translatable(TEXT + "simulation_progress")),
+                        Tips.heading(Component.translatable(TEXT + "arrays_heading")),
+                        Tips.rightClick(Component.translatable(TEXT + "arrays_hint")),
+                        Tips.bonus(Component.translatable(TEXT + "parallel_bonus")),
+                        Tips.detail(Component.translatable(TEXT + "array_limit")),
+                        Tips.heading(Component.translatable(TEXT + "compression_heading")),
+                        Tips.rightClick(Component.translatable(TEXT + "compression_hint")),
+                        Tips.requirement(Component.translatable(TEXT + "compression_required")),
+                        Tips.detail(Component.translatable(TEXT + "compression_window")),
+                        Tips.bonus(Component.translatable(TEXT + "compression_probability")),
+                        Tips.detail(Component.translatable(TEXT + "compression_output")))
                 .register();
     }
 
@@ -188,6 +205,24 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             simulationDimension = dimension;
             requestSync();
         }
+    }
+
+    @Nullable
+    private static ResourceLocation simulationDimension(@Nullable GTRecipe recipe) {
+        if (recipe == null || recipe.definition.recipeType != GTORecipeTypes.COSMOS_SIMULATION_RECIPES) {
+            return null;
+        }
+        // dev33 的维度模拟配方以维度数据的 dim 标签保存完整维度 ID。
+        var inputs = recipe.definition.itemInputs;
+        for (int index = 0; index < inputs.size(); index++) {
+            if (inputs.ingredient(index).key() instanceof AEItemKey key && key.getItem() == GTOItems.DIMENSION_DATA.get()) {
+                var tag = key.getTag();
+                if (tag != null && tag.contains("dim", Tag.TAG_STRING) && !tag.getString("dim").isEmpty()) {
+                    return ResourceLocation.tryParse(tag.getString("dim"));
+                }
+            }
+        }
+        return null;
     }
 
     /** 根据已安装星阵数计算轨道展示使用的并行规模。 */
@@ -270,29 +305,14 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
+        if (getLevel() instanceof ServerLevel && isActive()) {
+            updateCelestialRecipe(getRecipeLogic().getLastRecipe());
+        }
         if (arrayOwner == null && getOwnerUUID() != null) {
             arrayOwner = getOwnerUUID();
             getHolder().setChanged();
         }
         reserves.initialize(getLevel());
-    }
-
-    @Nullable
-    private static ResourceLocation simulationDimension(@Nullable GTRecipe recipe) {
-        if (recipe == null || recipe.definition.recipeType != GTORecipeTypes.COSMOS_SIMULATION_RECIPES) {
-            return null;
-        }
-        // dev33 的维度模拟配方以维度数据的 dim 标签保存完整维度 ID。
-        var inputs = recipe.definition.itemInputs;
-        for (int index = 0; index < inputs.size(); index++) {
-            if (inputs.ingredient(index).key() instanceof AEItemKey key && key.getItem() == GTOItems.DIMENSION_DATA.get()) {
-                var tag = key.getTag();
-                if (tag != null && tag.contains("dim", Tag.TAG_STRING) && !tag.getString("dim").isEmpty()) {
-                    return ResourceLocation.tryParse(tag.getString("dim"));
-                }
-            }
-        }
-        return null;
     }
 
     @Override
@@ -378,9 +398,6 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         if (!availability.\u3164\u08f5\u08e5\u08e6()) {
             WirelessIdle.report(this, availability, wirelessPort, 0, cost.doubleValue());
             return null;
-        }
-        if (getLevel() instanceof ServerLevel && isActive()) {
-            updateCelestialRecipe(getRecipeLogic().getLastRecipe());
         }
         if (compression) {
             return super.getRealRecipe(unit, recipe);
@@ -553,8 +570,9 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     }
 
     private static void addDrops(List<ItemStack> drops, Item item, int count) {
+        int maxStackSize = new ItemStack(item).getMaxStackSize();
         while (count > 0) {
-            int stackSize = Math.min(count, item.getMaxStackSize());
+            int stackSize = Math.min(count, maxStackSize);
             drops.add(new ItemStack(item, stackSize));
             count -= stackSize;
         }
@@ -589,8 +607,13 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         if (!isFormed()) {
             return;
         }
-        lines.add(Component.translatable(TEXT + "harmony_tier", harmonyTier, harmonyRuns, runsForUpgrade())
+        int maximumTier = highestSimulationTier();
+        lines.add(Component.translatable(TEXT + "harmony_tier", harmonyTier, maximumTier)
                 .withStyle(ChatFormatting.GOLD));
+        if (harmonyTier < maximumTier) {
+            lines.add(Component.translatable(TEXT + "harmony_progress", harmonyRuns, runsForUpgrade())
+                    .withStyle(ChatFormatting.GOLD));
+        }
         UUID owner = wirelessOwner();
         if (owner == null) {
             lines.add(Component.translatable(TEXT + "owner_unbound").withStyle(ChatFormatting.RED));

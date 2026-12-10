@@ -1,0 +1,87 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.util.Locale
+import java.util.zip.ZipFile
+
+def dev33GameDirectory = file(providers.gradleProperty('gtoDev33GameDirectory').getOrElse('run/dev33'))
+def dev33ModsDirectory = file(providers.gradleProperty('gtoDev33ModsDirectory')
+        .getOrElse(new File(dev33GameDirectory, 'mods').path))
+def dev33AliasDirectory = layout.buildDirectory.dir('moddev/dev33-aliases').get().asFile
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            flatDir { dirs dev33AliasDirectory }
+        }
+        filter { includeGroup 'dev33' }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.parchmentmc.org' }
+}
+
+if (!dev33ModsDirectory.isDirectory()) {
+    throw new GradleException('GTO dev33 mods directory does not exist: ' + dev33ModsDirectory)
+}
+
+def dev33ModJars = dev33ModsDirectory.listFiles()?.findAll {
+    it.isFile() && it.name.toLowerCase(Locale.ROOT).endsWith('.jar')
+}?.sort { it.name } ?: []
+
+def dev33MappedModTargetNames = [
+        'alltheleaks-1.1.6-1.20.1-forge.jar',
+        'leanobject-1.20-26.11.1-forge.jar',
+        'moremorelang-1.0.5.jar',
+        'modernui-forge-1.20.1-3.12.0.1-universal.jar',
+        'patchouli-1.20.1-85-forge.jar',
+        'gtocore-forge-1.20.1-26.11.10.jar',
+        'gtceu-1.20.1-forge-1.20.1-26.11.26.jar',
+        'gtoutils-forge-1.20.1-26.11.7.jar',
+        'datasynclib-forge-1.20.1-26.11.2.jar',
+        'ldlib-forge-1.20.1-1.0.52.a.jar',
+        'appliedenergistics2-forge-1.20.1-15.2611.17.jar',
+        'curios-forge-5.14.1+1.20.1.jar'
+].collect { it.toLowerCase(Locale.ROOT) } as Set
+
+def dev33MappedModJars = dev33ModJars.findAll {
+    dev33MappedModTargetNames.contains(it.name.toLowerCase(Locale.ROOT))
+}
+def missingMappedModNames = dev33MappedModTargetNames - dev33MappedModJars.collect { it.name.toLowerCase(Locale.ROOT) }
+if (!missingMappedModNames.empty) {
+    throw new GradleException('Required GTO dev33 mapped mod JARs are missing: ' + missingMappedModNames)
+}
+
+// 为本地映射模组生成稳定的编译依赖别名。
+Files.createDirectories(dev33AliasDirectory.toPath())
+dev33MappedModJars.each { jar ->
+    def digest = MessageDigest.getInstance('SHA-256').digest(jar.name.getBytes(StandardCharsets.UTF_8))
+    def artifact = 'dev33mod-' + digest[0..7].collect { String.format('%02x', it & 0xff) }.join()
+    def aliasJar = new File(dev33AliasDirectory, artifact + '-1.jar')
+    Files.copy(jar.toPath(), aliasJar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    dependencies.add('modCompileOnly', 'dev33:' + artifact + ':1')
+}
+
+// 提取 JarJar 库供编译类路径使用。
+def recipeSearchMod = new File(dev33ModsDirectory, 'fastrecipesearch-1.20.1-26.8.4-forge.jar')
+def recipeSearchLibrary = new File(dev33AliasDirectory, 'RecipeSearch-26.8.4.jar')
+// dev33 的 Forge 运行时通过 JarJar 加载该库，编译类路径需单独读取嵌套 JAR。
+new ZipFile(recipeSearchMod).withCloseable { archive ->
+    def entry = archive.getEntry('META-INF/jarjar/RecipeSearch-26.8.4.jar')
+    if (entry == null) {
+        throw new GradleException('RecipeSearch library is missing from ' + recipeSearchMod)
+    }
+    archive.getInputStream(entry).withCloseable { stream ->
+        Files.copy(stream, recipeSearchLibrary.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+dependencies.add('compileOnly', files(recipeSearchLibrary))
+
+def kotlinForForgeMod = dev33ModJars.find {
+    it.name.toLowerCase(Locale.ROOT).startsWith('kotlinforforge-')
+}
+if (kotlinForForgeMod != null) {
+    // KotlinForForge JAR 含 Kotlin 注解类，可用于解析依赖类的注解元数据。
+    dependencies.add('compileOnly', files(kotlinForForgeMod))
+}

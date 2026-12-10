@@ -18,6 +18,7 @@ import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.block.LampBlock;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gtooc.data.recipe.LanthanideRefiningRecipes;
@@ -63,10 +64,14 @@ public final class LanthanideRefiningHub {
                 .structure(LanthanideRefiningHub::structure)
                 .sidedWorkableCasingRenderer("block/casings/hpca/computer_casing",
                         GTCEu.id("block/multiblock/gcym/large_extractor"))
-                .tips(Component.translatable(TIP + "intro"),
-                        Component.translatable(TIP + "batch"),
-                        Component.translatable(TIP + "parallel"),
-                        Component.translatable(TIP + "hatches"))
+                .tips(
+                        Tips.summary(Component.translatable(TIP + "intro")),
+                        Tips.heading(Component.translatable(TIP + "process_heading")),
+                        Tips.stat(Component.translatable(TIP + "batch")),
+                        Tips.detail(Component.translatable(TIP + "routes")),
+                        Tips.heading(Component.translatable(TIP + "operation_heading")),
+                        Tips.requirement(Component.translatable(TIP + "parallel")),
+                        Tips.detail(Component.translatable(TIP + "hatches")))
                 .register();
     }
 

@@ -1,5 +1,6 @@
 package com.gtooc.common.item.pattern;
 
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gtooc.GtoocMod;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -84,19 +85,20 @@ public final class PatternBufferCutItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(TOOLTIP + "cut"));
-        tooltip.add(Component.translatable(TOOLTIP + "paste"));
+        tooltip.add(Tips.summary(Component.translatable(TOOLTIP + "summary")));
+        tooltip.add(Tips.rightClick(Component.translatable(TOOLTIP + "cut")));
+        tooltip.add(Tips.rightClick(Component.translatable(TOOLTIP + "paste")));
         CompoundTag data = stack.getTagElement(CUT_DATA);
         if (data == null) return;
 
         int count = data.contains("patternCount", Tag.TAG_INT) ? data.getInt("patternCount")
                 : data.getList("patterns", Tag.TAG_COMPOUND).size();
-        tooltip.add(Component.translatable(TOOLTIP + "patterns", count).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Tips.stat(Component.translatable(TOOLTIP + "patterns", count).withStyle(ChatFormatting.GOLD)));
         String name = data.getString("name");
         Component source = name.isEmpty() ? Component.translatable(data.getString("source")) : Component.literal(name);
-        tooltip.add(Component.translatable(TOOLTIP + "source", source).withStyle(ChatFormatting.AQUA));
+        tooltip.add(Tips.stat(Component.translatable(TOOLTIP + "source", source).withStyle(ChatFormatting.AQUA)));
         BlockPos pos = BlockPos.of(data.getLong("position"));
-        tooltip.add(Component.translatable(TOOLTIP + "position",
-                pos.getX(), pos.getY(), pos.getZ(), data.getString("dimension")).withStyle(ChatFormatting.GREEN));
+        tooltip.add(Tips.detail(Component.translatable(TOOLTIP + "position",
+                pos.getX(), pos.getY(), pos.getZ(), data.getString("dimension")).withStyle(ChatFormatting.GREEN)));
     }
 }

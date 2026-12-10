@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.MachineTrait;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 import com.hepdd.gtmthings.utils.TeamUtil;
 import com.suried.gtoutils.schedule.Task;
@@ -217,14 +218,17 @@ public final class AdaptiveHatchLink extends MachineTrait {
 
     public static void appendFlashTooltip(ItemStack stack, List<Component> tooltip) {
         Binding address = readAddress(stack);
+        tooltip.add(Tips.summary(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_summary")));
+        tooltip.add(Tips.rightClick(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_record")));
+        tooltip.add(Tips.rightClick(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_use")));
+        tooltip.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_equipped")));
         if (address == null) {
-            tooltip.add(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_empty"));
+            tooltip.add(Tips.stat(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_empty")));
         } else {
             BlockPos pos = address.terminal().pos();
-            tooltip.add(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_address",
-                    address.terminal().dimension().location().toString(), pos.getX(), pos.getY(), pos.getZ()));
+            tooltip.add(Tips.stat(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_address",
+                    address.terminal().dimension().location().toString(), pos.getX(), pos.getY(), pos.getZ())));
         }
-        tooltip.add(Component.translatable("tooltip.gtooc.adaptive_hatch.flash_use"));
     }
 
     private static final class EquippedFlash {

@@ -60,7 +60,7 @@ public final class MineralLiberationFlotationRecipes {
             registerBatch(new GTRecipeBuilder(GtoocMod.id("raw/" + name), type)
                     .inputItems(TagPrefix.rawOre, ore.material(), 64), ore);
             registerBatch(new GTRecipeBuilder(GtoocMod.id("ore/" + name), type)
-                    .inputItems(TagKey.create(Registries.ITEM, new ResourceLocation("c", "ores/" + name)), 2), ore);
+                    .inputItems(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ores/" + name)), 2), ore);
         }
         registerController();
     }

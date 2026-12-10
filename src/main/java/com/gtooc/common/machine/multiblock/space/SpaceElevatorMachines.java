@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredActiveMachineRenderer;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.machines.MultiBlockD;
@@ -25,7 +26,7 @@ public final class SpaceElevatorMachines {
     static final PartAbility THREAD_MODIFIER =
             new PartAbility("gtooc_thread_modifier", "block.gtooc.thread_modifier_hatch");
     private static final ResourceLocation HATCH_MODEL = GtoocMod.id("block/machine/part/thread_modifier_hatch");
-    private static final ResourceLocation CASING = new ResourceLocation("gtocore", "block/casings/space_elevator_mechanical_casing");
+    private static final ResourceLocation CASING = ResourceLocation.fromNamespaceAndPath("gtocore", "block/casings/space_elevator_mechanical_casing");
 
     private static MachineDefinition threadModifier;
     private static List<MultiblockMachineDefinition> modules = List.of();
@@ -40,37 +41,53 @@ public final class SpaceElevatorMachines {
                 .canMultiShared(false)
                 .abilities(THREAD_MODIFIER, AdaptiveHatchKind.THREAD.ability())
                 .renderer(() -> new OverlayTieredActiveMachineRenderer(GTValues.ULV, HATCH_MODEL, HATCH_MODEL))
-                .tooltipBuilder((stack, lines) -> lines.add(Component.translatable("tooltip.gtooc.thread_modifier_hatch")))
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Tips.requirement(Component.translatable("tooltip.gtooc.thread_modifier_hatch.slot")));
+                    lines.add(Tips.requirement(Component.translatable("tooltip.gtooc.thread_modifier_hatch.limit")));
+                    lines.add(Tips.bonus(Component.translatable("tooltip.gtooc.thread_modifier_hatch.bonus")));
+                })
                 .register();
 
         modules = List.of(
                 registerModule(registrate, "astral_foundry_nexus", "Astral Foundry Nexus",
-                        MultiBlockD.ASSEMBLER_MODULE, SpaceElevatorStructures::pattern, false, false),
+                        MultiBlockD.ASSEMBLER_MODULE, SpaceElevatorStructures::pattern, false, false, 8),
                 registerModule(registrate, "stellar_prospecting_nexus", "Stellar Domain Prospecting Nexus",
-                        MultiBlockD.RESOURCE_COLLECTION_MODULE, SpaceElevatorStructures::pattern, false, true),
+                        MultiBlockD.RESOURCE_COLLECTION_MODULE, SpaceElevatorStructures::pattern, false, true, 32),
                 registerModule(registrate, "mega_stellar_prospecting_nexus", "Mega Stellar Domain Prospecting Nexus",
-                        MultiBlockH.MEGA_RESOURCE_MINING, SpaceElevatorStructures::megaReaperPattern, true, true),
+                        MultiBlockH.MEGA_RESOURCE_MINING, SpaceElevatorStructures::megaReaperPattern, true, true, 128),
                 registerModule(registrate, "mega_astral_foundry_nexus", "Mega Astral Foundry Nexus",
-                        MultiBlockH.MEGA_ASSEMBLER, SpaceElevatorStructures::megaAstralConvergenceNexusPattern, true, false));
+                        MultiBlockH.MEGA_ASSEMBLER, SpaceElevatorStructures::megaAstralConvergenceNexusPattern,
+                        true, false, 16));
     }
 
     private static MultiblockMachineDefinition registerModule(
             GTRegistrate registrate, String id, String name, MultiblockMachineDefinition original,
-            Function<MultiblockMachineDefinition, Structure> structure, boolean giant, boolean reaper) {
-        var builder = registrate.multiblock(id, holder -> new SpaceElevatorModule(holder, reaper))
+            Function<MultiblockMachineDefinition, Structure> structure, boolean giant, boolean reaper,
+            int baseThreads) {
+        var builder = registrate.multiblock(id, holder -> new SpaceElevatorModule(holder, reaper, baseThreads))
                 .definition(\u3164\u08ea\u08ee\u08f1::\u3164\u08f5\u08e5\u08e6)
                 .langValue(name)
                 .nonYAxisRotation()
                 .recipeTypes(original.getRecipeTypes())
                 .appearanceBlock(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING::get)
-                .workableCasingRenderer(CASING, new ResourceLocation("gtceu", giant
+                .workableCasingRenderer(CASING, ResourceLocation.fromNamespaceAndPath("gtceu", giant
                         ? "block/multiblock/gcym/large_chemical_bath" : "block/multiblock/gcym/large_assembler"))
                 .structure(structure)
                 .additionalDisplay((controller, lines) -> {
                     if (controller instanceof SpaceElevatorModule module) module.addElevatorReadouts(lines);
                 })
-                .tips(Component.translatable("tooltip.gtooc." + id),
-                        Component.translatable("tooltip.gtooc.elevator_module.threads_hint"));
+                .tips(
+                        Tips.summary(Component.translatable("tooltip.gtooc." + id)),
+                        Tips.heading(Component.translatable("tooltip.gtooc.elevator_module.operation_heading")),
+                        Tips.requirement(Component.translatable("tooltip.gtooc.elevator_module.connection")),
+                        !giant ? Tips.requirement(Component.translatable("tooltip.gtooc.elevator_module.standard_power"))
+                                : Tips.detail(Component.translatable("tooltip.gtooc.elevator_module.mega_power")),
+                        Tips.stat(Component.translatable("tooltip.gtooc.elevator_module.parallel", giant ? 12 : 8)),
+                        Tips.bonus(Component.translatable("tooltip.gtooc.elevator_module.threads_hint", baseThreads)),
+                        Tips.detail(Component.translatable("tooltip.gtooc.elevator_module." +
+                                (giant ? "mega_" : "standard_") + (reaper ? "reaper" : "assembler"))),
+                        reaper ? Tips.detail(Component.translatable("tooltip.gtooc.elevator_module.reaper_budget"))
+                                : Tips.detail(Component.translatable("tooltip.gtooc.elevator_module.assembler_recipe")));
         original.getMountedOn().forEach(builder::mountedOn);
         return builder.register();
     }

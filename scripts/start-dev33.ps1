@@ -58,7 +58,16 @@ $jvmArguments = foreach ($argument in ($forgeMetadata.arguments.jvm + $baseMetad
 }
 
 [IO.Directory]::CreateDirectory($natives) | Out-Null
-$addon = Join-Path $projectDirectory 'build/libs/gtooc.jar'
+$versionProperty = Get-Content -LiteralPath (Join-Path $projectDirectory 'gradle.properties') |
+    Where-Object { $_ -match '^mod_version=' } | Select-Object -First 1
+if (-not $versionProperty) {
+    throw 'gradle.properties does not define mod_version'
+}
+$modVersion = ($versionProperty -replace '^mod_version=', '').Trim()
+$addon = Join-Path $projectDirectory "build/libs/gtooc-$modVersion.jar"
+if (-not (Test-Path -LiteralPath $addon -PathType Leaf)) {
+    throw "Reobfuscated GTOOC JAR was not found: $addon"
+}
 $installedAddon = Join-Path $gameDirectory 'mods/gtooc.jar'
 if (-not (Test-Path -LiteralPath $installedAddon -PathType Leaf) -or
     (Get-FileHash -LiteralPath $addon).Hash -ne (Get-FileHash -LiteralPath $installedAddon).Hash) {

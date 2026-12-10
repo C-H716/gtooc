@@ -1,0 +1,164 @@
+import groovy.json.JsonSlurper
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.util.regex.Matcher
+import java.util.regex.Pattern
+
+def dev33RunDirectory = layout.projectDirectory.dir('run/dev33').asFile
+
+// dev33 正式模组使用运行时混淆映射，Gradle 的 userdev 启动目标无法直接加载这些 JAR。
+tasks.named('runClient') {
+    setDependsOn([tasks.named('reobfJar')])
+    actions.clear()
+    doLast {
+        def runtimeDirectory = new File(dev33RunDirectory, '.runtime')
+        def librariesDirectory = new File(runtimeDirectory, 'libraries')
+        def nativesDirectory = new File(runtimeDirectory, 'natives')
+        def forgeVersion = project.minecraft_version + '-forge-' + project.forge_version
+        def baseMetadataFile = new File(runtimeDirectory, "versions/${project.minecraft_version}/${project.minecraft_version}.json")
+        def forgeMetadataFile = new File(runtimeDirectory, "versions/${forgeVersion}/${forgeVersion}.json")
+        [baseMetadataFile, forgeMetadataFile].each { metadataFile ->
+            if (!metadataFile.isFile()) {
+                throw new GradleException('GTO dev33 launch metadata is missing: ' + metadataFile)
+            }
+        }
+
+        def jsonSlurper = new JsonSlurper()
+        def baseMetadata = jsonSlurper.parse(baseMetadataFile)
+        def forgeMetadata = jsonSlurper.parse(forgeMetadataFile)
+        def launchFeatures = [
+                is_demo_user: false,
+                has_custom_resolution: false,
+                has_quick_plays_support: false,
+                is_quick_play_singleplayer: false,
+                is_quick_play_multiplayer: false,
+                is_quick_play_realms: false
+        ]
+        def ruleMatches = { rule ->
+            def os = rule.os ?: [:]
+            if (os.name && os.name != 'windows') return false
+            if (os.arch && !(System.getProperty('os.arch') ==~ os.arch)) return false
+            if (os.version && !(System.getProperty('os.version') ==~ os.version)) return false
+            if (rule.features && !rule.features.every { name, value -> launchFeatures[name] == value }) return false
+            true
+        }
+        def rulesAllow = { rules ->
+            if (!rules) return true
+            def allowed = false
+            rules.each { rule ->
+                if (ruleMatches(rule)) allowed = rule.action == 'allow'
+            }
+            allowed
+        }
+        def flattenArguments = { entries ->
+            def values = []
+            entries.each { entry ->
+                def value
+                if (entry instanceof String) {
+                    value = entry
+                } else if (entry instanceof Map && rulesAllow(entry.rules)) {
+                    value = entry.value
+                } else {
+                    return
+                }
+                if (value instanceof Collection) values.addAll(value)
+                else if (value != null) values.add(value.toString())
+            }
+            values
+        }
+
+        def classpathEntries = []
+        (forgeMetadata.libraries + baseMetadata.libraries).each { library ->
+            if (!rulesAllow(library.rules)) return
+            if (library.name ==~ /.*:natives-windows-(x86|arm64)$/) return
+            def artifactPath = library.downloads?.artifact?.path
+            if (!artifactPath) return
+            def artifact = new File(librariesDirectory, artifactPath)
+            if (!artifact.isFile()) {
+                throw new GradleException('GTO dev33 launch library is missing: ' + artifact)
+            }
+            classpathEntries.add(artifact.absolutePath)
+        }
+        def classpath = classpathEntries.unique().join(File.pathSeparator)
+        def tokens = [
+                library_directory: librariesDirectory.absolutePath,
+                natives_directory: nativesDirectory.absolutePath,
+                version_name: forgeVersion,
+                launcher_name: 'GTOOC',
+                launcher_version: 'dev33',
+                classpath_separator: File.pathSeparator,
+                classpath: classpath
+        ]
+        def replaceTokens = { argument ->
+            def matcher = Pattern.compile(/\$\{([^}]+)\}/).matcher(argument.toString())
+            def result = new StringBuffer()
+            while (matcher.find()) {
+                def tokenName = matcher.group(1)
+                if (!tokens.containsKey(tokenName)) {
+                    throw new GradleException('Unknown GTO dev33 launch argument token: ' + tokenName)
+                }
+                matcher.appendReplacement(result, Matcher.quoteReplacement(tokens[tokenName].toString()))
+            }
+            matcher.appendTail(result)
+            result.toString()
+        }
+
+        def jvmArguments = flattenArguments(forgeMetadata.arguments.jvm) + flattenArguments(baseMetadata.arguments.jvm)
+        jvmArguments = jvmArguments.collect { replaceTokens(it) }
+        def gameArguments = flattenArguments(forgeMetadata.arguments.game)
+        def assetsDirectory = new File(runtimeDirectory, 'assets')
+        def launchArguments = [
+                '-Xms2G',
+                '-Xmx10G',
+                '-Dfile.encoding=UTF-8'
+        ] + jvmArguments + [forgeMetadata.mainClass] + gameArguments + [
+                '--username', 'GTOOCDev',
+                '--version', forgeVersion,
+                '--gameDir', dev33RunDirectory.absolutePath,
+                '--assetsDir', assetsDirectory.absolutePath,
+                '--assetIndex', baseMetadata.assetIndex.id,
+                '--accessToken', '0',
+                '--userType', 'legacy',
+                '--versionType', forgeMetadata.type
+        ]
+
+        def addonJar = layout.buildDirectory.file("libs/gtooc-${project.version}.jar").get().asFile
+        if (!addonJar.isFile()) {
+            throw new GradleException('Reobfuscated GTOOC JAR is missing: ' + addonJar)
+        }
+        def installedAddon = new File(dev33RunDirectory, 'mods/gtooc.jar')
+        Files.copy(addonJar.toPath(), installedAddon.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        Files.createDirectories(nativesDirectory.toPath())
+
+        def argumentDirectory = layout.buildDirectory.dir('tmp/runClient').get().asFile
+        Files.createDirectories(argumentDirectory.toPath())
+        def argumentFile = new File(argumentDirectory, 'dev33.args')
+        def escapedArguments = launchArguments.collect { argument ->
+            '"' + argument.toString().replace('\\', '\\\\').replace('"', '\\"') + '"'
+        }
+        Files.write(argumentFile.toPath(), (escapedArguments.join(System.lineSeparator()) + System.lineSeparator())
+                .getBytes(StandardCharsets.UTF_8))
+
+        def javaHome = System.getenv('USERPROFILE')
+        def defaultJavaPath = javaHome
+                ? new File(javaHome, '.jdks/zulu25.30.17-ca-jdk25.0.1-win_x64/bin/java.exe').path
+                : 'java'
+        def javaPath = providers.gradleProperty('gtoDev33JavaPath').getOrElse(defaultJavaPath)
+        def javaExecutable = file(javaPath)
+        if (!javaExecutable.isFile()) {
+            throw new GradleException('GTO dev33 Java executable is missing: ' + javaExecutable +
+                    '. Set -PgtoDev33JavaPath to the Java 25 executable path.')
+        }
+
+        logger.lifecycle('Starting GTO dev33 through Gradle runClient: ' + dev33RunDirectory)
+        exec {
+            executable javaExecutable.absolutePath
+            args '@' + argumentFile.absolutePath
+            workingDir dev33RunDirectory
+            standardInput = System.in
+            standardOutput = System.out
+            errorOutput = System.err
+        }
+    }
+}

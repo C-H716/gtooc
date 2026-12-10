@@ -1,14 +1,18 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="LGPL-3.0; see META-INF/NOTICE-GTOOC.txt for GTL-Enhancedcore, GTLCore, GTLAdditions and GTCEu attributions"
+license="LGPL-3.0"
+issueTrackerURL="https://github.com/C-H716/gtooc/issues"
 
 [[mods]]
 modId="gtooc"
 version="${version}"
 displayName="GTOOC"
+displayURL="https://github.com/C-H716/gtooc"
+authors="C-H716"
+credits="GTL-Enhancedcore, GTLCore, GTLAdditions, GTOHJS and their contributors"
 logoFile="gtooc_icon.png"
 description='''
-Development entrypoint for the GTO Odyssey dev33 runtime.
+An expansion for GregTech Odyssey 0.6.0-dev33 featuring multiblock machines, space elevator modules, adaptive hatches, pattern tools, and an optional FTB Quests chapter.
 '''
 
 [[dependencies.gtooc]]
@@ -23,6 +27,13 @@ modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.gtooc]]
+modId="guideme"
+mandatory=true
+versionRange="[${guideme_version}]"
+ordering="AFTER"
 side="BOTH"
 
 [[dependencies.gtooc]]

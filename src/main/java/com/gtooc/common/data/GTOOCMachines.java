@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
 import com.gtocore.common.data.GTOMachines;
@@ -65,9 +66,10 @@ public final class GTOOCMachines {
                 .renderer(() -> new WorkableTieredHullMachineRenderer(GTValues.MAX,
                         hatchFront("gtmthings", "wireless_energy_monitor")))
                 .tooltipBuilder((stack, lines) -> {
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal"));
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal_link",
-                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription()));
+                    lines.add(Tips.summary(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal_summary")));
+                    lines.add(Tips.requirement(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal")));
+                    lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.adaptive_hatch.terminal_link",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription())));
                 })
                 .register();
         register(AdaptiveHatchKind.PARALLEL, AdaptiveParallelHatchMachine::new);
@@ -83,9 +85,9 @@ public final class GTOOCMachines {
                 .renderer(() -> new OverlayTieredMachineRenderer(GTValues.MAX,
                         GtoocMod.id("block/machine/part/adaptive_maintenance_hatch")))
                 .tooltipBuilder((stack, lines) -> {
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.intro"));
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.cleanroom"));
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.gravity"));
+                    lines.add(Tips.summary(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.intro")));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.cleanroom")));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_maintenance_hatch.gravity")));
                 })
                 .register();
         circuitEncoder = REGISTRATE.machine("circuit_encoder_hatch", CircuitEncoderHatchMachine::new)
@@ -95,9 +97,9 @@ public final class GTOOCMachines {
                 .abilities(PartAbility.IMPORT_ITEMS)
                 .renderer(CircuitEncoderHatchRenderer::new)
                 .tooltipBuilder((stack, lines) -> {
-                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.intro"));
-                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.mechanism"));
-                    lines.add(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit"));
+                    lines.add(Tips.summary(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.intro")));
+                    lines.add(Tips.control(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.mechanism")));
+                    lines.add(Tips.detail(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit")));
                 })
                 .register();
         SpaceElevatorMachines.register(REGISTRATE);
@@ -130,15 +132,17 @@ public final class GTOOCMachines {
                         () -> new WidgetGroup(0, 0, 176, 25), GTOOCMachines::attachLinkPanel))
                 .renderer(() -> new AdaptiveHatchRenderer(kind.front()))
                 .tooltipBuilder((stack, lines) -> {
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch.link",
-                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription()));
-                    lines.add(Component.translatable("tooltip.gtooc.adaptive_hatch." + kind.kindName()));
+                    lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.adaptive_hatch.link",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription())));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_hatch.link_equipped",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription())));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_hatch." + kind.kindName())));
                 })
                 .register());
     }
 
     private static ResourceLocation hatchFront(String namespace, String path) {
-        return new ResourceLocation(namespace, "block/machines/" + path);
+        return ResourceLocation.fromNamespaceAndPath(namespace, "block/machines/" + path);
     }
 
     private static void attachLinkPanel(WidgetGroup group, MetaMachine machine) {

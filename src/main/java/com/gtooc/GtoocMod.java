@@ -21,8 +21,8 @@ public final class GtoocMod {
     public static final Logger LOGGER = LogUtils.getLogger();
     private final IEventBus modEventBus;
 
-    public GtoocMod() {
-        modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public GtoocMod(FMLJavaModLoadingContext context) {
+        modEventBus = context.getModEventBus();
         FTBQuestsChapterInstaller.installBundledChapter();
         GTOOCMachines.registerEventListeners(modEventBus);
         GTOOCCovers.registerItems(modEventBus);
@@ -34,7 +34,7 @@ public final class GtoocMod {
     }
 
     public static ResourceLocation id(String path) {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     private void onLoadComplete(FMLLoadCompleteEvent event) {

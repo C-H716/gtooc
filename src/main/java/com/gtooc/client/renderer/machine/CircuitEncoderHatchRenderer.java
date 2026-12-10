@@ -21,6 +21,8 @@ public final class CircuitEncoderHatchRenderer extends OverlayTieredActiveMachin
         super(GTValues.ULV, GtoocMod.id(FRONT), GtoocMod.id(FRONT + "_active"));
     }
 
+    // LDLib 1.0.52.a 仍通过此接口按控制器正面获取面板模型，保留调用以维持方向语义。
+    @SuppressWarnings({"deprecation", "removal"})
     @Override
     public void renderMachine(List<BakedQuad> quads, MachineDefinition definition, MetaMachine machine,
                               Direction front, Direction side, RandomSource random, Direction cover,

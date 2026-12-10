@@ -59,11 +59,17 @@ public final class AstralArrayItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+        lines.add(Tips.summary(Component.translatable(compressed
+                ? "tooltip.gtooc.compressed_astral_array.summary"
+                : "tooltip.gtooc.astral_array.summary")));
         lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.astral_array.install")));
         if (compressed) {
             lines.add(Tips.stat(Component.translatable("tooltip.gtooc.compressed_astral_array.equivalent")));
             lines.add(Tips.requirement(Component.translatable("tooltip.gtooc.compressed_astral_array.capacity")));
+            lines.add(Tips.requirement(Component.translatable("tooltip.gtooc.compressed_astral_array.thread_modifier")));
             lines.add(Tips.detail(Component.translatable("tooltip.gtooc.compressed_astral_array.guide")));
+        } else {
+            lines.add(Tips.bonus(Component.translatable("tooltip.gtooc.astral_array.thread_bonus")));
         }
     }
 }

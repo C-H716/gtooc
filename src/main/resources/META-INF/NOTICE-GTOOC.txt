@@ -8,6 +8,10 @@ GTOOC 原创与修改内容
 
 由 C-H716 为本项目新增或修改的代码与资源，版权归 C-H716 所有（Copyright © 2026 C-H716），并按 LGPL-3.0 发布。此声明不涵盖下文列出的第三方衍生内容。
 
+项目主页：https://github.com/C-H716/gtooc
+问题反馈：https://github.com/C-H716/gtooc/issues
+项目许可证文本见仓库根目录 `LICENSE` 和包内 `META-INF/LICENSE-GTOOC.txt`；第三方内容的版权、许可及素材来源见下列条目。
+
 GTL-Enhancedcore
 ----------------
 
@@ -77,3 +81,12 @@ GTOHJS
 许可证：GNU Lesser General Public License v3.0 only。许可证文本随包提供于 `META-INF/LICENSE-GTOHJS.txt`。
 
 - `src/main/java/com/gtooc/common/cover/VacuumCover.java`、`src/main/java/com/gtooc/common/data/GTOOCCovers.java` 与 `src/main/resources/coremods/gtooc_vacuum_cover.js`：参考 GTOHJS 的真空覆盖板行为、注册与真空条件接入。GTOOC 使用自行制作的覆盖板模型与贴图。
+
+GuideME
+-------
+
+项目：https://github.com/AppliedEnergistics/GuideME
+版本：20.1.15（Minecraft 1.20.1 / Forge）
+许可证：GNU Lesser General Public License v3.0。该发行 JAR 还包含采用 MIT 和 Apache License 2.0 的组件及对应声明。
+
+- GuideME 以未修改的 JAR 形式内嵌于 `META-INF/jarjar/guideme-20.1.15.jar`。该 JAR 保留上游 `META-INF/LICENSE.txt`、`META-INF/NOTICE.txt` 和 `NOTICE`，其中包含适用许可证文本及第三方来源声明。上游标签为 [v20.1.15](https://github.com/AppliedEnergistics/GuideME/tree/v20.1.15)。

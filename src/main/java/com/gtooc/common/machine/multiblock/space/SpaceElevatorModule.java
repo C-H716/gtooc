@@ -22,19 +22,19 @@ import java.util.List;
  * 普通与巨型模块的挂载范围由各自注册的协议约束。
  */
 final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICrossRecipeElectricMachine {
-    private static final int BASE_THREADS = 128;
-
     @SaveToDisk
     private final \u3164\u08e3\u08e6\u08f7 crossRecipeTrait;
 
     private final ReaperRecipeSupport reaperRecipes;
+    private final int baseThreads;
     private long energyBufferPower = -1;
 
-    SpaceElevatorModule(MetaMachineBlockEntity holder, boolean reaper) {
+    SpaceElevatorModule(MetaMachineBlockEntity holder, boolean reaper, int baseThreads) {
         super(holder, true, machine -> ((SpaceElevatorModule) machine).elevatorParallelLimit());
         crossRecipeTrait = new \u3164\u08e3\u08e6\u08f7(this, false, false,
                 machine -> ((SpaceElevatorModule) machine).baseParallel());
         reaperRecipes = reaper ? new ReaperRecipeSupport() : null;
+        this.baseThreads = baseThreads;
     }
 
     @Override
@@ -136,7 +136,7 @@ final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICro
     public int getThread() {
         long parallel = isFormed() ? baseParallel() : 0;
         if (parallel <= 0) return 0;
-        int threads = BASE_THREADS;
+        int threads = baseThreads;
         for (var part : getParts()) {
             if (part instanceof ThreadModifierPartMachine modifier) {
                 threads += modifier.getThreadCount();

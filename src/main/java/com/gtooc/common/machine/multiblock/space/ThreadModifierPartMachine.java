@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class ThreadModifierPartMachine extends MultiblockPartMachine implements IMachineLife {
-    private static final int THREADS_PER_ARRAY = 128;
+    private static final int THREADS_PER_ARRAY = 64;
 
     @SaveToDisk
     @SyncToClient

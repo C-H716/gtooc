@@ -220,7 +220,7 @@ final class PatternGeneratorRecipes {
     private static ItemStack chooseUniversalCircuit(KeyIngredient ingredient, ItemStack fallback) {
         // 仅当原配方接受目标整合包的通用电路时才替换候选物品。
         for (String tier : GTValues.VN) {
-            var id = new ResourceLocation("gtocore", "universal_circuit_" + tier.toLowerCase(Locale.ROOT));
+            var id = ResourceLocation.fromNamespaceAndPath("gtocore", "universal_circuit_" + tier.toLowerCase(Locale.ROOT));
             if (!BuiltInRegistries.ITEM.containsKey(id)) continue;
             var candidate = new ItemStack(BuiltInRegistries.ITEM.get(id));
             if (ingredient.test(candidate)) return candidate;

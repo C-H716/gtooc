@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.content.Chance;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gtocore.api.data.tag.GTOTagPrefix;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTOItems;
@@ -79,7 +78,7 @@ public final class ArcanicAstrographRecipes {
                 .inputItems(GTOItems.SUPRACHRONAL_MAINFRAME_COMPLEX, 128)
                 .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 64)
                 .inputItems(GTOItems.QUANTUM_ANOMALY, 64)
-                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.TranscendentMetal, 64)
+                .inputItems(GTOTagPrefix.NANITES, GTOMaterials.Eternity, 64)
                 .inputItems(GTOTagPrefix.NANITES, GTOMaterials.SpaceTime, 64)
                 .inputItems(GTOItems.GIGA_CHAD, 64)
                 .inputItems(GTOItems.COSMIC_SINGULARITY, 64)

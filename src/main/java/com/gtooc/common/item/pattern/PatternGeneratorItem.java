@@ -2,9 +2,8 @@ package com.gtooc.common.item.pattern;
 
 import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.api.item.component.IAddInformation;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gtooc.GtoocMod;
-import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -26,10 +25,13 @@ public final class PatternGeneratorItem {
     public static final RegistryObject<Item> ITEM = ITEMS.register("pattern_generator", () -> {
         var item = ComponentItem.create(new Item.Properties().stacksTo(1));
         item.attachComponents(PatternGeneratorBehavior.INSTANCE, (IAddInformation) (stack, level, lines, flags) -> {
-            for (String line : List.of("open", "choose", "generate", "fill", "presets")) {
-                lines.add(Component.translatable("tooltip.gtooc.pattern_generator." + line)
-                        .withStyle(line.equals("open") ? ChatFormatting.DARK_AQUA : ChatFormatting.WHITE));
-            }
+            lines.add(Tips.summary(Component.translatable("tooltip.gtooc.pattern_generator.summary")));
+            lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.pattern_generator.open")));
+            lines.add(Tips.control(Component.translatable("tooltip.gtooc.pattern_generator.choose")));
+            lines.add(Tips.control(Component.translatable("tooltip.gtooc.pattern_generator.generate")));
+            lines.add(Tips.control(Component.translatable("tooltip.gtooc.pattern_generator.fill")));
+            lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.pattern_generator.fill_target")));
+            lines.add(Tips.detail(Component.translatable("tooltip.gtooc.pattern_generator.presets")));
         });
         return item;
     });

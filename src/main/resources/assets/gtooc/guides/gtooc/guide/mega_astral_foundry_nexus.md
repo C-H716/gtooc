@@ -12,6 +12,33 @@ item_ids:
 
 <BlockImage id="gtooc:mega_astral_foundry_nexus" scale="4" />
 
-The module provides assembly capability for the Road of Heaven mega space elevator. Build the **15 × 6 × 5** structure preview and mount it in the mega assembler position. The connected elevator must be formed and running before recipes can progress.
+<Column gap="15" fullWidth={true}>
 
-Power module factors of 12 provide **1, 12, 144, 1,728, and 20,736** parallel operations for tiers I–V. The module has 128 base recipe threads and accepts one <ItemLink id="gtooc:thread_modifier_hatch" />. Its mega structure uses the assembly line units, glass, precision processing mechanical casings, maintenance, automatic recipe ports, energy and laser input, and one thread modifier hatch.
+<Column gap="2" fullWidth={true}>
+
+### Structure and Mounting
+
+* Build the **15 × 6 × 5** structure shown in JEI/EMI and mount it at the mega elevator's assembler position.
+* The structure uses assembly line units, glass, precision processing mechanical casings, and automatic recipe ports. It requires exactly **1 Maintenance Hatch** and accepts at most one <ItemLink id="gtooc:thread_modifier_hatch" />.
+
+</Column>
+
+<Column gap="2" fullWidth={true}>
+
+### Elevator Power and Parallel
+
+* The connected mega elevator must be formed, contain at least **8 parts**, and have a tier I or higher power module. Otherwise the module has no parallel budget.
+* Power module tiers I–V provide **1, 12, 144, 1,728, and 20,736** parallel operations.
+
+</Column>
+
+<Column gap="2" fullWidth={true}>
+
+### Recipe Threads
+
+* The module supplies **16 base threads**.
+* Each ordinary Astral Array in its Thread Modifier Hatch adds **64 threads**.
+
+</Column>
+
+</Column>

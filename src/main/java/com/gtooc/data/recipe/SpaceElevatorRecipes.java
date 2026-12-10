@@ -90,7 +90,7 @@ public final class SpaceElevatorRecipes {
                 .inputItems(GTOItems.BEDROCK_DRILL, 64)
                 .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 32)
                 .inputItems(GTOItems.COSMIC_PROCESSING_UNIT_CORE, 16)
-                .inputFluids(new FluidStack(fluid(new ResourceLocation("ad_astra", "cryo_fuel")), 10_000))
+                .inputFluids(new FluidStack(fluid(ResourceLocation.fromNamespaceAndPath("ad_astra", "cryo_fuel")), 10_000))
                 .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 6000)
                 .inputFluids(GTMaterials.SolderingAlloy, 2880)
                 .inputFluids(GTMaterials.Livermorium, 2880)
@@ -189,7 +189,7 @@ public final class SpaceElevatorRecipes {
     }
 
     private static Item gto(String path) {
-        return item(new ResourceLocation("gtocore", path));
+        return item(ResourceLocation.fromNamespaceAndPath("gtocore", path));
     }
 
     private static Item item(ResourceLocation id) {

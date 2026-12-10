@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.common.block.LampBlock;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gtocore.common.data.GTOBlocks;
@@ -64,14 +65,16 @@ public final class MineralLiberationFlotationMachine {
                             holder, unit, recipe, Math.max(1, hatch.getCurrentParallel()));
                 }, RecipeModifier.OVERCLOCKING)
                 .structure(MineralLiberationFlotationMachine::structure)
-                .workableCasingRenderer(new ResourceLocation("gtocore", "block/casings/pikyonium_machine_casing"),
+                .workableCasingRenderer(ResourceLocation.fromNamespaceAndPath("gtocore", "block/casings/pikyonium_machine_casing"),
                         GtoocMod.id("block/multiblock/" + ID))
                 .tips(
-                        Component.translatable("tooltip.gtooc." + ID + ".intro"),
-                        Component.translatable("tooltip.gtooc." + ID + ".batch"),
-                        Component.translatable("tooltip.gtooc." + ID + ".reagents"),
-                        Component.translatable("tooltip.gtooc." + ID + ".duration"),
-                        Component.translatable("tooltip.gtooc." + ID + ".hatches"))
+                        Tips.summary(Component.translatable("tooltip.gtooc." + ID + ".intro")),
+                        Tips.heading(Component.translatable("tooltip.gtooc." + ID + ".process_heading")),
+                        Tips.stat(Component.translatable("tooltip.gtooc." + ID + ".batch")),
+                        Tips.detail(Component.translatable("tooltip.gtooc." + ID + ".reagents")),
+                        Tips.heading(Component.translatable("tooltip.gtooc." + ID + ".operation_heading")),
+                        Tips.requirement(Component.translatable("tooltip.gtooc." + ID + ".duration")),
+                        Tips.detail(Component.translatable("tooltip.gtooc." + ID + ".hatches")))
                 .register();
     }
 

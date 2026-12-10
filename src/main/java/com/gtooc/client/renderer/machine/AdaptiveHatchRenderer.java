@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Map;
 
 public final class AdaptiveHatchRenderer extends WorkableTieredHullMachineRenderer {
-    private static final ResourceLocation GRID_HATCH_CASING = new ResourceLocation("gtocore", "block/manipulator");
+    private static final ResourceLocation GRID_HATCH_CASING = ResourceLocation.fromNamespaceAndPath("gtocore", "block/manipulator");
 
     public AdaptiveHatchRenderer(ResourceLocation front) {
         super(GTValues.MAX, front);
