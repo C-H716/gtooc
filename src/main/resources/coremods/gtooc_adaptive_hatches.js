@@ -65,6 +65,8 @@ function registerRecipes(method) {
                 'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/VacuumCoverRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/WirelessEnergyTerminalRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             return method;
         }
     }

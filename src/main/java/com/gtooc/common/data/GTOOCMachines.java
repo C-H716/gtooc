@@ -11,13 +11,17 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gtocore.common.data.GTOMachines;
 import com.gtooc.GtoocMod;
 import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
 import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
+import com.gtooc.client.renderer.machine.WirelessEnergyTerminalRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
@@ -28,6 +32,7 @@ import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveMaintenanceHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
+import com.gtooc.common.machine.multiblock.part.WirelessEnergyTerminalMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.gtooc.data.recipe.LanthanideRefiningRecipes;
@@ -45,6 +50,8 @@ public final class GTOOCMachines {
     private static MachineDefinition terminal;
     private static MachineDefinition adaptiveMaintenanceHatch;
     private static MachineDefinition circuitEncoder;
+    private static MachineDefinition wirelessEnergyInputTerminal;
+    private static MachineDefinition wirelessEnergyOutputTerminal;
     private static MultiblockMachineDefinition mineralLiberationFlotation;
     private static MultiblockMachineDefinition lanthanideRefiningHub;
     private static MultiblockMachineDefinition arcanicAstrograph;
@@ -102,10 +109,47 @@ public final class GTOOCMachines {
                     lines.add(Tips.detail(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit")));
                 })
                 .register();
+        wirelessEnergyInputTerminal = registerWirelessEnergyTerminal("input", IO.IN,
+                PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER);
+        wirelessEnergyOutputTerminal = registerWirelessEnergyTerminal("output", IO.OUT,
+                PartAbility.OUTPUT_ENERGY, PartAbility.OUTPUT_LASER);
         SpaceElevatorMachines.register(REGISTRATE);
         mineralLiberationFlotation = MineralLiberationFlotationMachine.register(REGISTRATE);
         lanthanideRefiningHub = LanthanideRefiningHub.register(REGISTRATE);
         arcanicAstrograph = ArcanicAstrographMachine.register(REGISTRATE);
+    }
+
+    public static MachineDefinition wirelessEnergyInputTerminal() {
+        return wirelessEnergyInputTerminal;
+    }
+
+    public static MachineDefinition wirelessEnergyOutputTerminal() {
+        return wirelessEnergyOutputTerminal;
+    }
+
+    private static MachineDefinition registerWirelessEnergyTerminal(String direction, IO io,
+                                                                     PartAbility energy, PartAbility laser) {
+        return REGISTRATE.machine("wireless_energy_network_" + direction + "_terminal",
+                        holder -> new WirelessEnergyTerminalMachine(holder, io))
+                .langValue(io == IO.IN ? "Wireless Energy Network Input Terminal" : "Wireless Energy Network Output Terminal")
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.MAX)
+                .canMultiShared(false)
+                .abilities(energy, laser)
+                .renderer(WirelessEnergyTerminalRenderer::new)
+                .tooltipBuilder((stack, lines) -> {
+                    String prefix = "tooltip.gtooc.wireless_energy_terminal.";
+                    var dataStick = GTItems.TOOL_DATA_STICK.asStack().getHoverName();
+                    lines.add(Tips.summary(Component.translatable(prefix + direction)));
+                    lines.add(Tips.feature(Component.translatable(prefix + direction + "_abilities")));
+                    lines.add(Tips.stat(Component.translatable(prefix + "power",
+                            FormattingUtil.formatNumbers(WirelessEnergyTerminalMachine.POWER))));
+                    lines.add(Tips.control(Component.translatable(prefix + "placement")));
+                    lines.add(Tips.rightClick(Component.translatable(prefix + "bind", dataStick)));
+                    lines.add(Tips.control(Component.translatable(prefix + "unbind", dataStick)));
+                    lines.add(Tips.detail(Component.translatable(prefix + "guide")));
+                })
+                .register();
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(

@@ -69,6 +69,11 @@ public final class GTOOCCreativeModeTabs {
                             if (circuitEncoder != null) {
                                 sectionOutput.accept(circuitEncoder.asStack());
                             }
+                            MachineDefinition wirelessInput = GTOOCMachines.wirelessEnergyInputTerminal();
+                            if (wirelessInput != null) {
+                                sectionOutput.accept(wirelessInput.asStack());
+                                sectionOutput.accept(GTOOCMachines.wirelessEnergyOutputTerminal().asStack());
+                            }
                             SpaceElevatorMachines.addHatchesToCreativeTab(sectionOutput);
                         })),
                 new CreativeTabSections.Section(
