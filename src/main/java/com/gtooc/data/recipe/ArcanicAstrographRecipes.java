@@ -68,11 +68,11 @@ public final class ArcanicAstrographRecipes {
         var eye = MultiBlockD.EYE_OF_HARMONY;
         GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id(ArcanicAstrographMachine.ID),
                 GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES)
+                .inputItems(eye.asStack(64))
                 .inputItems(TagPrefix.block, GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter, 64)
                 .inputItems(TagPrefix.block, GTOMaterials.Cosmic, 64)
                 .inputItems(TagPrefix.block, GTOMaterials.TranscendentMetal, 64)
                 .inputItems(GTOBlocks.CREATE_CASING, 64)
-                .inputItems(eye.asStack(64))
                 .inputItems(GTOBlocks.CREATE_AGGREGATIONE_CORE, 16)
                 .inputItems(GTOItems.CHAOTIC_ENERGY_CORE, 16)
                 .inputItems(GTOItems.CREATE_ULTIMATE_BATTERY, 16)
