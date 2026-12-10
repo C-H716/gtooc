@@ -25,6 +25,7 @@ import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTORecipeDataKeys;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.wireless.energy.GridReadouts;
+import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.wireless.energy.WirelessIdle;
 import com.gtooc.client.renderer.machine.ArcanicAstrographRenderer;
 import com.gtolib.\u3164\u08f7\u08fc\u08e4;
@@ -39,6 +40,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -54,6 +56,7 @@ import java.util.UUID;
 import java.util.function.BiPredicate;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.abilities;
+import java.util.Objects;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.any;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.controller;
@@ -81,6 +84,9 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     @SaveToDisk
     private int pendingCompressedOutputs;
     @SaveToDisk
+    @SyncToClient
+    @Nullable
+    private ResourceLocation simulationDimension;
     private long hydrogen;
     @SaveToDisk
     private long helium;
@@ -100,6 +106,8 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         super(holder);
         reserves = new ConditionalSubscriptionHandler(this, this::update, 20, this::isFormed);
         // 无线能源账户默认使用 GTCEu 在放置控制器时记录的所有者；已有星阵所有者数据优先保留。
+    @Nullable
+    private GTRecipe renderedRecipe;
         wirelessPort = new \u3164\u08f7\u08fc\u08e4(\u3164\u08fe\u08e6\u08f4.HARMONY, new WirelessContext(), 0);
     }
 
@@ -159,9 +167,21 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         return compressionCycleActive;
     }
 
-    private void setCompressionCycleActive(boolean active) {
-        if (compressionCycleActive != active) {
-            compressionCycleActive = active;
+    @Nullable
+    public ResourceLocation getSimulationDimension() {
+        return simulationDimension;
+    }
+
+    private void updateCelestialRecipe(@Nullable GTRecipe recipe) {
+        if (renderedRecipe == recipe) {
+            return;
+        }
+        renderedRecipe = recipe;
+        boolean compression = isCompression(recipe);
+        ResourceLocation dimension = simulationDimension(recipe);
+        if (compressionCycleActive != compression || !Objects.equals(simulationDimension, dimension)) {
+            compressionCycleActive = compression;
+            simulationDimension = dimension;
             requestSync();
         }
     }
@@ -187,9 +207,27 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         reserves.initialize(getLevel());
     }
 
+    @Nullable
+    private static ResourceLocation simulationDimension(@Nullable GTRecipe recipe) {
+        if (recipe == null || recipe.definition.recipeType != GTORecipeTypes.COSMOS_SIMULATION_RECIPES) {
+            return null;
+        }
+        // dev33 的维度模拟配方以维度数据的 dim 标签保存完整维度 ID。
+        var inputs = recipe.definition.itemInputs;
+        for (int index = 0; index < inputs.size(); index++) {
+            if (inputs.ingredient(index).key() instanceof AEItemKey key && key.getItem() == GTOItems.DIMENSION_DATA.get()) {
+                var tag = key.getTag();
+                if (tag != null && tag.contains("dim", Tag.TAG_STRING) && !tag.getString("dim").isEmpty()) {
+                    return ResourceLocation.tryParse(tag.getString("dim"));
+                }
+            }
+        }
+        return null;
+    }
+
     @Override
     public void onStructureInvalid() {
-        setCompressionCycleActive(false);
+        updateCelestialRecipe(null);
         reserves.unsubscribe();
         super.onStructureInvalid();
     }
@@ -267,6 +305,9 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             WirelessIdle.report(this, availability, wirelessPort, 0, cost.doubleValue());
             return null;
         }
+        if (getLevel() instanceof ServerLevel && isActive()) {
+            updateCelestialRecipe(getRecipeLogic().getLastRecipe());
+        }
         if (compression) {
             return super.getRealRecipe(unit, recipe);
         }
@@ -302,7 +343,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         if (!consumed) {
             return false;
         }
-        setCompressionCycleActive(compression);
+        updateCelestialRecipe(recipe);
         hydrogen -= FLUID_RESERVE;
         helium -= FLUID_RESERVE;
         if (!compression && harmonyTier < highestSimulationTier() && harmonyTier == recipeTier(recipe)
@@ -364,10 +405,10 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         super.onWorking();
         var logic = getRecipeLogic();
         if (getLevel() instanceof ServerLevel level) {
-            boolean compression = isCompression(logic.getLastRecipe());
+            GTRecipe recipe = logic.getLastRecipe();
             // 存档恢复后以正在执行的配方重建客户端渲染状态。
-            setCompressionCycleActive(compression);
-            if (compression && logic.getProgress() % 10 == 0) {
+            updateCelestialRecipe(recipe);
+            if (isCompression(recipe) && logic.getProgress() % 10 == 0) {
                 collectArrays(level);
             }
         }
@@ -406,7 +447,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             }
             flushCompressedOutputs();
         }
-        setCompressionCycleActive(false);
+        updateCelestialRecipe(null);
         super.afterWorking();
     }
 

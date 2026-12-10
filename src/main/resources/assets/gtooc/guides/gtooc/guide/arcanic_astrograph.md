@@ -19,6 +19,8 @@ By default, the controller uses the placing player's wireless energy account, so
 
 Each run consumes 1,024,000,000 mB each of hydrogen and helium, plus a one-time wireless energy payment. Multiple fluid input hatches can supply the two reserves. Use circuits 1–4 to set the Cosmos Simulation overclock stage. Running simulation recipes at the current tier unlocks higher tiers.
 
+During a dimension simulation, the orbiting body at the center of the structure follows the dimension specified by the recipe. The general element simulation uses the default starfield.
+
 Select **Astral Array Compression Cycle** in the controller. Startup requires 9,223,372,036,854,775,807 EU. During the cycle, drop ordinary Astral Arrays in the collection area, centered 16 blocks in front of the controller and extending 11.5 blocks in each direction. Every 1,024 arrays form a batch. The output chance rises from 30% to 100% with installed arrays. The controller holds compressed arrays when the output is full.
 
 **Astral Array Compression Guide** in EMI shows the batch size and the base chance. The Quantum Manipulator also has a 5% chance to produce compressed arrays, and the Suprachronal Assembly Line has a guaranteed recipe.

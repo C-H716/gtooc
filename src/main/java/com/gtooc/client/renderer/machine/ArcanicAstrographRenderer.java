@@ -5,19 +5,14 @@ import com.gregtechceu.gtceu.client.renderer.machine.WorkableCasingMachineRender
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.lowdragmc.lowdraglib.utils.TrackedDummyWorld;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.model.data.ModelData;
 import org.joml.Quaternionf;
 
 import java.util.ArrayList;
@@ -63,6 +58,7 @@ public final class ArcanicAstrographRenderer extends WorkableCasingMachineRender
     public void onAdditionalModel(Consumer<ResourceLocation> registry) {
         super.onAdditionalModel(registry);
         ORBIT_MODELS.forEach(registry);
+        AstrographSimulationPlanet.registerModels(registry);
     }
 
     @Override
@@ -118,7 +114,8 @@ public final class ArcanicAstrographRenderer extends WorkableCasingMachineRender
                         blockEntity.getBlockPos().asLong());
                 AstrographCelestialLayers.renderStar(poseStack, buffer, tick);
             } else {
-                HarmonyCelestialRenderer.render(offsetTimer + partialTicks, poseStack, buffer, x, y, z);
+                HarmonyCelestialRenderer.render(offsetTimer + partialTicks, poseStack, buffer, x, y, z,
+                        machine.getSimulationDimension());
             }
         } finally {
             poseStack.popPose();
@@ -137,18 +134,14 @@ public final class ArcanicAstrographRenderer extends WorkableCasingMachineRender
         List<Orbit> orbits = orbitsFor(seed);
         int visibleCount = visibleOrbitCount(parallelAmount);
         Quaternionf rotationScratch = new Quaternionf();
-        Minecraft minecraft = Minecraft.getInstance();
-        RenderType renderType = RenderType.solid();
-        VertexConsumer consumer = buffer.getBuffer(renderType);
+        var modelManager = Minecraft.getInstance().getModelManager();
         for (int index = 0; index < visibleCount; index++) {
             Orbit orbit = orbits.get(index);
-            BakedModel model = minecraft.getModelManager().getModel(orbit.model);
+            BakedModel model = modelManager.getModel(orbit.model);
             poseStack.pushPose();
             try {
                 orbit.applyTransform(poseStack, tick, rotationScratch);
-                minecraft.getBlockRenderer().getModelRenderer().renderModel(poseStack.last(), consumer, null,
-                        model, 1.0F, 1.0F, 1.0F, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-                        ModelData.EMPTY, renderType);
+                AstrographPlanetSurface.render(model, poseStack.last(), buffer);
             } finally {
                 poseStack.popPose();
             }
@@ -240,8 +233,8 @@ public final class ArcanicAstrographRenderer extends WorkableCasingMachineRender
             poseStack.mulPose(yRotation(orbitAngle, rotationScratch));
             poseStack.translate(-radius, 0.0, 0.0);
             poseStack.mulPose(yRotation(spinAngle, rotationScratch));
-            poseStack.scale(scale, scale, scale);
-            poseStack.translate(-0.5, -0.5, -0.5);
+            float planetRadius = scale * 0.5F;
+            poseStack.scale(planetRadius, planetRadius, planetRadius);
         }
     }
 }

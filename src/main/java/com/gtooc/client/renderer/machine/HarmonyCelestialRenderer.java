@@ -3,6 +3,8 @@ package com.gtooc.client.renderer.machine;
 import com.gtocore.common.data.machines.MultiBlockD;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -23,10 +25,13 @@ final class HarmonyCelestialRenderer {
 
     private HarmonyCelestialRenderer() {}
 
-    static void render(float tick, PoseStack pose, MultiBufferSource buffers, double x, double y, double z) {
+    static void render(float tick, PoseStack pose, MultiBufferSource buffers, double x, double y, double z,
+                       @Nullable ResourceLocation dimension) {
         try {
             STAR.invokeExact(tick, pose, buffers);
-            ORBITS.invokeExact(tick, pose, buffers, x, y, z);
+            if (dimension == null || !AstrographSimulationPlanet.render(dimension, tick, pose, buffers)) {
+                ORBITS.invokeExact(tick, pose, buffers, x, y, z);
+            }
             SPACE.invokeExact(pose, buffers);
         } catch (RuntimeException | Error error) {
             throw error;
