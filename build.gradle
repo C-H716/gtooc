@@ -118,3 +118,53 @@ processResources {
         expand 'version': project.version
     }
 }
+
+
+dependencies.add('annotationProcessor', 'org.spongepowered:mixin:0.8.5:processor')
+
+def mixinRefmap = layout.buildDirectory.file('generated/mixin/gtooc.refmap.json')
+def mixinMappings = layout.buildDirectory.file('generated/mixin-mappings/namedToIntermediate.srg')
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/mixin'))
+
+def createMixinMappings = tasks.register('createMixinMappings') {
+    dependsOn tasks.named('createMinecraftArtifacts')
+    def inputMappings = layout.buildDirectory.file('moddev/artifacts/intermediateToNamed.srg')
+    inputs.file(inputMappings)
+    outputs.file(mixinMappings)
+    doLast {
+        def outputFile = mixinMappings.get().asFile
+        outputFile.parentFile.mkdirs()
+        outputFile.withWriter('UTF-8') { writer ->
+            inputMappings.get().asFile.eachLine('UTF-8') { line ->
+                def parts = line.split(' ')
+                if (parts[0] == 'CL:' || parts[0] == 'FD:') {
+                    writer.println("${parts[0]} ${parts[2]} ${parts[1]}")
+                } else if (parts[0] == 'MD:') {
+                    writer.println("MD: ${parts[3]} ${parts[4]} ${parts[1]} ${parts[2]}")
+                }
+            }
+        }
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn createMixinMappings
+    inputs.file(mixinMappings)
+    outputs.file(mixinRefmap)
+    options.encoding = 'UTF-8'
+    options.compilerArgs += [
+            "-AoutRefMapFile=${mixinRefmap.get().asFile}",
+            "-AreobfSrgFile=${mixinMappings.get().asFile}",
+            '-AdefaultObfuscationEnv=searge'
+    ]
+}
+
+processResources {
+    dependsOn tasks.named('compileJava')
+}
+
+jar {
+    manifest {
+        attributes('MixinConfigs': 'gtooc.mixins.json')
+    }
+}

@@ -75,8 +75,11 @@ public final class SpaceElevatorMachines {
         return builder.register();
     }
 
-    public static void addToCreativeTab(CreativeModeTab.Output output) {
+    public static void addModulesToCreativeTab(CreativeModeTab.Output output) {
         modules.forEach(module -> output.accept(module.asStack()));
+    }
+
+    public static void addHatchesToCreativeTab(CreativeModeTab.Output output) {
         output.accept(threadModifier.asStack());
     }
 

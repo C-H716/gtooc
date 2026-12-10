@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.gtooc.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "gtooc.refmap.json",
+  "client": [
+    "AbstractContainerScreenAccessor",
+    "CreativeModeInventoryScreenAccessor",
+    "CreativeModeInventoryScreenItemPickerMenuAccessor",
+    "CreativeModeInventoryScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

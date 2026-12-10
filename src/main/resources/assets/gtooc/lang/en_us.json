@@ -1,5 +1,9 @@
 {
   "itemGroup.gtooc.main": "GTOOC",
+  "itemGroup.gtooc.section.machines": "Machines",
+  "itemGroup.gtooc.section.blocks": "Blocks",
+  "itemGroup.gtooc.section.hatches": "Hatches",
+  "itemGroup.gtooc.section.items": "Items",
   "block.gtooc.mineral_liberation_flotation_complex": "Mineral Liberation-Flotation Complex",
   "gtooc.mineral_liberation_flotation": "Integrated Liberation and Flotation",
   "tooltip.gtooc.mineral_liberation_flotation_complex.intro": "Combines mineral liberation and flotation in one UHV process.",

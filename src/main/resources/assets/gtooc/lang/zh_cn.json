@@ -1,5 +1,9 @@
 {
   "itemGroup.gtooc.main": "GTOOC",
+  "itemGroup.gtooc.section.machines": "机器",
+  "itemGroup.gtooc.section.blocks": "方块",
+  "itemGroup.gtooc.section.hatches": "舱室",
+  "itemGroup.gtooc.section.items": "物品",
   "block.gtooc.mineral_liberation_flotation_complex": "澄渊研浮联合机",
   "gtooc.mineral_liberation_flotation": "联合研磨浮选",
   "tooltip.gtooc.mineral_liberation_flotation_complex.intro": "在 UHV 单步完成矿物解离与浮选。",
