@@ -31,9 +31,6 @@ public final class MachineStructureSourceTooltip {
             case ArcanicAstrographMachine.ID -> chinese
                     ? "结构来源：GTLAdditions；鸿蒙之眼 MBS 布局参考 GTOCore/GTOLib"
                     : "Structure source: GTLAdditions; Eye of Harmony MBS layout references GTOCore/GTOLib";
-            case "astral_foundry_nexus", "stellar_prospecting_nexus",
-                    "mega_stellar_prospecting_nexus", "mega_astral_foundry_nexus" ->
-                    (chinese ? "结构来源：" : "Structure source: ") + "GTLAdditions";
             default -> null;
         };
         if (label == null) return;
