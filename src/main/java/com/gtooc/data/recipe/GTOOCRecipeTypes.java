@@ -1,6 +1,7 @@
 package com.gtooc.data.recipe;
 
 import com.gregtechceu.gtceu.api.recipe.GTRecipeBuilder;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -14,6 +15,7 @@ public final class GTOOCRecipeTypes {
     public static void register() {
         MineralLiberationFlotationRecipes.registerType();
         LanthanideRefiningRecipes.registerType();
+        ArcanicAstrographRecipes.registerTypes();
     }
 
     static GTRecipeType register(ResourceLocation id, int itemInputs, int itemOutputs, int fluidInputs, int fluidOutputs) {
@@ -25,8 +27,10 @@ public final class GTOOCRecipeTypes {
         return type;
     }
 
-    static void save(GTRecipeBuilder builder) {
+    static GTRecipeDefinition save(GTRecipeBuilder builder) {
         // GTCEu 保存配方索引与分类，GTOLib 使用同一配方定义登记控制器执行所需的运行时数据。
-        \u3164\u08ed\u08e8\u08f7.\u3164\u08ec\u08fe\u08fa(builder.save());
+        GTRecipeDefinition recipe = builder.save();
+        \u3164\u08ed\u08e8\u08f7.\u3164\u08ec\u08fe\u08fa(recipe);
+        return recipe;
     }
 }

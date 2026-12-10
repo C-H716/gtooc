@@ -17,11 +17,6 @@ import com.gtooc.common.data.AdaptiveHatchKind;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 import java.util.function.Function;
@@ -29,8 +24,6 @@ import java.util.function.Function;
 public final class SpaceElevatorMachines {
     static final PartAbility THREAD_MODIFIER =
             new PartAbility("gtooc_thread_modifier", "block.gtooc.thread_modifier_hatch");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GtoocMod.MOD_ID);
-    static final RegistryObject<Item> ASTRAL_ARRAY = ITEMS.register("astral_array", () -> new Item(new Item.Properties()));
     private static final ResourceLocation HATCH_MODEL = GtoocMod.id("block/machine/part/thread_modifier_hatch");
     private static final ResourceLocation CASING = new ResourceLocation("gtocore", "block/casings/space_elevator_mechanical_casing");
 
@@ -38,10 +31,6 @@ public final class SpaceElevatorMachines {
     private static List<MultiblockMachineDefinition> modules = List.of();
 
     private SpaceElevatorMachines() {}
-
-    public static void registerItems(IEventBus bus) {
-        ITEMS.register(bus);
-    }
 
     public static void register(GTRegistrate registrate) {
         threadModifier = registrate.machine("thread_modifier_hatch", ThreadModifierPartMachine::new)
@@ -89,11 +78,10 @@ public final class SpaceElevatorMachines {
     public static void addToCreativeTab(CreativeModeTab.Output output) {
         modules.forEach(module -> output.accept(module.asStack()));
         output.accept(threadModifier.asStack());
-        output.accept(ASTRAL_ARRAY.get());
     }
 
     public static void verifyRegistration() {
-        if (modules.size() != 4 || threadModifier == null || !ASTRAL_ARRAY.isPresent()) {
+        if (modules.size() != 4 || threadModifier == null) {
             throw new IllegalStateException("Space elevator modules and their thread components were not registered");
         }
         if (!AdaptiveHatchKind.THREAD.ability().isApplicable(threadModifier.get())) {

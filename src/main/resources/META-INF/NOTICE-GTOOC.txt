@@ -46,6 +46,7 @@ GTLAdditions
 - `assets/gtooc/models/item/astral_array.json`、`assets/gtooc/textures/item/astral_array.png`：星阵模型与贴图移植自 GTLAdditions；贴图与上游字节一致，模型命名空间已调整。
 - `assets/gtooc/models/block/machine/part/thread_modifier_hatch.json`、`assets/gtooc/textures/block/machine/part/thread_modifier_hatch.png`：线程修正仓模型与贴图改编自 GTLAdditions；贴图与上游字节一致，模型及资源路径按 GTOOC 结构调整。
 - 上述两项动画配置 `.png.mcmeta`：由 C-H716 为 GTOOC 调整。
+- 奥术星图和星阵交互由 GTLAdditions 原实现经 GTO XHT 适配后移植。压缩星阵的模型、贴图和动画来自 GTLAdditions 的 `assets/gtladditions/models/item/compressed_astral_array.json`、`assets/gtladditions/textures/item/compressed_astral_array.png` 及其 `.png.mcmeta`。模型命名空间已调整，贴图和动画配置保留原文件。
 - `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分条目复用或改写自 GTL-Enhancedcore 及 GTLAdditions；整个文件还包含 GTOOC 文案。
 
 GTCEu 来源与 GTOOC 修改

@@ -3,6 +3,7 @@ package com.gtooc.common.data;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.common.item.pattern.PatternBufferCutItem;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.item.pattern.PatternGeneratorItem;
@@ -52,6 +53,12 @@ public final class GTOOCCreativeModeTabs {
             output.accept(refinery.asStack());
         }
         SpaceElevatorMachines.addToCreativeTab(output);
+        output.accept(AstralArrayItem.ORDINARY.get());
+        MachineDefinition astrograph = GTOOCMachines.arcanicAstrographDefinition();
+        if (astrograph != null) {
+            output.accept(astrograph.asStack());
+        }
+        output.accept(AstralArrayItem.COMPRESSED.get());
         output.accept(PatternGeneratorItem.ITEM.get());
         output.accept(PatternBufferCutItem.ITEM.get());
     }

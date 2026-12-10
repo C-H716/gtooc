@@ -18,6 +18,8 @@ import com.gtooc.GtoocMod;
 import com.gtooc.client.renderer.machine.AdaptiveHatchRenderer;
 import com.gtooc.client.renderer.machine.CircuitEncoderHatchRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
+import com.gtooc.common.item.AstralArrayItem;
+import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
@@ -44,13 +46,14 @@ public final class GTOOCMachines {
     private static MachineDefinition circuitEncoder;
     private static MultiblockMachineDefinition mineralLiberationFlotation;
     private static MultiblockMachineDefinition lanthanideRefiningHub;
+    private static MultiblockMachineDefinition arcanicAstrograph;
 
     private GTOOCMachines() {}
 
     public static void registerEventListeners(IEventBus bus) {
         REGISTRATE.registerEventListeners(bus);
         AdaptiveHatchLinkItem.ITEMS.register(bus);
-        SpaceElevatorMachines.registerItems(bus);
+        AstralArrayItem.register(bus);
     }
 
     public static synchronized void register() {
@@ -100,6 +103,7 @@ public final class GTOOCMachines {
         SpaceElevatorMachines.register(REGISTRATE);
         mineralLiberationFlotation = MineralLiberationFlotationMachine.register(REGISTRATE);
         lanthanideRefiningHub = LanthanideRefiningHub.register(REGISTRATE);
+        arcanicAstrograph = ArcanicAstrographMachine.register(REGISTRATE);
     }
 
     private static Function<MetaMachineBlockEntity, MultiblockPartMachine> nativeFactory(
@@ -165,6 +169,10 @@ public final class GTOOCMachines {
         return lanthanideRefiningHub;
     }
 
+    public static MultiblockMachineDefinition arcanicAstrographDefinition() {
+        return arcanicAstrograph;
+    }
+
     public static void verifyRegistration() {
         if (adaptiveMaintenanceHatch == null || !PartAbility.MAINTENANCE.isApplicable(adaptiveMaintenanceHatch.get())) {
             throw new IllegalStateException("Adaptive maintenance hatch failed to register its maintenance ability");
@@ -178,6 +186,9 @@ public final class GTOOCMachines {
         }
         if (lanthanideRefiningHub == null || LanthanideRefiningRecipes.type() == null) {
             throw new IllegalStateException("Lanthanide Co-Extraction Refining Hub failed to register");
+        }
+        if (arcanicAstrograph == null || !AstralArrayItem.ORDINARY.isPresent() || !AstralArrayItem.COMPRESSED.isPresent()) {
+            throw new IllegalStateException("Arcanic Astrograph or its Astral Arrays failed to register");
         }
         if (terminal == null || !AdaptiveHatchLinkItem.LINK_FLASH.isPresent()) {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");

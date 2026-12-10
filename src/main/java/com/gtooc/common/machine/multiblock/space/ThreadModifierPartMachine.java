@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
 import com.gtolib.api.machine.feature.multiblock.ICrossRecipeMachine;
+import com.gtooc.common.item.AstralArrayItem;
 import com.lowdragmc.lowdraglib.gui.widget.LabelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.SlotWidget;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
@@ -29,7 +30,7 @@ public final class ThreadModifierPartMachine extends MultiblockPartMachine imple
 
     ThreadModifierPartMachine(MetaMachineBlockEntity holder) {
         super(holder);
-        astralArrayInventory.setFilter(stack -> stack != null && stack.is(SpaceElevatorMachines.ASTRAL_ARRAY.get()));
+        astralArrayInventory.setFilter(stack -> stack != null && stack.is(AstralArrayItem.ORDINARY.get()));
     }
 
     int getThreadCount() {
