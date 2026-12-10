@@ -78,6 +78,7 @@ public final class GTOOCCreativeModeTabs {
                             sectionOutput.accept(AstralArrayItem.COMPRESSED.get());
                             sectionOutput.accept(PatternGeneratorItem.ITEM.get());
                             sectionOutput.accept(PatternBufferCutItem.ITEM.get());
+                            sectionOutput.accept(GTOOCCovers.VACUUM_COVER.get());
                             sectionOutput.accept(AdaptiveHatchLinkItem.LINK_FLASH.get());
                         })));
         CreativeTabSections.registerAndAdd(MAIN_ID, output, sections);

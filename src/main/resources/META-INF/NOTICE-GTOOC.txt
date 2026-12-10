@@ -70,3 +70,12 @@ GTCEu 来源与 GTOOC 修改
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_plate.png` 与对应模型：由 C-H716 在电路编码仓移植过程中制作或修改；当前可用的 GTL-Enhancedcore 源码树中未找到同名上游文件。
 - `gtooc.png`、`gtooc_icon.png`：当前资料不能确认素材作者或对应许可证，暂不声明其来源。
 - `src/main/resources/data/gtooc/recipes/adaptive_hatch_link_card.json`：GTOOC 新增的绑定闪存合成配方。
+
+GTOHJS
+------
+
+项目：https://gitlab.com/hjs-workspace/gtohjs
+参考版本：6.0-dev1-for-gtocore-0.6.0-dev33，源码提交 91520e6。
+许可证：GNU Lesser General Public License v3.0 only。许可证文本随包提供于 `META-INF/LICENSE-GTOHJS.txt`。
+
+- `src/main/java/com/gtooc/common/cover/VacuumCover.java`、`src/main/java/com/gtooc/common/data/GTOOCCovers.java` 与 `src/main/resources/coremods/gtooc_vacuum_cover.js`：参考 GTOHJS 的真空覆盖板行为、注册与真空条件接入。GTOOC 使用自行制作的覆盖板模型与贴图。

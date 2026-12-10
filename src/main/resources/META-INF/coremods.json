@@ -1,4 +1,5 @@
 {
   "gtooc_adaptive_hatches": "coremods/gtooc_adaptive_hatches.js",
-  "gtooc_stocking_bus": "coremods/gtooc_stocking_bus.js"
+  "gtooc_stocking_bus": "coremods/gtooc_stocking_bus.js",
+  "gtooc_vacuum_cover": "coremods/gtooc_vacuum_cover.js"
 }

@@ -63,6 +63,8 @@ function registerRecipes(method) {
             // 在 GTOLib 重建配方表前登记，确保附属配方参与原生索引构建。
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/VacuumCoverRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             return method;
         }
     }

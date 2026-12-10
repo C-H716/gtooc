@@ -1,6 +1,7 @@
 package com.gtooc;
 
 import com.mojang.logging.LogUtils;
+import com.gtooc.common.data.GTOOCCovers;
 import com.gtooc.common.data.GTOOCCreativeModeTabs;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.item.pattern.PatternBufferCutItem;
@@ -22,6 +23,7 @@ public final class GtoocMod {
     public GtoocMod() {
         modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         GTOOCMachines.registerEventListeners(modEventBus);
+        GTOOCCovers.registerItems(modEventBus);
         PatternGeneratorItem.register(modEventBus);
         PatternBufferCutItem.register(modEventBus);
         GTOOCCreativeModeTabs.register(modEventBus);
