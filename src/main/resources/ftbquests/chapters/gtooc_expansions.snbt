@@ -1,0 +1,773 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "gtooc_expansions"
+	group: ""
+	hide_quest_until_deps_visible: true
+	icon: "gtooc:astral_array"
+	id: "251F4B831DAA5320"
+	order_index: 100
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"欢迎使用 GTOOC 扩展任务书。"
+				"各行按内容分类，电压图标表示制造配方的电压阶段。普通设备的配方和结构请查看 JEI/EMI 与 GuideME。"
+			]
+			icon: "gtooc:astral_array"
+			id: "0BC54524D8FFBD67"
+			tasks: [
+				{
+					id: "39600C95BFD64D7F"
+					title: "GTOOC 扩展内容"
+					type: "checkmark"
+				}
+			]
+			title: "GTOOC 扩展内容"
+			x: -5.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"0BC54524D8FFBD67"
+			]
+			description: [
+				"样板生成、剪切转移与配方自动化。"
+			]
+			icon: "gtooc:pattern_generator"
+			id: "11C7696DA60ECC56"
+			tasks: [
+				{
+					id: "3836F89BD67F44F0"
+					title: "样板工具模块"
+					type: "checkmark"
+				}
+			]
+			title: "样板工具"
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0BC54524D8FFBD67"
+			]
+			description: [
+				"终端模板、仓室绑定与维护环境配置。"
+			]
+			icon: "gtooc:adaptive_hatch_terminal"
+			id: "05DA6019FB004169"
+			tasks: [
+				{
+					id: "162D6408BD3943FC"
+					title: "自适配仓模块"
+					type: "checkmark"
+				}
+			]
+			title: "自适配仓"
+			x: -5.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"0BC54524D8FFBD67"
+			]
+			description: [
+				"真空环境、稀土精炼、矿物浮选与宇宙模拟。"
+			]
+			icon: "gtooc:arcanic_astrograph"
+			id: "5A1D345693C14DCA"
+			tasks: [
+				{
+					id: "3B6D3D7044391774"
+					title: "高阶多方块模块"
+					type: "checkmark"
+				}
+			]
+			title: "高阶多方块"
+			x: -5.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"0BC54524D8FFBD67"
+			]
+			description: [
+				"星阵、线程修正仓及标准和巨型太空电梯模块。"
+				"将对应模块安装在太空电梯结构上，确认电梯和模块均已成型并满足运行条件。"
+				"需要更多线程时，可在支持的模块上安装线程修正仓并放入普通星阵。"
+			]
+			icon: "gtooc:astral_array"
+			id: "343EF831FBAA400E"
+			tasks: [
+				{
+					id: "11F42E2E3E904B7F"
+					title: "太空电梯模块"
+					type: "checkmark"
+				}
+			]
+			title: "太空电梯"
+			x: -5.0d
+			y: 16.0d
+		}
+		{
+			dependencies: [
+				"11C7696DA60ECC56"
+			]
+			description: [
+				"潜行右键空闲的 ME 样板总成，剪切样板和配置。"
+				"右键空闲且清空的目标总成即可粘贴所携带的内容。"
+			]
+			icon: "gtooc:me_pattern_buffer_cut"
+			id: "6EEC1FA5477F4BBE"
+			tasks: [
+				{
+					id: "0F7365A6A0004C51"
+					item: "gtooc:me_pattern_buffer_cut"
+					type: "item"
+				}
+			]
+			title: "【样板工具】样板总成剪切工具"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"11C7696DA60ECC56"
+			]
+			description: [
+				"电路编码仓可同时提供 0–32 号编程电路，电路不会被消耗。"
+				"普通配方原料仍需由输入总线供给。"
+			]
+			icon: "gtooc:circuit_encoder_hatch"
+			id: "157FDF76AEFB1B4A"
+			tasks: [
+				{
+					id: "18EC382D7A564E59"
+					item: "gtooc:circuit_encoder_hatch"
+					type: "item"
+				}
+			]
+			title: "【样板工具】电路编码仓"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"11C7696DA60ECC56"
+			]
+			description: [
+				"拖入 GTO 机器，筛选配方类型、电路和材料；预览后可免费生成样板。"
+				"生成的样板可填入 ME 样板总成、供应器或兼容容器。"
+			]
+			icon: "gtooc:pattern_generator"
+			id: "3154D3E68991AA0F"
+			tasks: [
+				{
+					id: "0DBBD657E077D2AF"
+					item: "gtooc:pattern_generator"
+					type: "item"
+				}
+			]
+			title: "【样板工具】样板生成工具"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6EEC1FA5477F4BBE"
+				"157FDF76AEFB1B4A"
+				"3154D3E68991AA0F"
+			]
+			description: [
+				"组合使用样板生成、总成转移和不消耗电路输入，建立适合自动化生产的样板工作流。"
+				"完成后手动勾选；本任务不会检查样板总成或配方是否已配置。"
+			]
+			icon: "ae2:pattern_provider"
+			id: "04D4B37014AB4808"
+			tasks: [
+				{
+					id: "24F16DDFE2234B72"
+					title: "样板自动化工作流"
+					type: "checkmark"
+				}
+			]
+			title: "【样板工具】样板自动化工作流"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"05DA6019FB004169"
+			]
+			description: [
+				"手持绑定闪存右击终端，记录终端地址。"
+				"之后可右击已放置的自适配仓绑定；将闪存装备至饰品栏时，放置仓室也会自动绑定。"
+			]
+			icon: "gtooc:adaptive_hatch_link_card"
+			id: "510B8B9CAE11474C"
+			tasks: [
+				{
+					consume_items: false
+					id: "3DB54D36F096BBA4"
+					item: "gtooc:adaptive_hatch_link_card"
+					type: "item"
+				}
+				{
+					id: "3F1B8C2A6D5E4907"
+					title: "记录终端地址并绑定仓室"
+					type: "checkmark"
+				}
+			]
+			title: "【自适配仓】绑定闪存"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"05DA6019FB004169"
+			]
+			description: [
+				"终端保存并行、超频、线程和加速模板。"
+				"将模板仓装入对应槽位，并使用绑定闪存绑定已放置的自适配仓。"
+				"并行槽需要 64 个兼容仓，超频、线程和加速槽各需要 16 个兼容仓。"
+				"自适配维护仓独立安装于多方块，不属于终端模板。"
+			]
+			icon: "gtooc:adaptive_hatch_terminal"
+			id: "71112E24E9924447"
+			tasks: [
+				{
+					id: "2572C7852B96A682"
+					item: "gtooc:adaptive_hatch_terminal"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】自适配仓终端"
+			x: 1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"71112E24E9924447"
+			]
+			description: [
+				"将 64 个自适配并行仓放入终端的并行模板槽。"
+			]
+			icon: "gtooc:adaptive_parallel_hatch"
+			id: "2397457D94AE26F9"
+			tasks: [
+				{
+					consume_items: false
+					count: 64L
+					id: "28A1817D0C1F4168"
+					item: "gtooc:adaptive_parallel_hatch"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】并行仓模板"
+			x: 1.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"71112E24E9924447"
+			]
+			description: [
+				"将 16 个自适配超频仓放入终端的超频模板槽。"
+			]
+			icon: "gtooc:adaptive_overclock_hatch"
+			id: "2C48B21DAF958C12"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "185A79419A6B80FB"
+					item: "gtooc:adaptive_overclock_hatch"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】超频仓模板"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"71112E24E9924447"
+			]
+			description: [
+				"将 16 个自适配线程仓放入终端的线程模板槽；制作原生 UV 线程仓需要 UHV 电路。"
+			]
+			icon: "gtooc:adaptive_thread_hatch"
+			id: "29F737156436949D"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "28EF14FD2E087F5F"
+					item: "gtooc:adaptive_thread_hatch"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】线程仓模板"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"71112E24E9924447"
+			]
+			description: [
+				"将 16 个自适配加速仓放入终端的加速模板槽。"
+			]
+			icon: "gtooc:adaptive_accelerate_hatch"
+			id: "3FA9C1948144D12A"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "0C9AFF31B7DFF4F7"
+					item: "gtooc:adaptive_accelerate_hatch"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】加速仓模板"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"05DA6019FB004169"
+			]
+			description: [
+				"维护仓提供超净间、无菌超净间、绝对超净间、无重力和强重力环境。"
+				"维护仓用于多方块环境控制，不属于终端模板仓。"
+			]
+			icon: "gtooc:adaptive_maintenance_hatch"
+			id: "1F97429AF0EB1D31"
+			tasks: [
+				{
+					consume_items: false
+					id: "3A9A56F754B600CD"
+					item: "gtooc:adaptive_maintenance_hatch"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】维护仓"
+			x: 7.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["11C7696DA60ECC56"]
+			description: [
+				"ME 库存输入总线可从网络提供配方需要的非消耗物品，例如资源采集配方使用的无人机。"
+				"在总线中配置所需物品；配方标记为非消耗的物品不会因执行配方而被消耗。"
+			]
+			icon: "gtceu:me_stocking_input_bus"
+			id: "1F10B9EA53183C47"
+			tasks: [{
+				id: "6135DE5591AB4204"
+				item: "gtceu:me_stocking_input_bus"
+				type: "item"
+			}]
+			title: "【GTO 改进】ME 库存输入总线的非消耗物品"
+			x: 1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"右键安装于单方块机器或多方块维护仓，满足 1–4 级真空配方条件。"
+			]
+			icon: "gtooc:vacuum_cover"
+			id: "28A6044EBF3EBB0C"
+			tasks: [
+				{
+					id: "082C5D296E47FE20"
+					item: "gtooc:vacuum_cover"
+					type: "item"
+				}
+			]
+			title: "【机器与环境】四级真空覆盖板"
+			x: -2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"处理独居石、氟碳铈矿或精制钐粉，固定产出 16 种稀土粉尘。"
+				"每批处理 128 份主料，产物数量和试剂以 JEI/EMI 配方为准。"
+			]
+			icon: "gtooc:lanthanide_refining_hub"
+			id: "0F19420355BC87EF"
+			tasks: [
+				{
+					id: "23DDF8D8EEF9AC2D"
+					item: "gtooc:lanthanide_refining_hub"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】镧系联萃精炼中枢（LuV）"
+			x: 1.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在 UHV 阶段批量完成粗矿研磨与浮选。"
+				"每批处理 64 个粗矿或 2 个矿石方块，产出 3,000 mB 对应矿物泡沫。"
+			]
+			icon: "gtooc:mineral_liberation_flotation_complex"
+			id: "1898ED0FE5F6F9EA"
+			tasks: [
+				{
+					id: "5AB2013EED9A4895"
+					item: "gtooc:mineral_liberation_flotation_complex"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】澄渊研浮联合机（UHV）"
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"运行宇宙模拟与星阵压缩的终局控制器，使用无线能源。"
+				"潜行右键安装普通或压缩星阵；每个压缩星阵等效于 1,024 个普通星阵。"
+			]
+			icon: "gtooc:arcanic_astrograph"
+			id: "1D37B638BE2F4B1C"
+			tasks: [
+				{
+					id: "118F6EE5D6634F5B"
+					item: "gtooc:arcanic_astrograph"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】奥术星图"
+			x: 7.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在奥术星图中等效于 1,024 个普通星阵；压缩批次、概率与其他产出路线可在 JEI/EMI 查看。"
+				"线程修正仓只接受普通星阵。"
+			]
+			icon: "gtooc:compressed_astral_array"
+			id: "38E61607A17EC3DB"
+			tasks: [
+				{
+					consume_items: false
+					id: "09E2A617E3B3B43C"
+					item: "gtooc:compressed_astral_array"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】压缩星阵"
+			x: 7.0d
+			y: 13.0d
+		}
+		{
+			dependencies: [
+				"343EF831FBAA400E"
+			]
+			description: [
+				"标准太空电梯的资源采集、采矿和钻井模块，基础线程为 32。"
+				"模块需要接入已形成并运行的对应太空电梯。"
+			]
+			icon: "gtooc:stellar_prospecting_nexus"
+			id: "032FE397BAA907DF"
+			tasks: [
+				{
+					id: "1F396C3A0A8E4D62"
+					item: "gtooc:stellar_prospecting_nexus"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】星域勘采枢纽"
+			x: -2.0d
+			y: 16.0d
+		}
+		{
+			dependencies: [
+				"032FE397BAA907DF"
+			]
+			description: [
+				"巨型太空电梯的资源采集模块，基础线程为 128。"
+				"需要接入已形成并运行的巨型太空电梯。"
+			]
+			icon: "gtooc:mega_stellar_prospecting_nexus"
+			id: "25B57519D205BDF9"
+			tasks: [
+				{
+					id: "105392D2A895FFFB"
+					item: "gtooc:mega_stellar_prospecting_nexus"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】巨型星域勘采枢纽"
+			x: 1.0d
+			y: 16.0d
+		}
+		{
+			dependencies: [
+				"343EF831FBAA400E"
+			]
+			description: [
+				"标准太空电梯的组装模块，基础线程为 8。"
+				"模块需要接入已形成并运行的对应太空电梯。"
+			]
+			icon: "gtooc:astral_foundry_nexus"
+			id: "208B471097AF4A0C"
+			tasks: [
+				{
+					id: "106744B8B1199560"
+					item: "gtooc:astral_foundry_nexus"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】星穹铸造枢纽"
+			x: 1.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"208B471097AF4A0C"
+			]
+			description: [
+				"巨型太空电梯的组装模块，基础线程为 16。"
+				"需要接入已形成并运行的巨型太空电梯。"
+			]
+			icon: "gtooc:mega_astral_foundry_nexus"
+			id: "0B98CF4644D047D5"
+			tasks: [
+				{
+					id: "16DF966A8C0C4D8B"
+					item: "gtooc:mega_astral_foundry_nexus"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】巨型星穹铸造枢纽"
+			x: 4.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"343EF831FBAA400E"
+			]
+			description: [
+				"普通星阵在奥术星图中每个增加 1 并行；放入线程修正仓时，每个增加 64 条配方线程。"
+			]
+			icon: "gtooc:astral_array"
+			id: "1CF5535C2CB70A02"
+			tasks: [
+				{
+					id: "2583E78FE7A5934C"
+					item: "gtooc:astral_array"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】星阵"
+			x: 4.0d
+			y: 21.0d
+		}
+		{
+			dependencies: [
+				"1CF5535C2CB70A02"
+			]
+			description: [
+				"线程修正仓可用于太空电梯及其他兼容控制器，每个结构最多安装一个。"
+				"每个普通星阵增加 64 条配方线程；压缩星阵不适用于此仓。"
+			]
+			icon: "gtooc:thread_modifier_hatch"
+			id: "1474247228599535"
+			tasks: [
+				{
+					id: "041AE02096EEBE49"
+					item: "gtooc:thread_modifier_hatch"
+					type: "item"
+				}
+			]
+			title: "【太空电梯】线程修正仓"
+			x: 7.0d
+			y: 21.0d
+		}
+	]
+	subtitle: [
+		"按功能分组，按制造电压排列"
+	]
+	title: "GTOOC 扩展"
+	images: [
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_hv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: -0.60d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_ev"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: -0.60d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_iv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 3.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_iv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 5.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 3.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 5.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 7.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 3.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_iv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 1.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_hv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 10.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_luv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 10.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uhv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 10.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 10.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 12.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uiv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 15.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_opv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 15.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_opv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 17.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 17.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 20.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 20.40d
+		}
+	]
+}

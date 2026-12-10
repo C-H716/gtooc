@@ -7,6 +7,7 @@ import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.item.pattern.PatternBufferCutItem;
 import com.gtooc.common.item.pattern.PatternGeneratorItem;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
+import com.gtooc.compat.ftbquests.FTBQuestsChapterInstaller;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -22,6 +23,7 @@ public final class GtoocMod {
 
     public GtoocMod() {
         modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        FTBQuestsChapterInstaller.installBundledChapter();
         GTOOCMachines.registerEventListeners(modEventBus);
         GTOOCCovers.registerItems(modEventBus);
         PatternGeneratorItem.register(modEventBus);
