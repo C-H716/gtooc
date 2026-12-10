@@ -4,6 +4,8 @@
 /build/
 /run/
 /docs/
+/AGENTS.md
+/PORTING.md
 *.iml
 *.log
 hs_err_pid*.txt

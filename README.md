@@ -1,8 +1,6 @@
 # GTOOC
 
-GTOOC 是面向 GTO 0.6.0-dev33 的 Minecraft 1.20.1 Forge 扩展模组，添加太空电梯模块、机器舱室和样板工具。
-
-各项移植的上游来源、dev33 适配和历史验证见 [移植记录](PORTING.md)。
+GTOOC 是面向 GTO 0.6.0-dev33 的 Minecraft 1.20.1 Forge 扩展模组。
 
 ## 运行环境
 
