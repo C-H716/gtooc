@@ -10,7 +10,6 @@ displayName="GTOOC"
 displayURL="https://github.com/C-H716/gtooc"
 authors="C-H716"
 credits="GTL-Enhancedcore, GTLCore, GTLAdditions, GTOHJS and their contributors"
-logoFile="gtooc_icon.png"
 description='''
 An expansion for GregTech Odyssey 0.6.0-dev33 featuring multiblock machines, space elevator modules, adaptive hatches, pattern tools, and an optional FTB Quests chapter.
 '''
