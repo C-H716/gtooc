@@ -69,6 +69,10 @@ public final class GTOOCCreativeModeTabs {
                             if (circuitEncoder != null) {
                                 sectionOutput.accept(circuitEncoder.asStack());
                             }
+                            MachineDefinition superParallel = GTOOCMachines.superParallelHatchDefinition();
+                            if (superParallel != null) {
+                                sectionOutput.accept(superParallel.asStack());
+                            }
                             MachineDefinition wirelessInput = GTOOCMachines.wirelessEnergyInputTerminal();
                             if (wirelessInput != null) {
                                 sectionOutput.accept(wirelessInput.asStack());

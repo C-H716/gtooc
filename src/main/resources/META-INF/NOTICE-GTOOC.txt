@@ -57,6 +57,7 @@ GTLAdditions
 - `src/main/java/com/gtooc/common/machine/multiblock/space/SpaceElevatorStructures.java`：改编自 GTLAdditions 的星穹聚合枢纽与星云收割者实现；原作者为 Adonis、疏影。
 - `assets/gtooc/models/item/astral_array.json`、`assets/gtooc/textures/item/astral_array.png`：星阵模型与贴图移植自 GTLAdditions；贴图与上游字节一致，模型命名空间已调整。
 - `assets/gtooc/models/block/machine/part/thread_modifier_hatch.json`、`assets/gtooc/textures/block/machine/part/thread_modifier_hatch.png`：线程修正仓模型与贴图改编自 GTLAdditions；贴图与上游字节一致，模型及资源路径按 GTOOC 结构调整。
+- `src/main/java/com/gtooc/common/machine/multiblock/part/SuperParallelHatchMachine.java`、`src/main/java/com/gtooc/data/recipe/SuperParallelHatchRecipes.java`：实现及配方改编自 GTLAdditions `b1a6068f361357ca857d4b58c91cf8967e8c4bd3` 的 `SuperParallelHatchPartMachine.kt`、`GTLAddMachines.kt` 和 `PartMachine.kt`。仓体外观引用 dev33 GTOCore 创造机械方块和 GTCEu 的 Mk10 并行仓纹理。
 - 上述两项动画配置 `.png.mcmeta`：由 C-H716 为 GTOOC 调整。
 - `src/main/java/com/gtooc/common/machine/multiblock/ArcanicAstrographMachine.java`：奥术星图控制器逻辑及 MBS 结构定义由 GTLAdditions 实现经 GTO XHT 适配。`src/main/java/com/gtooc/common/item/AstralArrayItem.java`：星阵压缩交互与压缩星阵物品实现由 GTLAdditions 适配。
 - `src/main/resources/assets/gtooc/models/effect/astrograph/` 与 `src/main/resources/assets/gtooc/textures/effect/astrograph/planets/` 下的行星模型和六面贴图移植自 GTLAdditions，资源命名空间已调整为 `gtooc`。GTOOC 的 `AstrographPlanetSurface.java` 在压缩周期中将这些六面贴图映射到球面。逐项来源见对应的 `asset-sources.txt`。

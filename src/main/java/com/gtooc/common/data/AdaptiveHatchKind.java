@@ -51,7 +51,8 @@ public enum AdaptiveHatchKind {
     public int templateTier(ItemStack stack) {
         if (!(stack.getItem() instanceof MetaMachineItem item)) return -1;
         MachineDefinition candidate = item.getDefinition();
-        if (GtoocMod.MOD_ID.equals(candidate.getId().getNamespace())
+        boolean superParallelTemplate = this == PARALLEL && candidate == GTOOCMachines.superParallelHatchDefinition();
+        if ((GtoocMod.MOD_ID.equals(candidate.getId().getNamespace()) && !superParallelTemplate)
                 || !ability.isApplicable(candidate.get())) return -1;
         return candidate.getTier();
     }

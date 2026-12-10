@@ -1,5 +1,6 @@
 package com.gtooc.common.data;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.data.RotationState;
@@ -33,6 +34,7 @@ import com.gtooc.common.machine.multiblock.part.AdaptiveMaintenanceHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
 import com.gtooc.common.machine.multiblock.part.WirelessEnergyTerminalMachine;
+import com.gtooc.common.machine.multiblock.part.SuperParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.gtooc.data.recipe.LanthanideRefiningRecipes;
@@ -52,6 +54,7 @@ public final class GTOOCMachines {
     private static MachineDefinition circuitEncoder;
     private static MachineDefinition wirelessEnergyInputTerminal;
     private static MachineDefinition wirelessEnergyOutputTerminal;
+    private static MachineDefinition superParallelHatch;
     private static MultiblockMachineDefinition mineralLiberationFlotation;
     private static MultiblockMachineDefinition lanthanideRefiningHub;
     private static MultiblockMachineDefinition arcanicAstrograph;
@@ -107,6 +110,23 @@ public final class GTOOCMachines {
                     lines.add(Tips.summary(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.intro")));
                     lines.add(Tips.control(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.mechanism")));
                     lines.add(Tips.detail(Component.translatable("tooltip.gtooc.circuit_encoder_hatch.limit")));
+                })
+                .register();
+        superParallelHatch = REGISTRATE.machine(SuperParallelHatchMachine.ID, SuperParallelHatchMachine::new)
+                .langValue("Super Parallel Hatch")
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.MAX)
+                .canMultiShared(true)
+                .abilities(PartAbility.PARALLEL_HATCH)
+                .workableCasingRenderer(ResourceLocation.fromNamespaceAndPath("gtocore", "block/casings/create_casing"),
+                        GTCEu.id("block/machines/parallel_hatch_mk10"), false)
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Tips.summary(Component.translatable("tooltip.gtooc.super_parallel_hatch.intro")));
+                    lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.super_parallel_hatch.control")));
+                    lines.add(Tips.stat(Component.translatable("tooltip.gtooc.super_parallel_hatch.range",
+                            SuperParallelHatchMachine.MIN_PARALLEL, SuperParallelHatchMachine.MAX_PARALLEL)));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.super_parallel_hatch.shared")));
+                    lines.add(Tips.detail(Component.translatable("tooltip.gtooc.super_parallel_hatch.guide")));
                 })
                 .register();
         wirelessEnergyInputTerminal = registerWirelessEnergyTerminal("input", IO.IN,
@@ -209,6 +229,10 @@ public final class GTOOCMachines {
         return circuitEncoder;
     }
 
+    public static MachineDefinition superParallelHatchDefinition() {
+        return superParallelHatch;
+    }
+
     public static MultiblockMachineDefinition mineralLiberationFlotationDefinition() {
         return mineralLiberationFlotation;
     }
@@ -227,6 +251,9 @@ public final class GTOOCMachines {
         }
         if (circuitEncoder == null || !PartAbility.IMPORT_ITEMS.isApplicable(circuitEncoder.get())) {
             throw new IllegalStateException("Circuit encoder hatch failed to register its item input ability");
+        }
+        if (superParallelHatch == null || !PartAbility.PARALLEL_HATCH.isApplicable(superParallelHatch.get())) {
+            throw new IllegalStateException("Super parallel hatch failed to register its parallel hatch ability");
         }
         SpaceElevatorMachines.verifyRegistration();
         if (mineralLiberationFlotation == null || MineralLiberationFlotationRecipes.type() == null) {
