@@ -1,7 +1,7 @@
 GTOOC 版权与第三方来源
 ======================
 
-本文件记录 GTOOC 中可追溯的代码与资源来源。GTOOC 项目整体按 GNU Lesser General Public License v3.0（LGPL-3.0）发布；本声明仅用于归属说明，不改变任何上游许可证，也不为来源未明的素材补授许可。
+本文件记录 GTOOC 中可追溯的结构、代码与资源文件来源。配方和语言文件不列作本文件的版权来源条目。GTOOC 项目整体按 GNU Lesser General Public License v3.0（LGPL-3.0）发布；本声明仅用于归属说明，不改变任何上游许可证，也不为来源未明的素材补授许可。
 
 GTOOC 原创与修改内容
 --------------------
@@ -19,11 +19,10 @@ GTL-Enhancedcore
 - `assets/gtooc/models/block/machine/part/circuit_encoder_hatch.json`、`circuit_encoder_hatch_active.json`：基于 GTL-Enhancedcore 对应模型移植，命名空间按 GTOOC 调整。
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch.png`：基于 GTL-Enhancedcore 电路编码仓贴图修改。
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_emissive.png`：与 GTL-Enhancedcore 上游贴图字节一致。
-- `data/gtooc/structures/lanthanide_refining_hub.pattern.gz` 与 GTL-Enhancedcore 的原始蓝图字节一致。控制器、批次规格和装配线配方根据同一版本的 `LanthanideMachineRegistration.java`、`LanthanideRefiningRecipeLoader.java` 和 `equipment_recipes.json` 适配 GTO dev33。[上游蓝图](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/94d025ed7ebd48bfc071875b64201e7c51337838/src/main/resources/data/gtl_enhancedcore/structures/lanthanide_refining_hub.pattern.gz)
+- `src/main/resources/data/gtooc/structures/lanthanide_refining_hub.pattern.gz` 与 GTL-Enhancedcore 原始蓝图的文件字节一致；上游文件为 `src/main/resources/data/gtl_enhancedcore/structures/lanthanide_refining_hub.pattern.gz`。控制器代码 `src/main/java/com/gtooc/common/machine/multiblock/LanthanideRefiningHub.java` 按同一版本的 `LanthanideMachineRegistration.java` 适配 GTO dev33。
 - `assets/gtooc/models/item/pattern_generator.json`、`assets/gtooc/textures/item/pattern_generator.png`：由 GTL-Enhancedcore 样板生成器资源移植；贴图与上游字节一致，模型命名空间已调整。
 - `src/main/java/com/gtooc/common/machine/multiblock/part/AdaptiveMaintenanceHatchMachine.java` 及重力条件接入基于 GTL-Enhancedcore 的自适应维护仓行为适配。正面模型及贴图来自该项目，模型命名空间已调整。参见 [上游维护仓](https://github.com/hongshaotimo/GTL-Enhancedcore/blob/94d025ed7ebd48bfc071875b64201e7c51337838/src/main/java/com/gtl/enhancedcore/common/machine/hatch/AdaptiveMaintenanceHatchMachine.java)。
-- 澄渊研浮联合机的控制器、装配线配方和加工配方改编自 [GTL-Enhancedcore 提交 6e6c656cda](https://github.com/hongshaotimo/GTL-Enhancedcore/commit/6e6c656cda)。蓝图 `data/gtooc/structures/mineral_liberation_flotation_complex.pattern.gz` 与 `assets/gtooc/textures/block/multiblock/mineral_liberation_flotation_complex/` 下的正面贴图及动画配置与该提交的文件字节一致。命名空间和代码接口适配 GTO dev33。
-- `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分翻译条目复用或改写自该项目；整个文件还包含 GTOOC 文案。
+- 澄渊研浮联合机控制器代码 `src/main/java/com/gtooc/common/machine/multiblock/MineralLiberationFlotationMachine.java` 改编自 [GTL-Enhancedcore 提交 6e6c656cda](https://github.com/hongshaotimo/GTL-Enhancedcore/commit/6e6c656cda)。蓝图 `src/main/resources/data/gtooc/structures/mineral_liberation_flotation_complex.pattern.gz` 与 `assets/gtooc/textures/block/multiblock/mineral_liberation_flotation_complex/` 下的正面贴图及动画配置与该提交的对应文件字节一致。命名空间和代码接口适配 GTO dev33。
 
 GTLCore
 -------
@@ -55,10 +54,10 @@ GTLAdditions
 - `assets/gtooc/models/item/astral_array.json`、`assets/gtooc/textures/item/astral_array.png`：星阵模型与贴图移植自 GTLAdditions；贴图与上游字节一致，模型命名空间已调整。
 - `assets/gtooc/models/block/machine/part/thread_modifier_hatch.json`、`assets/gtooc/textures/block/machine/part/thread_modifier_hatch.png`：线程修正仓模型与贴图改编自 GTLAdditions；贴图与上游字节一致，模型及资源路径按 GTOOC 结构调整。
 - 上述两项动画配置 `.png.mcmeta`：由 C-H716 为 GTOOC 调整。
-- 奥术星图和星阵交互由 GTLAdditions 原实现经 GTO XHT 适配后移植。压缩星阵的模型、贴图和动画来自 GTLAdditions 的 `assets/gtladditions/models/item/compressed_astral_array.json`、`assets/gtladditions/textures/item/compressed_astral_array.png` 及其 `.png.mcmeta`。模型命名空间已调整，贴图和动画配置保留原文件。
+- `src/main/java/com/gtooc/common/machine/multiblock/ArcanicAstrographMachine.java`：奥术星图控制器逻辑及 MBS 结构定义由 GTLAdditions 实现经 GTO XHT 适配。`src/main/java/com/gtooc/common/item/AstralArrayItem.java`：星阵压缩交互与压缩星阵物品实现由 GTLAdditions 适配。
 - `src/main/resources/assets/gtooc/models/effect/astrograph/` 与 `src/main/resources/assets/gtooc/textures/effect/astrograph/planets/` 下的行星模型和六面贴图移植自 GTLAdditions，资源命名空间已调整为 `gtooc`。GTOOC 的 `AstrographPlanetSurface.java` 在压缩周期中将这些六面贴图映射到球面。逐项来源见对应的 `asset-sources.txt`。
-- 奥术星图星阵压缩周期的球壳、三层恒星、轨道动画和对应着色器按 GTLAdditions 实现适配。渲染代码见 `ArcanicAstrographRenderer.java` 与 `AstrographCelestialLayers.java`。星空与恒星贴图保留 GTLAdditions 版本的原始文件，源自 GT New Horizons 的鸿蒙之眼及 GodForge。上游路径和加工记录见 `assets/gtooc/textures/effect/astrograph/asset-sources.txt`、`assets/gtooc/textures/effect/astrograph/planets/asset-sources.txt` 与 `assets/gtooc/textures/effect/star/asset-sources.txt`。适用的 LGPL-3.0 及 GPL-3.0 文本随包提供于 `META-INF/LICENSE-GTLAdditions.txt` 与 `META-INF/LICENSE-GTNH-GPL-3.0.txt`。
-- `assets/gtooc/lang/en_us.json`、`assets/gtooc/lang/zh_cn.json`：部分条目复用或改写自 GTL-Enhancedcore 及 GTLAdditions；整个文件还包含 GTOOC 文案。
+- `src/main/java/com/gtooc/client/renderer/machine/ArcanicAstrographRenderer.java`、`src/main/java/com/gtooc/client/renderer/machine/AstrographCelestialLayers.java`：奥术星图压缩周期的球壳、三层恒星、轨道动画和着色器按 GTLAdditions 实现适配。对应资源为 `src/main/resources/assets/gtooc/shaders/core/astrograph.fsh`、`astrograph.vsh`、`astrograph_glow.json`、`astrograph_surface.json`、`src/main/resources/assets/gtooc/textures/effect/astrograph/space_layer.png` 和 `src/main/resources/assets/gtooc/textures/effect/star/star_layer_0.png` 至 `star_layer_2.png`。星空与恒星贴图源自 GT New Horizons 的鸿蒙之眼及 GodForge；上游路径和加工记录见 `src/main/resources/assets/gtooc/textures/effect/astrograph/asset-sources.txt`、`src/main/resources/assets/gtooc/textures/effect/astrograph/planets/asset-sources.txt` 与 `src/main/resources/assets/gtooc/textures/effect/star/asset-sources.txt`。适用的 LGPL-3.0 及 GPL-3.0 文本随包提供于 `META-INF/LICENSE-GTLAdditions.txt` 与 `META-INF/LICENSE-GTNH-GPL-3.0.txt`。
+- `src/main/resources/assets/gtooc/models/item/compressed_astral_array.json`、`src/main/resources/assets/gtooc/textures/item/compressed_astral_array.png`、`src/main/resources/assets/gtooc/textures/item/compressed_astral_array.png.mcmeta`：分别移植自 GTLAdditions 的 `assets/gtladditions/models/item/compressed_astral_array.json`、`assets/gtladditions/textures/item/compressed_astral_array.png` 和 `assets/gtladditions/textures/item/compressed_astral_array.png.mcmeta`，模型命名空间已调整。
 
 GTCEu 来源与 GTOOC 修改
 -----------------------
@@ -69,7 +68,6 @@ GTCEu 来源与 GTOOC 修改
 
 - `assets/gtooc/textures/block/machine/part/circuit_encoder_hatch_plate.png` 与对应模型：由 C-H716 在电路编码仓移植过程中制作或修改；当前可用的 GTL-Enhancedcore 源码树中未找到同名上游文件。
 - `gtooc.png`、`gtooc_icon.png`：当前资料不能确认素材作者或对应许可证，暂不声明其来源。
-- `src/main/resources/data/gtooc/recipes/adaptive_hatch_link_card.json`：GTOOC 新增的绑定闪存合成配方。
 
 GTOHJS
 ------

@@ -23,9 +23,6 @@ import net.minecraft.tags.TagKey;
 
 import java.util.List;
 
-/**
- * 批次规格与装配线配方改编自 GTL-Enhancedcore，许可与来源见 META-INF/NOTICE-GTOOC.txt。
- */
 public final class MineralLiberationFlotationRecipes {
     private static final ResourceLocation TYPE_ID = GtoocMod.id("mineral_liberation_flotation");
     private static GTRecipeType type;

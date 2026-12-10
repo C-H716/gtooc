@@ -21,7 +21,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
-/** 批次规格与装配线配方改编自 GTL-Enhancedcore，来源及许可见 META-INF/NOTICE-GTOOC.txt。 */
 public final class LanthanideRefiningRecipes {
     private static final ResourceLocation TYPE_ID = GtoocMod.id("lanthanide_refining");
     private static final int DUST_AMOUNT = 128;
