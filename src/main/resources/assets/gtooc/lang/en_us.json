@@ -28,7 +28,7 @@
   "tooltip.gtooc.compressed_astral_array.guide": "See Astral Array Compression Guide in JEI/EMI for the batch size, base chance, and alternate production routes.",
   "tooltip.gtooc.arcanic_astrograph.intro": "Runs Cosmos Simulation and Astral Array compression using wireless energy.",
   "tooltip.gtooc.arcanic_astrograph.power_heading": "Power System",
-  "tooltip.gtooc.arcanic_astrograph.power": "The first player to install an array binds the controller to their wireless energy account. Startup energy is drawn from that grid.",
+  "tooltip.gtooc.arcanic_astrograph.power": "By default, the controller uses the placing player's wireless energy account. If no placer is recorded, the first successful array installation binds its account. Startup energy is drawn from that grid.",
   "tooltip.gtooc.arcanic_astrograph.startup": "Each run consumes 1,024,000,000 mB each of hydrogen and helium from internal reserves, then settles one wireless energy payment.",
   "tooltip.gtooc.arcanic_astrograph.simulation_heading": "Cosmos Simulation and Special Overclocking",
   "tooltip.gtooc.arcanic_astrograph.circuits": "A programmed circuit from 1–4 selects the overclock stage. Each higher stage halves duration and multiplies startup energy by eight.",

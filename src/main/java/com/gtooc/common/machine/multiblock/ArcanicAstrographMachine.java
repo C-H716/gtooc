@@ -94,7 +94,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private ArcanicAstrographMachine(MetaMachineBlockEntity holder) {
         super(holder);
         reserves = new ConditionalSubscriptionHandler(this, this::update, 20, this::isFormed);
-        // 无线能源绑定使用首位安装者的账户，独立于 GTCEu 在放置时写入的方块所有者。
+        // 无线能源账户默认使用 GTCEu 在放置控制器时记录的所有者；已有星阵所有者数据优先保留。
         wirelessPort = new \u3164\u08f7\u08fc\u08e4(\u3164\u08fe\u08e6\u08f4.HARMONY, new WirelessContext(), 0);
     }
 
@@ -152,6 +152,10 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
+        if (arrayOwner == null && getOwnerUUID() != null) {
+            arrayOwner = getOwnerUUID();
+            getHolder().setChanged();
+        }
         reserves.initialize(getLevel());
     }
 
@@ -294,7 +298,12 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     }
 
     private boolean hasStartupReserves() {
-        return arrayOwner != null && hydrogen >= FLUID_RESERVE && helium >= FLUID_RESERVE;
+        return wirelessOwner() != null && hydrogen >= FLUID_RESERVE && helium >= FLUID_RESERVE;
+    }
+
+    @Nullable
+    private UUID wirelessOwner() {
+        return arrayOwner == null ? getOwnerUUID() : arrayOwner;
     }
 
     private static int recipeTier(GTRecipe recipe) {
@@ -412,10 +421,11 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         }
         lines.add(Component.translatable(TEXT + "harmony_tier", harmonyTier, harmonyRuns, runsForUpgrade())
                 .withStyle(ChatFormatting.GOLD));
-        if (arrayOwner == null) {
+        UUID owner = wirelessOwner();
+        if (owner == null) {
             lines.add(Component.translatable(TEXT + "owner_unbound").withStyle(ChatFormatting.RED));
         } else if (getLevel() instanceof ServerLevel level) {
-            lines.add(Component.translatable(TEXT + "owner", TeamUtil.getName(level, arrayOwner)));
+            lines.add(Component.translatable(TEXT + "owner", TeamUtil.getName(level, owner)));
             lines.add(GridReadouts.storage(wirelessPort.\u3164\u08e6\u08e8\u08fb()));
         }
         lines.add(Component.translatable(TEXT + "stage", overclockStage));
@@ -438,7 +448,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         @Override
         @Nullable
         public UUID \u3164\u08f5\u08e5\u08e6() {
-            return arrayOwner;
+            return wirelessOwner();
         }
 
         @Override

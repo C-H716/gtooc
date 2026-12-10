@@ -28,7 +28,7 @@
   "tooltip.gtooc.compressed_astral_array.guide": "在 JEI/EMI 的星阵压缩说明中查看批次、基础概率和替代产出路线。",
   "tooltip.gtooc.arcanic_astrograph.intro": "使用无线能源运行宇宙模拟和星阵压缩。",
   "tooltip.gtooc.arcanic_astrograph.power_heading": "供电系统",
-  "tooltip.gtooc.arcanic_astrograph.power": "绑定星阵的首位安装者账户，并从该无线电网结算启动能源。",
+  "tooltip.gtooc.arcanic_astrograph.power": "控制器默认使用放置玩家的无线能源账户。若未记录放置者，则首次成功安装星阵时绑定安装者账户。启动能源由该无线电网结算。",
   "tooltip.gtooc.arcanic_astrograph.startup": "每次启动均扣除内部储备的氢、氦各 1,024,000,000 mB，并结算一次无线能源。",
   "tooltip.gtooc.arcanic_astrograph.simulation_heading": "宇宙模拟与特殊超频",
   "tooltip.gtooc.arcanic_astrograph.circuits": "输入仓中的 1–4 号编程电路选择超频阶段；阶段每提高一级，耗时减半、启动能源提高至八倍。",
