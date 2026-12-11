@@ -16,6 +16,7 @@ public final class GTOOCRecipeTypes {
         MineralLiberationFlotationRecipes.registerType();
         LanthanideRefiningRecipes.registerType();
         ArcanicAstrographRecipes.registerTypes();
+        UltrapureWaterGeneratorRecipes.registerType();
     }
 
     static GTRecipeType register(ResourceLocation id, int itemInputs, int itemOutputs, int fluidInputs, int fluidOutputs) {

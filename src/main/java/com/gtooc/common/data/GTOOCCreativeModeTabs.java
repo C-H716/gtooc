@@ -52,6 +52,10 @@ public final class GTOOCCreativeModeTabs {
                             if (astrograph != null) {
                                 sectionOutput.accept(astrograph.asStack());
                             }
+                            MachineDefinition waterGenerator = GTOOCMachines.ultrapureWaterGeneratorDefinition();
+                            if (waterGenerator != null) {
+                                sectionOutput.accept(waterGenerator.asStack());
+                            }
                         })),
                 new CreativeTabSections.Section(Component.translatable("itemGroup.gtooc.section.blocks"), List.of()),
                 new CreativeTabSections.Section(
