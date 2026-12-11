@@ -1,12 +1,12 @@
 GTOOC 版权与第三方来源
 ======================
 
-本文件记录 GTOOC 中可追溯的结构、代码与资源文件来源。配方和语言文件不列作本文件的版权来源条目。GTOOC 项目整体按 GNU Lesser General Public License v3.0（LGPL-3.0）发布；本声明仅用于归属说明，不改变任何上游许可证，也不为来源未明的素材补授许可。
+本文件记录 GTOOC 中可追溯的结构、代码与资源文件来源。配方和语言文件不列作本文件的版权来源条目。GTOOC 的原创代码按 GNU Lesser General Public License v3.0（LGPL-3.0）发布；第三方内容适用下列对应许可证。本声明仅用于归属说明，不改变任何上游许可证，也不为来源未明的素材补授许可。
 
 GTOOC 原创与修改内容
 --------------------
 
-由 C-H716 为本项目新增或修改的代码与资源，版权归 C-H716 所有（Copyright © 2026 C-H716），并按 LGPL-3.0 发布。此声明不涵盖下文列出的第三方衍生内容。
+由 C-H716 为本项目新增或修改的代码与资源，版权归 C-H716 所有（Copyright © 2026 C-H716），并按 LGPL-3.0 发布。此声明不涵盖下文列出的第三方内容。
 
 项目主页：https://github.com/C-H716/gtooc
 问题反馈：https://github.com/C-H716/gtooc/issues
@@ -84,6 +84,34 @@ Twist Space Technology
 参考快照：C-H716 分支 f198254006f6e684fb2a4e5703ad20ea5d4da0e9，上游仓库采用 GNU General Public License v3.0。
 
 - 超净水生成器参考 `TST_SuperWaterPurifier.java` 的随机流体机制和由 EvgenWarGold 设计的收腰主腔、切角盘与低位操作台。GTOOC 重新设计架空八角环和八处净化舱，舱体参考 GTOCore 26.11.10 的 `pattern/` 蓝图与 `MultiBlockB`。固定蓝图由项目的离线工具生成。结构方块和控制器正面纹理通过运行依赖引用 GTOCore 26.11.10 与 GTCEu GTO 26.11.26 的资源标识。
+- `src/main/java/com/gtooc/common/machine/multiblock/LightningSpireStructure.java` 的逐层布局移植自 [GTCM_LightningSpire.java](https://github.com/C-H716/Twist-Space-Technology-Mod/blob/f198254006f6e684fb2a4e5703ad20ea5d4da0e9/src/main/java/com/Nxer/TwistSpaceTechnology/common/machine/GeneratorMultis/GTCM_LightningSpire.java)，按 GPL-3.0 许可；许可证全文见 `META-INF/LICENSE-GTNH-GPL-3.0.txt`。结构接口、配方及运行机制按 GTO dev33 适配。控制器正面引用 GTCEu GTO 26.11.26 的发电机贴图，机壳外观使用下述 Modernity-GTNH 特斯拉基座侧面贴图。
+
+GT5-Unofficial / TecTech
+------------------------
+
+项目：https://github.com/GTNewHorizons/GT5-Unofficial
+来源版本：GT5-Unofficial 5.09.53.15（Minecraft 1.7.10）。
+GT5-Unofficial 分发条款为 LGPL-3.0-or-later，随包保留 `META-INF/LICENSE-GT5-Unofficial.txt`。上游归档的原 TecTech MIT 声明为 Copyright (c) 2017-2022 TecTech，原文随包保留于 `META-INF/LICENSE-TecTech-MIT.txt`。
+
+四种方块的面绑定参考上游 `tectech/thing/casing/BlockGTCasingsBA0.java` 的元数据 4、6、7、8。组装机配方参考上游 `tectech/loader/recipe/Assembler.java` 并按 dev33 材料适配。
+
+Modernity-GTNH
+--------------
+
+项目：https://github.com/ModernityGTNH/Modernity-GTNH
+来源版本：提交 9b1f60503735ee8e26801da5687571acc6685ce0，本地资源包 Modernity-GTNH-9b1f605-pre.zip。
+作者：Modernity-GTNH 贡献者；上述贴图的文件历史包含 ABKQPO、Auynonymous、称明的提交，贡献者列表见 https://github.com/ModernityGTNH/Modernity-GTNH/graphs/contributors。上游 README 的 Additional Credits 还注明多数原始贴图来自 GregTech: Refreshed：https://github.com/ModernityGTNH/Modernity-GTNH#additional-credits。
+以下七张贴图按 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）使用，仅可用于符合该许可证的非商业用途。许可证全文随包提供于 `META-INF/LICENSE-Modernity-GTNH-CC-BY-NC-SA-4.0.txt`，许可证页面为 https://creativecommons.org/licenses/by-nc-sa/4.0/。
+
+源文件位于 `assets/gregtech/textures/blocks/iconsets/`，原始 PNG 字节移植至 GTOOC 的 `assets/gtooc/textures/block/casings/`，仅调整文件名。源资源包的 MyCTMLib 连接纹理未移植，GTOOC 使用 PNG 基础纹理。
+
+- `TM_TESLA_BASE_SIDES.png` → `tesla_base_sides.png`
+- `TM_TESLA_BASE_TOP_BOTTOM.png` → `tesla_base_top_bottom.png`
+- `TM_TESLA_TOROID.png` → `tesla_toroid.png`
+- `TM_TESLA_WINDING_PRIMARY_SIDES_4.png` → `tesla_primary_sides_iv.png`
+- `TM_TESLA_WINDING_PRIMARY_TOP_BOTTOM_4.png` → `tesla_primary_top_bottom_iv.png`
+- `TM_TESLA_WINDING_SECONDARY_SIDES.png` → `tesla_secondary_sides.png`
+- `TM_TESLA_WINDING_SECONDARY_TOP_BOTTOM.png` → `tesla_secondary_top_bottom.png`
 
 GTOHJS
 ------

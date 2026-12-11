@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "gtooc:block/casings/tesla_base_sides",
+    "end": "gtooc:block/casings/tesla_base_top_bottom"
+  }
+}

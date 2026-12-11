@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.client.util.TooltipHelper;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
+import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -25,15 +26,16 @@ public final class MachineStructureSourceTooltip {
 
         String path = itemId.getPath();
         boolean chinese = "zh_cn".equals(Minecraft.getInstance().options.languageCode);
-        String label = switch (path) {
+        var label = switch (path) {
             case LanthanideRefiningHub.ID, MineralLiberationFlotationMachine.ID ->
-                    (chinese ? "结构来源：" : "Structure source: ") + "GTL-Enhancedcore";
-            case ArcanicAstrographMachine.ID -> chinese
+                    Component.literal((chinese ? "结构来源：" : "Structure source: ") + "GTL-Enhancedcore");
+            case ArcanicAstrographMachine.ID -> Component.literal(chinese
                     ? "结构来源：GTLAdditions；鸿蒙之眼 MBS 布局参考 GTOCore/GTOLib"
-                    : "Structure source: GTLAdditions; Eye of Harmony MBS layout references GTOCore/GTOLib";
+                    : "Structure source: GTLAdditions; Eye of Harmony MBS layout references GTOCore/GTOLib");
+            case LightningSpireMachine.ID -> Component.translatable("tooltip.gtooc.lightning_spire.structure_source");
             default -> null;
         };
         if (label == null) return;
-        event.getToolTip().add(Component.literal(label).withStyle(TooltipHelper.RAINBOW_HSL_SLOW));
+        event.getToolTip().add(label.withStyle(TooltipHelper.RAINBOW_HSL_SLOW));
     }
 }

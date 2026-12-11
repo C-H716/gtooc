@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "gtooc:tesla_base_casing",
+    "gtooc:tesla_toroid_casing",
+    "gtooc:tesla_secondary_windings",
+    "gtooc:tesla_primary_windings_iv"
+  ]
+}

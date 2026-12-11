@@ -56,8 +56,19 @@ public final class GTOOCCreativeModeTabs {
                             if (waterGenerator != null) {
                                 sectionOutput.accept(waterGenerator.asStack());
                             }
+                            MachineDefinition lightningSpire = GTOOCMachines.lightningSpireDefinition();
+                            if (lightningSpire != null) {
+                                sectionOutput.accept(lightningSpire.asStack());
+                            }
                         })),
-                new CreativeTabSections.Section(Component.translatable("itemGroup.gtooc.section.blocks"), List.of()),
+                new CreativeTabSections.Section(
+                        Component.translatable("itemGroup.gtooc.section.blocks"),
+                        CreativeTabSections.collectItems(sectionOutput -> {
+                            sectionOutput.accept(GTOOCBlocks.teslaBase());
+                            sectionOutput.accept(GTOOCBlocks.teslaToroid());
+                            sectionOutput.accept(GTOOCBlocks.teslaSecondary());
+                            sectionOutput.accept(GTOOCBlocks.teslaPrimary());
+                        })),
                 new CreativeTabSections.Section(
                         Component.translatable("itemGroup.gtooc.section.hatches"),
                         CreativeTabSections.collectItems(sectionOutput -> {

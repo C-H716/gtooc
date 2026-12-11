@@ -27,6 +27,7 @@ import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
+import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.UltrapureWaterGeneratorMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
@@ -60,6 +61,7 @@ public final class GTOOCMachines {
     private static MultiblockMachineDefinition lanthanideRefiningHub;
     private static MultiblockMachineDefinition arcanicAstrograph;
     private static MultiblockMachineDefinition ultrapureWaterGenerator;
+    private static MultiblockMachineDefinition lightningSpire;
 
     private GTOOCMachines() {}
 
@@ -140,10 +142,16 @@ public final class GTOOCMachines {
         lanthanideRefiningHub = LanthanideRefiningHub.register(REGISTRATE);
         arcanicAstrograph = ArcanicAstrographMachine.register(REGISTRATE);
         ultrapureWaterGenerator = UltrapureWaterGeneratorMachine.register(REGISTRATE);
+        GTOOCBlocks.register(REGISTRATE);
+        lightningSpire = LightningSpireMachine.register(REGISTRATE);
     }
 
     public static MultiblockMachineDefinition ultrapureWaterGeneratorDefinition() {
         return ultrapureWaterGenerator;
+    }
+
+    public static MultiblockMachineDefinition lightningSpireDefinition() {
+        return lightningSpire;
     }
 
     public static MachineDefinition wirelessEnergyInputTerminal() {
