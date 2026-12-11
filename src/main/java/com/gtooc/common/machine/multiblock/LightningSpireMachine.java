@@ -17,6 +17,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.uipro.window.WindowAnchor;
 import com.gregtechceu.gtceu.uiwidgets.mode.ModeSelector;
+import com.gregtechceu.gtceu.uiwidgets.side.SideOverviewTab;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
@@ -236,7 +237,12 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
     @Override
     public void attachSideTabs(TabsWidget tabs) {
         super.attachSideTabs(tabs);
-        tabs.attachSubTab(new MachineModeFancyConfigurator(this) {
+        int sideOverviewIndex = 0;
+        while (sideOverviewIndex < tabs.getSubTabs().size()
+                && !(tabs.getSubTabs().get(sideOverviewIndex) instanceof SideOverviewTab)) {
+            sideOverviewIndex++;
+        }
+        tabs.attachSubTab(sideOverviewIndex, new MachineModeFancyConfigurator(this) {
             @Override
             public Widget createMainPage(FancyMachineUIWidget screen) {
                 return ModeSelector.create(MODE_KEYS.length, LightningSpireMachine::modeName,
