@@ -15,3 +15,8 @@ Resampling (2026-11-06): the 8192x4096 upstream image was halved to
 4096x2048 with a 2x2 box filter in linear light, then encoded with Pillow as
 progressive JPEG, quality 92, 4:4:4 chroma. The upstream .png filename
 contains JPEG data; this naming convention is retained.
+
+Resampling (2026-12-12): the 4096x2048 derivative was halved to 2048x1024
+with the same 2x2 box filter in linear light and encoded with Pillow as
+progressive JPEG, quality 92, 4:4:4 chroma. The shared stellar textures in
+../star/ received the same second reduction.

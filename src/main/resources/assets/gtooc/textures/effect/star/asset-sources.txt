@@ -10,23 +10,28 @@ src/main/resources/assets/gtladditions/textures/block/multiblock/forge_of_antich
 src/main/resources/assets/gtladditions/textures/block/multiblock/forge_of_antichrist/star_layer_1.png
 src/main/resources/assets/gtladditions/textures/block/multiblock/forge_of_antichrist/star_layer_2.png
 
-Dimensions retained:
-star_layer_0.png: 4096 x 2048
-star_layer_1.png: 4096 x 2048
-star_layer_2.png: 4096 x 2296
+Current dimensions (2026-12-12):
+star_layer_0.png: 2048 x 1024
+star_layer_1.png: 2048 x 1024
+star_layer_2.png: 2048 x 1148
 
 Layer 0 is also byte-identical before optimization to GTNH StarLayer0.png:
 https://github.com/GTNewHorizons/GT5-Unofficial/blob/45cc18c5be210232a767f470cd5870b02202f056/src/main/resources/assets/tectech/models/StarLayer0.png
 Layers 1 and 2 use the existing high-resolution Antichrist assets rather
 than the lower-resolution EOH StarLayer1.png and StarLayer2.png.
 
-Lossless optimization (2026-10-26):
+Resampling and encoding (2026-12-12):
+The 4096-wide source set was reduced to 2048-wide output with a 2x2 box
+filter in linear light, then encoded with Pillow as progressive JPEG,
+quality 92, 4:4:4 chroma. All three files retain the .png filename while
+the payload is JPEG, consistent with the upstream layer 0 convention.
+Decoded dimensions and JPEG headers were verified with Pillow.
+
+Earlier preparation record (2026-10-26):
 Layer 0: jpegtran 3.2.0 -copy all -optimize -progressive.
 Layers 1 and 2: Oxipng 10.2.1 -o 6 --zopfli --fast --zi 10 --ziwi 3.
-Dimensions and every decoded RGBA pixel match the high-resolution sources,
-verified with both Pillow and Minecraft NativeImage/STB.
-No resampling or additional color quantization was performed.
-The upstream .png filename for layer 0 contains JPEG data.
+The current distributed files were subsequently re-encoded as described
+above; the 2026-12-12 record applies to this revision.
 
 GTNH upstream license: LGPL-3.0.
 Complete license texts in this distribution:
