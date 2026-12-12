@@ -1,6 +1,7 @@
 package com.gtooc;
 
 import com.mojang.logging.LogUtils;
+import com.gtooc.common.config.GTOOCCommonConfig;
 import com.gtooc.common.config.GTOOCConfig;
 import com.gtooc.common.data.GTOOCCovers;
 import com.gtooc.common.data.GTOOCCreativeModeTabs;
@@ -26,6 +27,7 @@ public final class GtoocMod {
     public GtoocMod(FMLJavaModLoadingContext context) {
         modEventBus = context.getModEventBus();
         context.registerConfig(ModConfig.Type.CLIENT, GTOOCConfig.SPEC);
+        context.registerConfig(ModConfig.Type.COMMON, GTOOCCommonConfig.SPEC);
         FTBQuestsChapterInstaller.installBundledChapter();
         GTOOCMachines.registerEventListeners(modEventBus);
         GTOOCCovers.registerItems(modEventBus);

@@ -123,6 +123,7 @@ GTOHJS
 许可证：GNU Lesser General Public License v3.0 only。许可证文本随包提供于 `META-INF/LICENSE-GTOHJS.txt`。
 
 - `src/main/java/com/gtooc/common/cover/VacuumCover.java`、`src/main/java/com/gtooc/common/data/GTOOCCovers.java` 与 `src/main/resources/coremods/gtooc_vacuum_cover.js`：参考 GTOHJS 的真空覆盖板行为、注册与真空条件接入。GTOOC 使用自行制作的覆盖板模型与贴图。
+- `src/main/resources/coremods/gtooc_requester_tick.js` 与 `src/main/java/com/gtooc/common/config/GTOOCCommonConfig.java`：参考 GTOHJS 提交 `2e2f14d` 的 ME 请求器轮询恢复，按 dev33 的 GTOCore 26.11.10 方法契约适配，并通过 `config/gtooc-common.toml` 的 `requesterTickFix` 控制。GTOOC 使用自有包名和 CoreMod 注册入口。
 
 GuideME
 -------
