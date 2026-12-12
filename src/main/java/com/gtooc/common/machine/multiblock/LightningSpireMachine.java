@@ -44,10 +44,9 @@ import java.util.Set;
 public final class LightningSpireMachine extends WorkableElectricMultiblockMachine {
     public static final String ID = "lightning_spire";
     public static final int CYCLE_TICKS = 256;
-    public static final long EU_PER_ROD_PER_TICK = GTValues.V[GTValues.HV];
-    static final int MAX_RODS = 16;
+    public static final long EU_PER_ROD_PER_STRIKE = 28_000_000L;
+    static final int MAX_RODS = 512;
     private static final int BUFFER_CYCLES = 10;
-    private static final long MAX_OUTPUT = GTValues.V[GTValues.IV];
     private static final String TIP = "tooltip.gtooc." + ID + ".";
     private static final String STATUS = "gtooc." + ID + ".";
     private static final String[] MODE_KEYS = {"generate", "install", "remove"};
@@ -58,6 +57,12 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
     @SaveToDisk
     @SyncToClient
     private int rods;
+    @SaveToDisk
+    @SyncToClient
+    private int ivRods;
+    @SaveToDisk
+    @SyncToClient
+    private int luvRods;
     @SaveToDisk
     @SyncToClient
     private int operationMode;
@@ -91,7 +96,7 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
                         GTCEu.id("block/multiblock/generator/extreme_combustion_engine"), false)
                 .tips(Tips.summary(Component.translatable(TIP + "intro")),
                         Tips.control(Component.translatable(TIP + "modes")),
-                        Tips.stat(Component.translatable(TIP + "rods", MAX_RODS, format(MAX_OUTPUT))),
+                        Tips.stat(Component.translatable(TIP + "rods", MAX_RODS)),
                         Tips.requirement(Component.translatable(TIP + "hatches")),
                         Tips.requirement(Component.translatable(TIP + "access")),
                         Tips.control(Component.translatable(TIP + "effect")),
@@ -148,7 +153,7 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
         if (operationMode != GENERATE) {
             return false;
         }
-        if (rods == 0) {
+        if (installedRods() == 0) {
             setIdleReason(Component.translatable(STATUS + "no_rods"));
             return false;
         }
@@ -167,7 +172,7 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
     protected GTRecipe getRealRecipe(RecipeHandlerUnit unit, GTRecipe recipe) {
         var strike = recipe.copy();
         // 第二项为熔融铁。液氮仍按每批固定用量扣除。
-        strike.fluidInputs = strike.fluidInputs.withAmount(1, (long) rods * LightningSpireRecipes.IRON_PER_ROD);
+        strike.fluidInputs = strike.fluidInputs.withAmount(1, (long) installedRods() * LightningSpireRecipes.IRON_PER_ROD);
         // 放电在原生扣料成功后一次计入缓冲，避免配方逐 tick 再次产电。
         strike.eut = 0;
         return strike;
@@ -205,7 +210,7 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
     private void appendSpireStatus(List<Component> lines) {
         if (isFormed()) {
             lines.add(modeStatus(operationMode));
-            lines.add(Component.translatable(STATUS + "installed", rods, MAX_RODS));
+            lines.add(Component.translatable(STATUS + "installed", installedRods(), MAX_RODS));
             lines.add(Component.translatable(STATUS + "charge", format(energyPerStrike())));
             lines.add(Component.translatable(STATUS + "buffer", format(storedEu), format(getEnergyBufferCapacity())));
             if (operationMode == REMOVE && storedEu != 0) {
@@ -283,47 +288,64 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
             return;
         }
         var output = getEnergyContainer();
-        long amount = Math.min(storedEu, MAX_OUTPUT);
-        long hatchLimit = output.getOutputVoltage() * output.getOutputAmperage();
-        if (hatchLimit > 0) {
-            amount = Math.min(amount, hatchLimit);
-        }
+        long voltage = output.getOutputVoltage();
+        long amperage = output.getOutputAmperage();
+        long hatchLimit = voltage > 0 && amperage > 0
+                ? voltage > Long.MAX_VALUE / amperage ? Long.MAX_VALUE : voltage * amperage
+                : 0;
+        long amount = Math.min(storedEu, hatchLimit);
         long accepted = amount > 0 ? output.changeEnergy(amount) : 0;
         if (accepted > 0) {
             setStoredEu(storedEu - accepted);
         }
         updateEnergyRate(accepted);
-        if (operationMode != GENERATE && getRecipeLogic().isIdle() && !isCoolingDown() && getOffsetTimer() % 4 == 0) {
+        if (operationMode != GENERATE && getRecipeLogic().isIdle() && !isCoolingDown() && getOffsetTimer() % 20 == 0) {
             transferRods();
         }
     }
 
     private void transferRods() {
-        // 仅转移原生避雷针的标准物品键，保留带自定义数据的输入物品。
-        var rod = AEItemKey.of(LightningSpireRecipes.rod().asStack());
-        if (operationMode == INSTALL) {
-            if (rods < MAX_RODS && inputItem(rod, 1)) {
-                setRods(rods + 1);
+        // 按原物品等级记录数量并返还，保留带自定义数据的输入物品。
+        for (int tier : new int[] { GTValues.EV, GTValues.IV, GTValues.LuV }) {
+            var rod = AEItemKey.of(LightningSpireRecipes.rod(tier).asStack());
+            int count = rodsAtTier(tier);
+            if (operationMode == INSTALL) {
+                while (installedRods() < MAX_RODS && inputItem(rod, 1)) {
+                    setRods(tier, ++count);
+                }
+            } else if (count > 0 && storedEu == 0) {
+                setRods(tier, count - (int) outputUpTo(rod, count));
             }
-        } else if (rods > 0 && storedEu == 0) {
-            setRods(rods - (int) outputUpTo(rod, rods));
         }
     }
 
     long energyPerStrike() {
-        return rods * EU_PER_ROD_PER_TICK * CYCLE_TICKS;
+        return (rods + 4L * ivRods + 16L * luvRods) * EU_PER_ROD_PER_STRIKE;
     }
 
     boolean isCoolingDown() {
         return getLevel().getGameTime() < nextStrikeTick;
     }
 
-    private void setRods(int count) {
-        if (count != rods) {
-            rods = count;
-            getHolder().setChanged();
-            markFieldsForSync("rods");
+    private int rodsAtTier(int tier) {
+        return switch (tier) {
+            case GTValues.EV -> rods;
+            case GTValues.IV -> ivRods;
+            case GTValues.LuV -> luvRods;
+            default -> 0;
+        };
+    }
+
+    private void setRods(int tier, int count) {
+        if (count == rodsAtTier(tier)) return;
+        switch (tier) {
+            case GTValues.EV -> rods = count;
+            case GTValues.IV -> ivRods = count;
+            case GTValues.LuV -> luvRods = count;
+            default -> throw new IllegalArgumentException("Unsupported lightning rod tier: " + tier);
         }
+        getHolder().setChanged();
+        markFieldsForSync("rods", "ivRods", "luvRods");
     }
 
     private void setStoredEu(long amount) {
@@ -344,7 +366,7 @@ public final class LightningSpireMachine extends WorkableElectricMultiblockMachi
     }
 
     int installedRods() {
-        return rods;
+        return rods + ivRods + luvRods;
     }
 
     int operationMode() {

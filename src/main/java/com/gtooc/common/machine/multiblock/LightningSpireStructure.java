@@ -4,7 +4,6 @@
  */
 package com.gtooc.common.machine.multiblock;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
@@ -61,7 +60,7 @@ final class LightningSpireStructure {
                 .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))
-                .or(ability(PartAbility.OUTPUT_ENERGY, GTValues.EV, GTValues.IV).setExactLimit(1).setPreviewCount(1));
+                .or(ability(PartAbility.OUTPUT_ENERGY).setExactLimit(1).setPreviewCount(1));
         return Structure.root(createTower())
                 .symbols(Symbols.create()
                         .where('~', controller(definition))

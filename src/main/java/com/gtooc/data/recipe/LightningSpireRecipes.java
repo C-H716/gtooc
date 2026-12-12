@@ -20,7 +20,7 @@ import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import net.minecraft.network.chat.Component;
 
 public final class LightningSpireRecipes {
-    private static final int COOLANT_PER_STRIKE = 128;
+    public static final int COOLANT_PER_STRIKE = 128;
     public static final int IRON_PER_ROD = 72;
 
     private static GTRecipeType type;
@@ -42,13 +42,17 @@ public final class LightningSpireRecipes {
         return GTOMachines.LIGHTNING_ROD[GTValues.EV];
     }
 
+    public static MachineDefinition rod(int tier) {
+        return GTOMachines.LIGHTNING_ROD[tier];
+    }
+
     public static void register() {
         registerTeslaCasings();
         // 展示单支避雷针的流体用量和等效输出，运行时仅按安装数增加熔融铁用量。
         GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id("discharge"), type)
                 .inputFluids(GTOMaterials.LiquidNitrogen, COOLANT_PER_STRIKE)
                 .inputFluids(GTMaterials.Iron, IRON_PER_ROD)
-                .EUt(-LightningSpireMachine.EU_PER_ROD_PER_TICK).tier(GTValues.IV)
+                .EUt(-LightningSpireMachine.EU_PER_ROD_PER_STRIKE / LightningSpireMachine.CYCLE_TICKS).tier(GTValues.IV)
                 .duration(LightningSpireMachine.CYCLE_TICKS));
 
         GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id("equipment/" + LightningSpireMachine.ID),

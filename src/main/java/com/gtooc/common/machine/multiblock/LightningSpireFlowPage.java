@@ -30,7 +30,11 @@ final class LightningSpireFlowPage {
                 StatusLine.of(LayoutStyle.AUTO, text("installed"), () -> Component.literal(
                         machine.installedRods() + " / " + LightningSpireMachine.MAX_RODS)),
                 ProgressBar.of(LayoutStyle.AUTO, text("capacity"), UITheme.FLOW_CYAN_LIGHT,
-                        () -> new ProgressBar.Progress(machine.installedRods(), LightningSpireMachine.MAX_RODS, 0)));
+                        () -> new ProgressBar.Progress(machine.installedRods(), LightningSpireMachine.MAX_RODS, 0)),
+                StatusLine.of(LayoutStyle.AUTO, text("iron_per_strike"),
+                        () -> energy((long) machine.installedRods() * LightningSpireRecipes.IRON_PER_ROD, " mB")),
+                StatusLine.of(LayoutStyle.AUTO, text("nitrogen_per_strike"),
+                        () -> energy(LightningSpireRecipes.COOLANT_PER_STRIKE, " mB")));
 
         var strike = chart.node(0, 1).bindState(() -> strikeIssue(machine).state());
         strike.addChildren(FlowParts.header(ItemView.of(machine.getDefinition().asStack()), text("strike")),
@@ -45,6 +49,8 @@ final class LightningSpireFlowPage {
                 }),
                 StatusLine.of(LayoutStyle.AUTO, text("per_strike"),
                         () -> energy(machine.energyPerStrike(), " EU")),
+                StatusLine.of(LayoutStyle.AUTO, text("cycle_average"),
+                        () -> energy(machine.energyPerStrike() / LightningSpireMachine.CYCLE_TICKS, " EU/t")),
                 new IssueLine(LayoutStyle.AUTO, null, () -> bufferIssue(machine)),
                 StatusLine.of(LayoutStyle.AUTO, text("stored"), () -> energy(machine.getEnergyBuffer(), " EU")),
                 StatusLine.of(LayoutStyle.AUTO, text("buffer_capacity"), () -> energy(machine.getEnergyBufferCapacity(), " EU")),
