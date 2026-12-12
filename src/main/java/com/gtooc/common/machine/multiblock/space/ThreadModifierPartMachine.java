@@ -33,7 +33,7 @@ public final class ThreadModifierPartMachine extends MultiblockPartMachine imple
         astralArrayInventory.setFilter(stack -> stack != null && stack.is(AstralArrayItem.ORDINARY.get()));
     }
 
-    int getThreadCount() {
+    public int getThreadCount() {
         return astralArrayInventory.getStackInSlot(0).getCount() * THREADS_PER_ARRAY;
     }
 

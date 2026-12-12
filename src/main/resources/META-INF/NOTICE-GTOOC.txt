@@ -65,6 +65,8 @@ GTLAdditions
 - `src/main/resources/assets/gtooc/models/item/compressed_astral_array.json`、`src/main/resources/assets/gtooc/textures/item/compressed_astral_array.png`、`src/main/resources/assets/gtooc/textures/item/compressed_astral_array.png.mcmeta`：分别移植自 GTLAdditions 的 `assets/gtladditions/models/item/compressed_astral_array.json`、`assets/gtladditions/textures/item/compressed_astral_array.png` 和 `assets/gtladditions/textures/item/compressed_astral_array.png.mcmeta`，模型命名空间已调整。
 - 无线电网输入、输出终端参考 GTLAdditions 3.6.3Custom 快照中的 `WirelessEnergyNetworkTerminalPartMachineBase.kt`、`WirelessEnergyNetworkTerminalPartMachine.kt` 和 `NetworkEnergyContainer.kt`。运行逻辑按 GTO dev33 原生无线能源容器适配。
 - `assets/gtooc/models/block/machine/part/wireless_energy_network_terminal.json` 的命名空间由 GTLAdditions 调整为 GTOOC。底座 `textures/block/casings/wireless_terminate_casing.png`、正面 `textures/block/overlay/machine/wireless_energy_network_terminal.png` 及两者的 `.png.mcmeta` 与该快照的对应文件字节一致。
+- `src/main/resources/data/gtooc/structures/biological_simulation_laboratory.json`：基础布局来自 GTLAdditions 3.6.3Custom 的 `scripts/structure_sources/multiblock/biological_simulation_laboratory.json`，结构作者为疏影。GTOOC 蓝图增加扩展段连接点。
+- `src/main/java/com/gtooc/common/machine/multiblock/BiologicalSimulationLaboratory.java`：证书升级参数参考 GTLAdditions 的 `BiologicalSimulationLaboratory.kt`，控制器外观引用 dev33 的 GTOCore 和 GTCEu 资源。
 
 GTCEu 来源与 GTOOC 修改
 -----------------------

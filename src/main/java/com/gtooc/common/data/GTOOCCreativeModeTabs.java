@@ -60,6 +60,10 @@ public final class GTOOCCreativeModeTabs {
                             if (lightningSpire != null) {
                                 sectionOutput.accept(lightningSpire.asStack());
                             }
+                            MachineDefinition laboratory = GTOOCMachines.biologicalSimulationLaboratoryDefinition();
+                            if (laboratory != null) {
+                                sectionOutput.accept(laboratory.asStack());
+                            }
                         })),
                 new CreativeTabSections.Section(
                         Component.translatable("itemGroup.gtooc.section.blocks"),

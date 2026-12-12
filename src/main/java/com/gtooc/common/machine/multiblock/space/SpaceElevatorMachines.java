@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public final class SpaceElevatorMachines {
-    static final PartAbility THREAD_MODIFIER =
+    public static final PartAbility THREAD_MODIFIER =
             new PartAbility("gtooc_thread_modifier", "block.gtooc.thread_modifier_hatch");
     private static final ResourceLocation HATCH_MODEL = GtoocMod.id("block/machine/part/thread_modifier_hatch");
     private static final ResourceLocation CASING = ResourceLocation.fromNamespaceAndPath("gtocore", "block/casings/space_elevator_mechanical_casing");

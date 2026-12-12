@@ -26,6 +26,7 @@ import com.gtooc.client.renderer.machine.WirelessEnergyTerminalRenderer;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
+import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
@@ -39,6 +40,7 @@ import com.gtooc.common.machine.multiblock.part.WirelessEnergyTerminalMachine;
 import com.gtooc.common.machine.multiblock.part.SuperParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
+import com.gtooc.data.recipe.BiologicalSimulationRecipes;
 import com.gtooc.data.recipe.LanthanideRefiningRecipes;
 import com.gtooc.data.recipe.MineralLiberationFlotationRecipes;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
@@ -62,6 +64,7 @@ public final class GTOOCMachines {
     private static MultiblockMachineDefinition arcanicAstrograph;
     private static MultiblockMachineDefinition ultrapureWaterGenerator;
     private static MultiblockMachineDefinition lightningSpire;
+    private static MultiblockMachineDefinition biologicalSimulationLaboratory;
 
     private GTOOCMachines() {}
 
@@ -144,6 +147,7 @@ public final class GTOOCMachines {
         ultrapureWaterGenerator = UltrapureWaterGeneratorMachine.register(REGISTRATE);
         GTOOCBlocks.register(REGISTRATE);
         lightningSpire = LightningSpireMachine.register(REGISTRATE);
+        biologicalSimulationLaboratory = BiologicalSimulationLaboratory.register(REGISTRATE);
     }
 
     public static MultiblockMachineDefinition ultrapureWaterGeneratorDefinition() {
@@ -152,6 +156,10 @@ public final class GTOOCMachines {
 
     public static MultiblockMachineDefinition lightningSpireDefinition() {
         return lightningSpire;
+    }
+
+    public static MultiblockMachineDefinition biologicalSimulationLaboratoryDefinition() {
+        return biologicalSimulationLaboratory;
     }
 
     public static MachineDefinition wirelessEnergyInputTerminal() {
@@ -276,6 +284,9 @@ public final class GTOOCMachines {
         }
         if (lanthanideRefiningHub == null || LanthanideRefiningRecipes.type() == null) {
             throw new IllegalStateException("Lanthanide Co-Extraction Refining Hub failed to register");
+        }
+        if (biologicalSimulationLaboratory == null || BiologicalSimulationRecipes.type() == null) {
+            throw new IllegalStateException("Biological Simulation Laboratory failed to register");
         }
         if (arcanicAstrograph == null || !AstralArrayItem.ORDINARY.isPresent() || !AstralArrayItem.COMPRESSED.isPresent()) {
             throw new IllegalStateException("Arcanic Astrograph or its Astral Arrays failed to register");
