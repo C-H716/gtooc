@@ -67,7 +67,7 @@ import static com.gregtechceu.gtceu.api.pattern.Predicates.controller;
 import static com.gtooc.common.item.AstralArrayItem.COMPRESSION_RATIO;
 
 /**
- * 奥术星图由 GTLAdditions 原实现经 GTO XHT 适配后移植，许可见 META-INF/NOTICE-GTOOC.txt。
+ * 奥术星图改编自 GTLAdditions，许可见 META-INF/NOTICE-GTOOC.txt。
  */
 public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe implements IMachineModifyDrops {
     public static final String ID = "arcanic_astrograph";

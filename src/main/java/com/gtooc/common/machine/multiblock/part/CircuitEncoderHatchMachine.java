@@ -37,7 +37,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * 基于 gtotweak 移植的 GTL-Enhancedcore 电路编码仓。
+ * GTL-Enhancedcore 电路编码仓的 dev33 移植实现。
  * 派生实现及纹理遵循 LGPL-3.0，许可见 META-INF/LICENSE-GTL-Enhancedcore.txt。
  */
 public final class CircuitEncoderHatchMachine extends WorkableTieredIOPartMachine implements IDistinctPart {
