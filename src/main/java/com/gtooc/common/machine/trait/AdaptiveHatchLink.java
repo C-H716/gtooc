@@ -107,6 +107,22 @@ public final class AdaptiveHatchLink extends MachineTrait {
         return templateTier;
     }
 
+    public AdaptiveHatchKind kind() {
+        return kind;
+    }
+
+    public boolean isBound() {
+        return binding != null;
+    }
+
+    public boolean isTerminalAvailable() {
+        return terminalAvailable;
+    }
+
+    public GlobalPos terminalPos() {
+        return binding == null ? null : binding.terminal();
+    }
+
     public Component status() {
         if (binding == null) return Component.translatable("gtooc.adaptive_hatch.unbound");
         if (!terminalAvailable) return Component.translatable("gtooc.adaptive_hatch.offline");

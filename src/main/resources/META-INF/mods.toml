@@ -76,3 +76,10 @@ mandatory=false
 versionRange="[5.14.1,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.gtooc]]
+modId="jade"
+mandatory=false
+versionRange="[11.13.3,)"
+ordering="AFTER"
+side="BOTH"

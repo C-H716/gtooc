@@ -86,6 +86,13 @@ public enum AdaptiveHatchKind {
         return name;
     }
 
+    public static AdaptiveHatchKind byName(String name) {
+        for (AdaptiveHatchKind kind : values()) {
+            if (kind.name.equals(name)) return kind;
+        }
+        return null;
+    }
+
     public ResourceLocation front() {
         return front;
     }

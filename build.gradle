@@ -26,6 +26,8 @@ dependencies {
             prefer guideMeVersion
         }
     }
+    // Jade 兼容层仅参与编译；运行时缺少 Jade 时对应插件类不会被加载。
+    compileOnly 'maven.modrinth:jade:11.13.3+forge'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
