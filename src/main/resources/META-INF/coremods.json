@@ -2,5 +2,6 @@
   "gtooc_adaptive_hatches": "coremods/gtooc_adaptive_hatches.js",
   "gtooc_stocking_bus": "coremods/gtooc_stocking_bus.js",
   "gtooc_vacuum_cover": "coremods/gtooc_vacuum_cover.js",
+  "gtooc_assembly_line_order": "coremods/gtooc_assembly_line_order.js",
   "gtooc_requester_tick": "coremods/gtooc_requester_tick.js"
 }
