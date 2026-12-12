@@ -1,6 +1,7 @@
 package com.gtooc;
 
 import com.mojang.logging.LogUtils;
+import com.gtooc.common.config.GTOOCConfig;
 import com.gtooc.common.data.GTOOCCovers;
 import com.gtooc.common.data.GTOOCCreativeModeTabs;
 import com.gtooc.common.data.GTOOCMachines;
@@ -11,6 +12,7 @@ import com.gtooc.compat.ftbquests.FTBQuestsChapterInstaller;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -23,6 +25,7 @@ public final class GtoocMod {
 
     public GtoocMod(FMLJavaModLoadingContext context) {
         modEventBus = context.getModEventBus();
+        context.registerConfig(ModConfig.Type.CLIENT, GTOOCConfig.SPEC);
         FTBQuestsChapterInstaller.installBundledChapter();
         GTOOCMachines.registerEventListeners(modEventBus);
         GTOOCCovers.registerItems(modEventBus);
