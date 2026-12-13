@@ -62,6 +62,10 @@ public final class AdaptiveHatchTerminalMachine extends MetaMachine implements I
         return kind.value(templates.getStackInSlot(kind.ordinal()), tier(kind));
     }
 
+    public int templateCount(AdaptiveHatchKind kind) {
+        return templates.getStackInSlot(kind.ordinal()).getCount();
+    }
+
     @Override
     public boolean shouldOpenUI(Player player, InteractionHand hand, BlockHitResult hit) {
         return (isRemote() || AdaptiveHatchLink.sameTeam(player.getUUID(), getOwnerUUID()))

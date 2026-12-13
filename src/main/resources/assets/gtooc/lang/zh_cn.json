@@ -252,6 +252,8 @@
   "gtooc.adaptive_hatch.unbound": "尚未绑定自适配仓终端",
   "gtooc.adaptive_hatch.offline": "自适配仓终端离线",
   "gtooc.adaptive_hatch.jade_terminal": "自适配仓终端：%s [%s, %s, %s]",
+  "gtooc.adaptive_hatch.jade_template_count": "模板数量：%s/%s",
+  "gtooc.adaptive_hatch.jade_template_incomplete": "模板物品或数量不满足要求，当前使用回退值",
   "gtooc.adaptive_hatch.jade_fallback": "回退值（%s）：%s",
   "gtooc.adaptive_hatch.flash_cleared": "已清除闪存中的自适配仓终端地址",
   "gtooc.adaptive_hatch.flash_written": "已将自适配仓终端地址写入闪存",

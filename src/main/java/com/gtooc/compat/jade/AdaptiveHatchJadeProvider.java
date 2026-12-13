@@ -25,6 +25,9 @@ public final class AdaptiveHatchJadeProvider implements IBlockComponentProvider,
     private static final String ONLINE = "online";
     private static final String DIMENSION = "dimension";
     private static final String POSITION = "position";
+    private static final String TEMPLATE_TIER = "template_tier";
+    private static final String TEMPLATE_COUNT = "template_count";
+    private static final String REQUIRED_TEMPLATE_COUNT = "required_template_count";
 
     @Override
     public ResourceLocation getUid() {
@@ -41,6 +44,9 @@ public final class AdaptiveHatchJadeProvider implements IBlockComponentProvider,
         data.putLong(VALUE, link.value());
         data.putBoolean(BOUND, link.isBound());
         data.putBoolean(ONLINE, link.isTerminalAvailable());
+        data.putInt(TEMPLATE_TIER, link.templateTier());
+        data.putInt(TEMPLATE_COUNT, link.templateCount());
+        data.putInt(REQUIRED_TEMPLATE_COUNT, link.kind().templateCount());
         GlobalPos terminal = link.terminalPos();
         if (terminal != null) {
             data.putString(DIMENSION, terminal.dimension().location().toString());
@@ -70,9 +76,19 @@ public final class AdaptiveHatchJadeProvider implements IBlockComponentProvider,
         }
 
         Component value = kind.displayValue(data.getLong(VALUE));
-        if (online) {
+        int templateCount = data.getInt(TEMPLATE_COUNT);
+        int requiredTemplateCount = data.getInt(REQUIRED_TEMPLATE_COUNT);
+        boolean templateReady = online && data.getInt(TEMPLATE_TIER) >= 0
+                && templateCount >= requiredTemplateCount;
+        if (templateReady) {
             tooltip.add(Component.translatable("gtooc.adaptive_hatch.template", kind.label(), value));
         } else {
+            if (bound && online) {
+                tooltip.add(Component.translatable("gtooc.adaptive_hatch.jade_template_count",
+                        templateCount, requiredTemplateCount).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("gtooc.adaptive_hatch.jade_template_incomplete")
+                        .withStyle(ChatFormatting.GRAY));
+            }
             tooltip.add(Component.translatable("gtooc.adaptive_hatch.jade_fallback", kind.label(), value)
                     .withStyle(ChatFormatting.GRAY));
         }

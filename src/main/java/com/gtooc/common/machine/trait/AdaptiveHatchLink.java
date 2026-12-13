@@ -55,6 +55,7 @@ public final class AdaptiveHatchLink extends MachineTrait {
     private boolean terminalAvailable;
     private volatile long value;
     private int templateTier = -1;
+    private volatile int templateCount;
 
     public AdaptiveHatchLink(MultiblockPartMachine part, AdaptiveHatchKind kind) {
         super(part);
@@ -108,6 +109,10 @@ public final class AdaptiveHatchLink extends MachineTrait {
         return templateTier;
     }
 
+    public int templateCount() {
+        return templateCount;
+    }
+
     public AdaptiveHatchKind kind() {
         return kind;
     }
@@ -156,11 +161,14 @@ public final class AdaptiveHatchLink extends MachineTrait {
         terminalAvailable = terminal != null && sameTeam(part.getOwnerUUID(), terminal.getOwnerUUID());
         long nextValue = terminalAvailable ? terminal.value(kind) : kind.fallback();
         int nextTier = terminalAvailable ? terminal.tier(kind) : -1;
+        int nextTemplateCount = terminalAvailable ? terminal.templateCount(kind) : 0;
         boolean nativeValueChanged = (kind == AdaptiveHatchKind.OVERCLOCK
                 || kind == AdaptiveHatchKind.THREAD) && NativeAmount.apply(part, nextValue);
-        if (value == nextValue && templateTier == nextTier && !nativeValueChanged) return false;
+        if (value == nextValue && templateTier == nextTier && templateCount == nextTemplateCount
+                && !nativeValueChanged) return false;
         value = nextValue;
         templateTier = nextTier;
+        templateCount = nextTemplateCount;
         return true;
     }
 

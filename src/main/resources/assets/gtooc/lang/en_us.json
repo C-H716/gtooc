@@ -252,6 +252,8 @@
   "gtooc.adaptive_hatch.unbound": "No adaptive terminal linked",
   "gtooc.adaptive_hatch.offline": "Adaptive terminal is unavailable",
   "gtooc.adaptive_hatch.jade_terminal": "Adaptive hatch terminal: %s [%s, %s, %s]",
+  "gtooc.adaptive_hatch.jade_template_count": "Template count: %s/%s",
+  "gtooc.adaptive_hatch.jade_template_incomplete": "The template items or count are insufficient; the fallback value is in effect.",
   "gtooc.adaptive_hatch.jade_fallback": "Fallback (%s): %s",
   "gtooc.adaptive_hatch.flash_cleared": "Adaptive hatch terminal address cleared from the flash drive",
   "gtooc.adaptive_hatch.flash_written": "Adaptive hatch terminal address saved to the flash drive",
