@@ -25,7 +25,7 @@ public final class SpaceElevatorRecipes {
     private SpaceElevatorRecipes() {}
 
     public static void register() {
-        assembly("astral_foundry_nexus", GTValues.OpV, 9600, 32_768, "assembler_module", 4096)
+        GTOOCRecipeTypes.save(assembly("astral_foundry_nexus", GTValues.OpV, 9600, 32_768, "assembler_module", 4096)
                 .inputItems(gto("space_elevator"), 8)
                 .inputItems(gto("assembler_module"), 16)
                 .inputItems(CustomTags.OpV_CIRCUITS, 16)
@@ -45,10 +45,9 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.Radox, 2048)
                 .inputFluids(GTOMaterials.CosmicComputingMixture, 2048)
                 .inputFluids(GTOMaterials.Echoite, 2048)
-                .inputFluids(GTMaterials.Lubricant, 5760)
-                .save();
+                .inputFluids(GTMaterials.Lubricant, 5760));
 
-        assembly("stellar_prospecting_nexus", GTValues.UIV, 3600, 20_480, "resource_collection_module", 1024)
+        GTOOCRecipeTypes.save(assembly("stellar_prospecting_nexus", GTValues.UIV, 3600, 20_480, "resource_collection_module", 1024)
                 .inputItems(gto("space_elevator"), 8)
                 .inputItems(gto("resource_collection_module"), 32)
                 .inputItems(gto("advanced_infinite_driller"), 16)
@@ -71,10 +70,9 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTMaterials.Bohrium, 2880)
                 .inputFluids(GTMaterials.TungstenCarbide, 2880)
                 .inputFluids(GTMaterials.RhodiumPlatedPalladium, 1000)
-                .inputFluids(GTOMaterials.Echoite, 2048)
-                .save();
+                .inputFluids(GTOMaterials.Echoite, 2048));
 
-        upgrade("mega_stellar_prospecting_nexus", "stellar_prospecting_nexus", "mega_se_mining",
+        GTOOCRecipeTypes.save(upgrade("mega_stellar_prospecting_nexus", "stellar_prospecting_nexus", "mega_se_mining",
                 GTValues.OpV, 10_000)
                 .inputItems(CustomTags.OpV_CIRCUITS, 32)
                 .inputItems(GTItems.FIELD_GENERATOR_OpV, 16)
@@ -97,10 +95,9 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTMaterials.SterlingSilver, 2880)
                 .inputFluids(GTMaterials.TitaniumTungstenCarbide, 2880)
                 .inputFluids(GTMaterials.Lubricant, 5000)
-                .inputFluids(GTOMaterials.Echoite, 8320)
-                .save();
+                .inputFluids(GTOMaterials.Echoite, 8320));
 
-        upgrade("mega_astral_foundry_nexus", "astral_foundry_nexus", "mega_se_assembler",
+        GTOOCRecipeTypes.save(upgrade("mega_astral_foundry_nexus", "astral_foundry_nexus", "mega_se_assembler",
                 GTValues.MAX, 16_384)
                 .inputItems(CustomTags.MAX_CIRCUITS, 32)
                 .inputItems(GTOItems.MAX_FIELD_GENERATOR, 16)
@@ -121,10 +118,9 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.SpatialFluid, 8192)
                 .inputFluids(GTOMaterials.TemporalFluid, 8192)
                 .inputFluids(GTOMaterials.CosmicComputingMixture, 16_384)
-                .inputFluids(GTOMaterials.Eternity, 4096)
-                .save();
+                .inputFluids(GTOMaterials.Eternity, 4096));
 
-        supraAssembly("astral_array", GTValues.MAX, 12_000, gto("eye_of_harmony"), 16_384)
+        GTOOCRecipeTypes.save(supraAssembly("astral_array", GTValues.MAX, 12_000, gto("eye_of_harmony"), 16_384)
                 .inputItems(gto("eye_of_harmony"), 128)
                 .inputItems(GTOItems.STABILIZED_WORMHOLE_GENERATOR, 128)
                 .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 64)
@@ -137,10 +133,9 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.CosmicComputingMixture, 32_768)
                 .inputFluids(GTOMaterials.SpatialFluid, 32_768)
                 .inputFluids(GTOMaterials.TemporalFluid, 32_768)
-                .inputFluids(GTOMaterials.Eternity, 16_384)
-                .save();
+                .inputFluids(GTOMaterials.Eternity, 16_384));
 
-        supraAssembly("thread_modifier_hatch", GTValues.MAX, 12_000,
+        GTOOCRecipeTypes.save(supraAssembly("thread_modifier_hatch", GTValues.MAX, 12_000,
                 item(GtoocMod.id("astral_array")), 16_384)
                 .inputItems(GTOItems.SUPRACAUSAL_MAINFRAME, 4096)
                 .inputItems(GTOItems.SUPRACHRONAL_MAINFRAME_COMPLEX, 4)
@@ -155,8 +150,7 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.Radox, 589_000_000)
                 .inputFluids(GTOMaterials.SpaceTime, 46_080_000)
                 .inputFluids(GTOMaterials.Shirabon, 92_160_000)
-                .inputFluids(GTOMaterials.CosmicElement, 1_887_436_800)
-                .save();
+                .inputFluids(GTOMaterials.CosmicElement, 1_887_436_800));
     }
 
     private static GTRecipeBuilder upgrade(String result, String module, String nativeModule, int tier, int solder) {
