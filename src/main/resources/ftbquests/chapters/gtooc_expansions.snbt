@@ -26,8 +26,8 @@
 				}
 			]
 			title: "GTOOC 扩展内容"
-			x: -5.0d
-			y: -3.0d
+			x: -6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -46,8 +46,8 @@
 				}
 			]
 			title: "样板工具"
-			x: -5.0d
-			y: 0.0d
+			x: -6.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -65,9 +65,9 @@
 					type: "checkmark"
 				}
 			]
-			title: "自适配仓"
-			x: -5.0d
-			y: 4.0d
+			title: "舱室"
+			x: -6.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -86,8 +86,8 @@
 				}
 			]
 			title: "高阶多方块"
-			x: -5.0d
-			y: 11.0d
+			x: -6.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -108,8 +108,8 @@
 				}
 			]
 			title: "太空电梯"
-			x: -5.0d
-			y: 16.0d
+			x: -6.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -130,7 +130,7 @@
 			]
 			title: "【样板工具】样板总成剪切工具"
 			x: -2.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -150,8 +150,8 @@
 				}
 			]
 			title: "【样板工具】电路编码仓"
-			x: 1.0d
-			y: 0.0d
+			x: 2.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -171,8 +171,8 @@
 				}
 			]
 			title: "【样板工具】样板生成工具"
-			x: 4.0d
-			y: 0.0d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -195,8 +195,8 @@
 				}
 			]
 			title: "【样板工具】样板自动化工作流"
-			x: 7.0d
-			y: 0.0d
+			x: 10.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -223,7 +223,7 @@
 			]
 			title: "【自适配仓】绑定闪存"
 			x: -2.0d
-			y: 4.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -246,8 +246,8 @@
 				}
 			]
 			title: "【自适配仓】自适配仓终端"
-			x: 1.0d
-			y: 4.0d
+			x: 2.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -268,8 +268,8 @@
 				}
 			]
 			title: "【自适配仓】并行仓模板"
-			x: 1.0d
-			y: 6.0d
+			x: 2.0d
+			y: 9.0d
 		}
 		{
 			dependencies: [
@@ -290,8 +290,8 @@
 				}
 			]
 			title: "【自适配仓】超频仓模板"
-			x: 4.0d
-			y: 4.0d
+			x: 6.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -312,8 +312,8 @@
 				}
 			]
 			title: "【自适配仓】线程仓模板"
-			x: 4.0d
-			y: 6.0d
+			x: 6.0d
+			y: 9.0d
 		}
 		{
 			dependencies: [
@@ -334,8 +334,8 @@
 				}
 			]
 			title: "【自适配仓】加速仓模板"
-			x: 4.0d
-			y: 8.0d
+			x: 10.0d
+			y: 9.0d
 		}
 		{
 			dependencies: [
@@ -356,15 +356,15 @@
 				}
 			]
 			title: "【自适配仓】维护仓"
-			x: 7.0d
-			y: 4.0d
+			x: 14.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
 				"71112E24E9924447"
 			]
 			description: [
-				"在 LuV 组装机制造自适配整体框架，并放入多方块结构的整体框架位置。"
+				"在 UV 组装机制造自适配整体框架，并放入多方块结构的整体框架位置。"
 				"在终端的整体框架模板槽放入 16 个同档原生整体框架，然后绑定结构中放置的自适配整体框架。"
 				"绑定后按模板等级替代结构中的整体框架；缺少有效模板时回退为 ULV，同一结构内的整体框架等级必须一致。"
 			]
@@ -379,8 +379,8 @@
 					type: "item"
 				}
 			]
-			title: "【自适配仓】自适配整体框架（LuV）"
-			x: 7.0d
+			title: "【自适配仓】整体框架模板（UV）"
+			x: 10.0d
 			y: 6.0d
 		}
 		{
@@ -397,8 +397,8 @@
 				type: "item"
 			}]
 			title: "【GTO 改进】ME 库存输入总线的非消耗物品"
-			x: 1.0d
-			y: 2.0d
+			x: 14.0d
+			y: 3.0d
 		}
 		{
 			dependencies: [
@@ -418,7 +418,7 @@
 			]
 			title: "【机器与环境】四级真空覆盖板"
 			x: -2.0d
-			y: 11.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -438,8 +438,8 @@
 				}
 			]
 			title: "【高阶多方块】镧系联萃精炼中枢（LuV）"
-			x: 1.0d
-			y: 11.0d
+			x: 2.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -459,8 +459,8 @@
 				}
 			]
 			title: "【高阶多方块】澄渊研浮联合机（UHV）"
-			x: 4.0d
-			y: 11.0d
+			x: 10.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -480,12 +480,12 @@
 				}
 			]
 			title: "【高阶多方块】奥术星图"
-			x: 7.0d
-			y: 11.0d
+			x: 18.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
-				"5A1D345693C14DCA"
+				"1D37B638BE2F4B1C"
 			]
 			description: [
 				"在奥术星图中等效于 1,024 个普通星阵；压缩批次、概率与其他产出路线可在 JEI/EMI 查看。"
@@ -502,8 +502,8 @@
 				}
 			]
 			title: "【高阶多方块】压缩星阵"
-			x: 7.0d
-			y: 13.0d
+			x: 22.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -523,8 +523,8 @@
 				}
 			]
 			title: "【高阶多方块】超净水生成器（UXV）"
-			x: 1.0d
-			y: 15.0d
+			x: 14.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -544,8 +544,8 @@
 				}
 			]
 			title: "【高阶多方块】生物数据模拟室（ZPM）"
-			x: 4.0d
-			y: 15.0d
+			x: 6.0d
+			y: 12.0d
 		}
 		{
 			dependencies: [
@@ -566,7 +566,7 @@
 			]
 			title: "【太空电梯】星域勘采枢纽"
 			x: -2.0d
-			y: 16.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -586,8 +586,8 @@
 				}
 			]
 			title: "【太空电梯】巨型星域勘采枢纽"
-			x: 1.0d
-			y: 16.0d
+			x: 2.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -607,8 +607,8 @@
 				}
 			]
 			title: "【太空电梯】星穹铸造枢纽"
-			x: 1.0d
-			y: 18.0d
+			x: 6.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -628,8 +628,8 @@
 				}
 			]
 			title: "【太空电梯】巨型星穹铸造枢纽"
-			x: 4.0d
-			y: 18.0d
+			x: 10.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -648,8 +648,8 @@
 				}
 			]
 			title: "【太空电梯】星阵"
-			x: 4.0d
-			y: 21.0d
+			x: -2.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -669,35 +669,35 @@
 				}
 			]
 			title: "【太空电梯】线程修正仓"
-			x: 7.0d
-			y: 21.0d
+			x: 2.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
 				"0BC54524D8FFBD67"
 			]
 			description: [
-				"受控放电、特斯拉构件、超级并行与无线电网舱室。"
+				"受控放电发电与能源供应。"
 			]
 			icon: "gtooc:lightning_spire"
 			id: "363F417D0B78AE00"
 			tasks: [
 				{
 					id: "3668DFBFD20700CA"
-					title: "能源与自动化模块"
+					title: "能源模块"
 					type: "checkmark"
 				}
 			]
-			title: "能源与自动化"
-			x: -5.0d
-			y: 22.0d
+			title: "能源"
+			x: -6.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
 				"363F417D0B78AE00"
 			]
 			description: [
-				"在 IV 阶段制造控制器，并在机器模式中装入 EV、IV 或 LuV 避雷针；特斯拉构件由后续任务单独追踪。"
+				"在 IV 阶段制造控制器，并在机器模式中装入 EV、IV 或 LuV 避雷针。"
 				"尖塔以液氮和熔融铁驱动受控放电，最多安装 512 台避雷针；晴天也可运行。"
 			]
 			icon: "gtooc:lightning_spire"
@@ -709,13 +709,13 @@
 					type: "item"
 				}
 			]
-			title: "【能源与自动化】闪电尖塔（IV）"
+			title: "【能源】闪电尖塔（IV）"
 			x: -2.0d
-			y: 24.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
-				"363F417D0B78AE00"
+				"05DA6019FB004169"
 			]
 			description: [
 				"使用数据模块研究 MAX 并行控制仓，并在 UIV 装配线制造超级并行控制仓。"
@@ -730,13 +730,13 @@
 					type: "item"
 				}
 			]
-			title: "【能源与自动化】超级并行控制仓（UIV）"
-			x: 1.0d
-			y: 24.0d
+			title: "【舱室】超级并行控制仓（UIV）"
+			x: 14.0d
+			y: 9.0d
 		}
 		{
 			dependencies: [
-				"363F417D0B78AE00"
+				"05DA6019FB004169"
 			]
 			description: [
 				"研究并制造输入、输出两种 MAX 级无线电网终端。"
@@ -756,91 +756,9 @@
 					type: "item"
 				}
 			]
-			title: "【能源与自动化】无线电网输入与输出终端（MAX）"
-			x: 4.0d
-			y: 24.0d
-		}
-		{
-			dependencies: [
-				"363F417D0B78AE00"
-			]
-			description: [
-				"在 LV 组装机制造特斯拉基座机械方块，用于闪电尖塔的底座结构。"
-			]
-			icon: "gtooc:tesla_base_casing"
-			id: "11590CB2B0709F15"
-			tasks: [
-				{
-					id: "1E2F814FD7EF96F3"
-					item: "gtooc:tesla_base_casing"
-					type: "item"
-				}
-			]
-			title: "【能源与自动化】特斯拉基座机械方块（LV）"
-			x: -2.0d
-			y: 26.0d
-		}
-		{
-			dependencies: [
-				"363F417D0B78AE00"
-			]
-			description: [
-				"在 LV 组装机制造特斯拉线圈机械方块，用于闪电尖塔的横环和塔冠。"
-			]
-			icon: "gtooc:tesla_toroid_casing"
-			id: "0B3578E5B72D3665"
-			tasks: [
-				{
-					id: "3262E7B1A983C7BA"
-					item: "gtooc:tesla_toroid_casing"
-					type: "item"
-				}
-			]
-			title: "【能源与自动化】特斯拉线圈机械方块（LV）"
-			x: 1.0d
-			y: 26.0d
-		}
-		{
-			dependencies: [
-				"363F417D0B78AE00"
-			]
-			description: [
-				"在 MV 组装机制造特斯拉次级绕组；闪电尖塔中柱需要 17 个。"
-			]
-			icon: "gtooc:tesla_secondary_windings"
-			id: "03D76E633F76D1B9"
-			tasks: [
-				{
-					consume_items: false
-					count: 17L
-					id: "3E35C396554E4F80"
-					item: "gtooc:tesla_secondary_windings"
-					type: "item"
-				}
-			]
-			title: "【能源与自动化】特斯拉次级绕组（MV）"
-			x: 4.0d
-			y: 26.0d
-		}
-		{
-			dependencies: [
-				"363F417D0B78AE00"
-			]
-			description: [
-				"在 IV 组装机制造 IV 特斯拉初级绕组，用于闪电尖塔的底座结构。"
-			]
-			icon: "gtooc:tesla_primary_windings_iv"
-			id: "279F8535C71B2425"
-			tasks: [
-				{
-					id: "04E5987C3C65346C"
-					item: "gtooc:tesla_primary_windings_iv"
-					type: "item"
-				}
-			]
-			title: "【能源与自动化】特斯拉初级绕组（IV）"
-			x: 7.0d
-			y: 26.0d
+			title: "【舱室】无线电网输入与输出终端（MAX）"
+			x: 18.0d
+			y: 9.0d
 		}
 	]
 	subtitle: [
@@ -853,31 +771,39 @@
 			image: "gtocore:item/circuit/suprachronal_hv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: -0.60d
+			x: 1.35d
+			y: 2.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_ev"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
-			y: -0.60d
+			x: 5.35d
+			y: 2.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_iv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: 3.40d
+			x: 1.35d
+			y: 5.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_iv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
+			x: 1.35d
+			y: 8.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 5.35d
 			y: 5.40d
 		}
 		{
@@ -885,40 +811,32 @@
 			image: "gtocore:item/circuit/suprachronal_uv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
-			y: 3.40d
+			x: 5.35d
+			y: 8.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
-			y: 5.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_uv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 3.35d
-			y: 7.40d
+			x: 9.35d
+			y: 8.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
-			x: 6.35d
-			y: 3.40d
+			x: 13.35d
+			y: 5.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_iv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: 1.40d
+			x: 13.35d
+			y: 2.40d
 		}
 		{
 			height: 0.8d
@@ -926,78 +844,94 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 10.40d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_luv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: 10.40d
+			x: 1.35d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uhv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
-			y: 10.40d
+			x: 9.35d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
-			x: 6.35d
-			y: 10.40d
+			x: 17.35d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
-			x: 6.35d
-			y: 12.40d
+			x: 21.35d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uxv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: 14.40d
+			x: 13.35d
+			y: 11.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_zpm"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
+			x: 5.35d
+			y: 11.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uiv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
 			y: 14.40d
 		}
 		{
 			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_uiv"
+			image: "gtocore:item/circuit/suprachronal_opv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 1.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_opv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 5.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 9.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 15.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_opv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 0.35d
-			y: 15.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_opv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 0.35d
 			y: 17.40d
 		}
 		{
@@ -1005,24 +939,8 @@
 			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
+			x: 1.35d
 			y: 17.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_max"
-			rotation: 0.0d
-			width: 0.8d
-			x: 3.35d
-			y: 20.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_max"
-			rotation: 0.0d
-			width: 0.8d
-			x: 6.35d
-			y: 20.40d
 		}
 		{
 			height: 0.8d
@@ -1030,62 +948,30 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 23.40d
+			y: 20.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uiv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 0.35d
-			y: 23.40d
+			x: 13.35d
+			y: 8.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_max"
 			rotation: 0.0d
 			width: 0.8d
-			x: 3.35d
-			y: 23.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_lv"
-			rotation: 0.0d
-			width: 0.8d
-			x: -2.65d
-			y: 25.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_lv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 0.35d
-			y: 25.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_mv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 3.35d
-			y: 25.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_iv"
-			rotation: 0.0d
-			width: 0.8d
-			x: 6.35d
-			y: 25.40d
+			x: 17.35d
+			y: 8.40d
 		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 6.35d
+			x: 9.35d
 			y: 5.40d
 		}
 	]

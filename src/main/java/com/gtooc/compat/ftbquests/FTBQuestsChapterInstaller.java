@@ -48,7 +48,7 @@ public final class FTBQuestsChapterInstaller {
             FTBQuestsChapterMigration.validate(bundledChapter);
             if (Files.exists(chapterFile)
                     && Files.readString(chapterFile, StandardCharsets.UTF_8)
-                    .contains("在 LuV 组装机制造自适配整体框架，并放入多方块结构的整体框架位置。")) return true;
+                    .contains("受控放电发电与能源供应。")) return true;
 
             if (Files.exists(chapterFile)) {
                 bundledChapter = FTBQuestsChapterMigration.migrate(

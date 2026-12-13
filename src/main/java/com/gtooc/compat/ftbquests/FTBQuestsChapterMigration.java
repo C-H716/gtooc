@@ -24,6 +24,23 @@ final class FTBQuestsChapterMigration {
     private static final String TERMINAL_TITLE = "【自适配仓】自适配仓终端";
     private static final String OBSOLETE_ELEVATOR_TITLE = "【太空电梯】运行太空电梯模块";
     private static final String ELEVATOR_TITLE = "太空电梯";
+    private static final String ENERGY_TITLE = "能源";
+    private static final Map<String, String> OBSOLETE_TESLA_QUESTS = Map.of(
+            "【能源与自动化】特斯拉基座机械方块（LV）", "gtooc:tesla_base_casing",
+            "【能源与自动化】特斯拉线圈机械方块（LV）", "gtooc:tesla_toroid_casing",
+            "【能源与自动化】特斯拉次级绕组（MV）", "gtooc:tesla_secondary_windings",
+            "【能源与自动化】特斯拉初级绕组（IV）", "gtooc:tesla_primary_windings_iv");
+    private static final Set<String> PREVIOUS_MANAGED_IMAGES = Set.of(
+            imageKey("gtocore:item/circuit/suprachronal_uxv", 0.35, 14.4),
+            imageKey("gtocore:item/circuit/suprachronal_zpm", 3.35, 14.4),
+            imageKey("gtocore:item/circuit/suprachronal_max", 6.35, 3.4),
+            imageKey("gtocore:item/circuit/suprachronal_uv", 6.35, 5.4),
+            imageKey("gtocore:item/circuit/suprachronal_uiv", 0.35, 23.4),
+            imageKey("gtocore:item/circuit/suprachronal_max", 3.35, 23.4),
+            imageKey("gtocore:item/circuit/suprachronal_lv", -2.65, 25.4),
+            imageKey("gtocore:item/circuit/suprachronal_lv", 0.35, 25.4),
+            imageKey("gtocore:item/circuit/suprachronal_mv", 3.35, 25.4),
+            imageKey("gtocore:item/circuit/suprachronal_iv", 6.35, 25.4));
 
     private FTBQuestsChapterMigration() {}
 
@@ -100,17 +117,20 @@ final class FTBQuestsChapterMigration {
         }
 
         Map<String, String> remapped = new HashMap<>();
+        Map<String, String> removedQuestTargets = new HashMap<>();
         Set<CompoundTag> claimedQuests = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<CompoundTag> claimedTasks = Collections.newSetFromMap(new IdentityHashMap<>());
         Map<CompoundTag, CompoundTag> matchedQuests = new IdentityHashMap<>();
         CompoundTag terminal = null;
         CompoundTag elevator = null;
+        CompoundTag energy = null;
         preserveId(previous, bundled, remapped);
         for (int i = 0; i < newQuests.size(); i++) {
             CompoundTag quest = newQuests.getCompound(i);
             String title = quest.getString("title");
             if (TERMINAL_TITLE.equals(title)) terminal = quest;
             if (ELEVATOR_TITLE.equals(title)) elevator = quest;
+            if (ENERGY_TITLE.equals(title)) energy = quest;
             String questId = quest.getString("id");
             if (ambiguousQuestIds.contains(questId)) throw new IOException("Ambiguous quest ID: " + questId);
             CompoundTag oldQuest = oldQuestsById.get(questId);
@@ -157,8 +177,22 @@ final class FTBQuestsChapterMigration {
             }
         }
 
+        for (Map.Entry<String, String> entry : OBSOLETE_TESLA_QUESTS.entrySet()) {
+            String title = entry.getKey();
+            if (ambiguousTitles.contains(title)) continue;
+            CompoundTag oldQuest = oldTitles.get(title);
+            if (oldQuest == null) continue;
+            ListTag tasks = oldQuest.getList("tasks", Tag.TAG_COMPOUND);
+            if (energy == null || tasks.size() != 1 || !"item".equals(tasks.getCompound(0).getString("type"))
+                    || !entry.getValue().equals(tasks.getCompound(0).getString("item"))
+                    || !oldQuest.getList("rewards", Tag.TAG_COMPOUND).isEmpty()) continue;
+            String target = energy.getString("id");
+            remapped.put(oldQuest.getString("id"), target);
+            removedQuestTargets.put(oldQuest.getString("id"), target);
+            claimedQuests.add(oldQuest);
+        }
+
         CompoundTag obsolete = oldTitles.get(OBSOLETE_SETUP_TITLE);
-        Map<String, String> removedQuestTargets = new HashMap<>();
         if (ambiguousTitles.contains(OBSOLETE_SETUP_TITLE)) {
             throw new IOException("Ambiguous obsolete adaptive hatch setup quest");
         }
@@ -249,6 +283,9 @@ final class FTBQuestsChapterMigration {
         String texture = image.getString("image");
         double x = image.getDouble("x");
         double y = image.getDouble("y");
+        if (texture.startsWith("gtocore:item/circuit/suprachronal_")
+                && hasBundledTexture(texture, bundledImages)) return true;
+        if (PREVIOUS_MANAGED_IMAGES.contains(imageKey(texture, x, y))) return true;
         for (int i = 0; i < bundledImages.size(); i++) {
             CompoundTag current = bundledImages.getCompound(i);
             if (texture.equals(current.getString("image"))
@@ -261,6 +298,17 @@ final class FTBQuestsChapterMigration {
             return y == 3.4 || y == 5.4 || y == 7.4;
         }
         return texture.equals("gtocore:item/circuit/suprachronal_max") && x == 7.35 && y == 3.4;
+    }
+
+    private static String imageKey(String texture, double x, double y) {
+        return texture + '@' + x + '@' + y;
+    }
+
+    private static boolean hasBundledTexture(String texture, ListTag bundledImages) {
+        for (int i = 0; i < bundledImages.size(); i++) {
+            if (texture.equals(bundledImages.getCompound(i).getString("image"))) return true;
+        }
+        return false;
     }
 
     private static void addUnique(Map<String, CompoundTag> values, Set<String> ambiguous,
