@@ -55,7 +55,7 @@ public final class LanthanideRefiningRecipes {
                 .inputFluids(GTMaterials.Water, 100_000)
                 .inputFluids(GTMaterials.SulfuricAcid, 100_000)
                 .EUt(GTValues.VA[GTValues.LuV]).tier(GTValues.LuV)
-                .duration(1_200);
+                .duration(600);
         // 固定输出用于中枢批量配方；独居石旧线的低产率来自多段概率筛选与脱水。
         for (Material output : rareEarthOutputs()) {
             if (output == GTMaterials.Samarium) {
@@ -74,7 +74,7 @@ public final class LanthanideRefiningRecipes {
                 .inputFluids(GTMaterials.HydrochloricAcid, 35_000)
                 .inputFluids(GTMaterials.NitricAcid, 45_000)
                 .EUt(GTValues.VA[GTValues.LuV]).tier(GTValues.LuV)
-                .duration(1_200);
+                .duration(600);
         // 按旧线期望产率缩放并取整为8的倍数；各元素输出固定，不输出副产物。
         for (Material output : rareEarthOutputs()) {
             if (output == GTMaterials.Neodymium) {
@@ -99,7 +99,7 @@ public final class LanthanideRefiningRecipes {
                 .inputFluids(GTMaterials.Chlorine, 400_000)
                 .inputFluids(GTMaterials.NitricAcid, 1_600)
                 .EUt(GTValues.VA[GTValues.LuV]).tier(GTValues.LuV)
-                .duration(1_200);
+                .duration(600);
         for (Material output : rareEarthOutputs()) {
             int amount = output == GTMaterials.Samarium ? 256 : 32;
             builder.outputItems(TagPrefix.dust, output, amount);
