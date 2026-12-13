@@ -3,5 +3,6 @@
   "gtooc_stocking_bus": "coremods/gtooc_stocking_bus.js",
   "gtooc_vacuum_cover": "coremods/gtooc_vacuum_cover.js",
   "gtooc_assembly_line_order": "coremods/gtooc_assembly_line_order.js",
-  "gtooc_requester_tick": "coremods/gtooc_requester_tick.js"
+  "gtooc_requester_tick": "coremods/gtooc_requester_tick.js",
+  "gtooc_jade_compat": "coremods/gtooc_jade_compat.js"
 }
