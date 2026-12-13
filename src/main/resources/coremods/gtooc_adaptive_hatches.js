@@ -120,6 +120,54 @@ function addThreadModifierBudget(controller) {
     return controller;
 }
 
+function augmentLampSupplyCounts(method) {
+    var nodes = method.instructions.toArray();
+    var count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getOpcode() !== Opcodes.RETURN) {
+            continue;
+        }
+        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 0));
+        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 1));
+        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 2));
+        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
+            'com/gtooc/common/machine/multiblockpro/LampSupplySupport', 'countConfiguredLamps',
+            '(Lcom/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply;'
+                + 'Lit/unimi/dsi/fastutil/objects/Reference2LongOpenHashMap;Ljava/lang/Iterable;)V',
+            ASMAPI.MethodType.STATIC));
+        count++;
+    }
+    if (count !== 1) {
+        throw new Error('gtooc: expected one return in PlayerSupply.countNetwork, found ' + count);
+    }
+    ASMAPI.log('INFO', 'gtooc: installed configured lamp counting for AE player supply');
+    return method;
+}
+
+function completeLampSupplyTake(method) {
+    var nodes = method.instructions.toArray();
+    var count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getOpcode() !== Opcodes.ARETURN) {
+            continue;
+        }
+        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 0));
+        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 1));
+        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
+            'com/gtooc/common/machine/multiblockpro/LampSupplySupport', 'completeTake',
+            '(Lnet/minecraft/world/item/ItemStack;'
+                + 'Lcom/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply;'
+                + 'Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/ItemStack;',
+            ASMAPI.MethodType.STATIC));
+        count++;
+    }
+    if (count !== 1) {
+        throw new Error('gtooc: expected one return in PlayerSupply.take, found ' + count);
+    }
+    ASMAPI.log('INFO', 'gtooc: installed configured lamp extraction for AE player supply');
+    return method;
+}
+
 var COREMOD = {
     'register_gtooc_recipe_types': {
         'target': {
@@ -165,6 +213,25 @@ var COREMOD = {
             'name': 'com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine'
         },
         'transformer': addThreadModifierBudget
+    },
+    'count_configured_lamp_supply': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gregtechceu.gtceu.api.machine.multiblockpro.PlayerSupply',
+            'methodName': 'countNetwork',
+            'methodDesc': '(Lit/unimi/dsi/fastutil/objects/Reference2LongOpenHashMap;'
+                + 'Ljava/lang/Iterable;)V'
+        },
+        'transformer': augmentLampSupplyCounts
+    },
+    'complete_configured_lamp_take': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gregtechceu.gtceu.api.machine.multiblockpro.PlayerSupply',
+            'methodName': 'take',
+            'methodDesc': '(Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/ItemStack;'
+        },
+        'transformer': completeLampSupplyTake
     }
 };
 
