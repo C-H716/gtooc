@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gtocore.config.GTORules;
 import com.gtolib.\u3164\u08ed\u08e8\u08f7;
 import com.gtolib.\u3164\u08fe\u08eb\u08e8;
 import net.minecraft.resources.ResourceLocation;
@@ -31,9 +32,18 @@ public final class GTOOCRecipeTypes {
     }
 
     static GTRecipeDefinition save(GTRecipeBuilder builder) {
+        applyRecipeDurationMultiplier(builder);
         // GTCEu 保存配方索引与分类，GTOLib 使用同一配方定义登记控制器执行所需的运行时数据。
         GTRecipeDefinition recipe = builder.save();
         \u3164\u08ed\u08e8\u08f7.\u3164\u08ec\u08fe\u08fa(recipe);
         return recipe;
+    }
+
+    private static void applyRecipeDurationMultiplier(GTRecipeBuilder builder) {
+        // GTOLib 的 RecipeBuilder.save 会读取 GTORules.RECIPE_DURATION；GTCEu 构建器不经过该实现。
+        // 此处按同一规则缩放，避免附属配方绕过全局配方时间乘数。
+        var multiplier = GTORules.RECIPE_DURATION.\u3164\u08f5\u08e5\u08e6();
+        long duration = (long) (builder.getDuration() * multiplier);
+        builder.duration((int) Math.clamp(duration, 1L, Integer.MAX_VALUE));
     }
 }
