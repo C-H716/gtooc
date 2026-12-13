@@ -46,6 +46,7 @@ GTOCore
 许可证：PolyForm Noncommercial License 1.0.0；具体许可文本随目标 GTOCore JAR 提供。
 
 - `src/main/java/com/gtooc/client/renderer/machine/HarmonyCelestialRenderer.java` 调用 GTOCore 26.11.10 鸿蒙之眼的绘制代码显示恒星、星空和通用轨道天体。`src/main/java/com/gtooc/client/renderer/machine/AstrographSimulationPlanet.java` 为指定维度引用 GTOCore 的球形模型，或将 GTOCore、Ad Astra 展示模型和 GTCEu 注册的维度图标纹理映射到球面。
+- 自适配整体框架的渲染器通过资源 ID 引用 GTOCore 26.11.10 的 `assets/gtocore/models/block/integral_framework_max.json` 及其纹理，由 GTOCore 提供资源。
 
 GTLAdditions
 ------------

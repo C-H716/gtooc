@@ -14,6 +14,7 @@
 			description: [
 				"欢迎使用 GTOOC 扩展任务书。"
 				"各行按内容分类，电压图标表示制造配方的电压阶段。普通设备的配方和结构请查看 JEI/EMI 与 GuideME。"
+				"模组列表中的 GTOOC 配置界面可调整飞行速度百分比、GTO ME 请求器轮询等选项。"
 			]
 			icon: "gtooc:astral_array"
 			id: "0BC54524D8FFBD67"
@@ -73,7 +74,7 @@
 				"0BC54524D8FFBD67"
 			]
 			description: [
-				"真空环境、稀土精炼、矿物浮选与宇宙模拟。"
+				"真空环境、稀土精炼、矿物浮选、宇宙模拟、超净水与生物数据模拟。"
 			]
 			icon: "gtooc:arcanic_astrograph"
 			id: "5A1D345693C14DCA"
@@ -181,6 +182,7 @@
 			]
 			description: [
 				"组合使用样板生成、总成转移和不消耗电路输入，建立适合自动化生产的样板工作流。"
+				"安装兼容的 ME 样板总成后，装配线不再受物品和流体输入仓顺序限制。"
 				"完成后手动勾选；本任务不会检查样板总成或配方是否已配置。"
 			]
 			icon: "ae2:pattern_provider"
@@ -228,10 +230,11 @@
 				"05DA6019FB004169"
 			]
 			description: [
-				"终端保存并行、超频、线程和加速模板。"
+				"终端保存并行、超频、线程、加速和整体框架模板。"
 				"将模板仓装入对应槽位，并使用绑定闪存绑定已放置的自适配仓。"
-				"并行槽需要 64 个兼容仓，超频、线程和加速槽各需要 16 个兼容仓。"
+				"并行槽需要 64 个兼容仓；超频、线程、加速和整体框架槽各需要 16 个对应方块。"
 				"自适配维护仓独立安装于多方块，不属于终端模板。"
+				"安装 Jade 后可查看自适配仓的绑定状态、终端坐标和当前模板值。"
 			]
 			icon: "gtooc:adaptive_hatch_terminal"
 			id: "71112E24E9924447"
@@ -357,6 +360,30 @@
 			y: 4.0d
 		}
 		{
+			dependencies: [
+				"71112E24E9924447"
+			]
+			description: [
+				"在 LuV 组装机制造自适配整体框架，并放入多方块结构的整体框架位置。"
+				"在终端的整体框架模板槽放入 16 个同档原生整体框架，然后绑定结构中放置的自适配整体框架。"
+				"绑定后按模板等级替代结构中的整体框架；缺少有效模板时回退为 ULV，同一结构内的整体框架等级必须一致。"
+			]
+			icon: "gtooc:adaptive_integral_framework"
+			id: "170B8E55AF965E7B"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "2DB6C8ACFE55EAAE"
+					item: "gtooc:adaptive_integral_framework"
+					type: "item"
+				}
+			]
+			title: "【自适配仓】自适配整体框架（LuV）"
+			x: 7.0d
+			y: 6.0d
+		}
+		{
 			dependencies: ["11C7696DA60ECC56"]
 			description: [
 				"ME 库存输入总线可从网络提供配方需要的非消耗物品，例如资源采集配方使用的无人机。"
@@ -399,7 +426,7 @@
 			]
 			description: [
 				"处理独居石、氟碳铈矿或精制钐粉，固定产出 16 种稀土粉尘。"
-				"每批处理 128 份主料，产物数量和试剂以 JEI/EMI 配方为准。"
+				"每批处理 128 份主料，标准基础耗时为 30 秒；产物数量和试剂以 JEI/EMI 配方为准。"
 			]
 			icon: "gtooc:lanthanide_refining_hub"
 			id: "0F19420355BC87EF"
@@ -477,6 +504,48 @@
 			title: "【高阶多方块】压缩星阵"
 			x: 7.0d
 			y: 13.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在 UXV 阶段消耗 UU 物质，每批抽取 3 份八级净化水或稳定重子物质。"
+				"自动连接同维度、32 格内的已成型同队净化水厂，并由已启用且供电充足的水厂提供运行能量。"
+			]
+			icon: "gtooc:ultrapure_water_generator"
+			id: "34722873802701C5"
+			tasks: [
+				{
+					id: "2B6CB148F9A84D99"
+					item: "gtooc:ultrapure_water_generator"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】超净水生成器（UXV）"
+			x: 1.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在 ZPM 阶段使用刷怪蛋、维度数据、生物质和剑模拟生物掉落。"
+				"在升级槽安装不再是菜鸟的证明并搭建证书结构后，解锁无尽催化剂、下界之星、龙蛋路线与跨配方合批。"
+			]
+			icon: "gtooc:biological_simulation_laboratory"
+			id: "35A1B3B08983F345"
+			tasks: [
+				{
+					id: "0A9B2996A741AF2D"
+					item: "gtooc:biological_simulation_laboratory"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】生物数据模拟室（ZPM）"
+			x: 4.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -603,6 +672,176 @@
 			x: 7.0d
 			y: 21.0d
 		}
+		{
+			dependencies: [
+				"0BC54524D8FFBD67"
+			]
+			description: [
+				"受控放电、特斯拉构件、超级并行与无线电网舱室。"
+			]
+			icon: "gtooc:lightning_spire"
+			id: "363F417D0B78AE00"
+			tasks: [
+				{
+					id: "3668DFBFD20700CA"
+					title: "能源与自动化模块"
+					type: "checkmark"
+				}
+			]
+			title: "能源与自动化"
+			x: -5.0d
+			y: 22.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"在 IV 阶段制造控制器，并在机器模式中装入 EV、IV 或 LuV 避雷针；特斯拉构件由后续任务单独追踪。"
+				"尖塔以液氮和熔融铁驱动受控放电，最多安装 512 台避雷针；晴天也可运行。"
+			]
+			icon: "gtooc:lightning_spire"
+			id: "05963C50FC46E119"
+			tasks: [
+				{
+					id: "072881E9EE3769D4"
+					item: "gtooc:lightning_spire"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】闪电尖塔（IV）"
+			x: -2.0d
+			y: 24.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"使用数据模块研究 MAX 并行控制仓，并在 UIV 装配线制造超级并行控制仓。"
+				"右键仓体可将配方并行上限设为 1 至 2,147,483,647，多个兼容控制器可以共享；64 个仓可作为自适配仓终端的并行模板。"
+			]
+			icon: "gtooc:super_parallel_hatch"
+			id: "02651FFC9083E071"
+			tasks: [
+				{
+					id: "2962B3A1FEB6E63E"
+					item: "gtooc:super_parallel_hatch"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】超级并行控制仓（UIV）"
+			x: 1.0d
+			y: 24.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"研究并制造输入、输出两种 MAX 级无线电网终端。"
+				"输入终端安装在能源仓或激光靶仓位置为控制器取电，输出终端安装在动力仓或激光源仓位置回送发电量；放置时绑定放置者的无线电网。"
+			]
+			icon: "gtooc:wireless_energy_network_input_terminal"
+			id: "0B241A671FC8651E"
+			tasks: [
+				{
+					id: "3C1BA15C26C6CE7A"
+					item: "gtooc:wireless_energy_network_input_terminal"
+					type: "item"
+				}
+				{
+					id: "3F291111439B9C3F"
+					item: "gtooc:wireless_energy_network_output_terminal"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】无线电网输入与输出终端（MAX）"
+			x: 4.0d
+			y: 24.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"在 LV 组装机制造特斯拉基座机械方块，用于闪电尖塔的底座结构。"
+			]
+			icon: "gtooc:tesla_base_casing"
+			id: "11590CB2B0709F15"
+			tasks: [
+				{
+					id: "1E2F814FD7EF96F3"
+					item: "gtooc:tesla_base_casing"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】特斯拉基座机械方块（LV）"
+			x: -2.0d
+			y: 26.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"在 LV 组装机制造特斯拉线圈机械方块，用于闪电尖塔的横环和塔冠。"
+			]
+			icon: "gtooc:tesla_toroid_casing"
+			id: "0B3578E5B72D3665"
+			tasks: [
+				{
+					id: "3262E7B1A983C7BA"
+					item: "gtooc:tesla_toroid_casing"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】特斯拉线圈机械方块（LV）"
+			x: 1.0d
+			y: 26.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"在 MV 组装机制造特斯拉次级绕组；闪电尖塔中柱需要 17 个。"
+			]
+			icon: "gtooc:tesla_secondary_windings"
+			id: "03D76E633F76D1B9"
+			tasks: [
+				{
+					consume_items: false
+					count: 17L
+					id: "3E35C396554E4F80"
+					item: "gtooc:tesla_secondary_windings"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】特斯拉次级绕组（MV）"
+			x: 4.0d
+			y: 26.0d
+		}
+		{
+			dependencies: [
+				"363F417D0B78AE00"
+			]
+			description: [
+				"在 IV 组装机制造 IV 特斯拉初级绕组，用于闪电尖塔的底座结构。"
+			]
+			icon: "gtooc:tesla_primary_windings_iv"
+			id: "279F8535C71B2425"
+			tasks: [
+				{
+					id: "04E5987C3C65346C"
+					item: "gtooc:tesla_primary_windings_iv"
+					type: "item"
+				}
+			]
+			title: "【能源与自动化】特斯拉初级绕组（IV）"
+			x: 7.0d
+			y: 26.0d
+		}
 	]
 	subtitle: [
 		"按功能分组，按制造电压排列"
@@ -723,6 +962,22 @@
 		}
 		{
 			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uxv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_zpm"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uiv"
 			rotation: 0.0d
 			width: 0.8d
@@ -768,6 +1023,70 @@
 			width: 0.8d
 			x: 6.35d
 			y: 20.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_iv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 23.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uiv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 23.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 23.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_lv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 25.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_lv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 0.35d
+			y: 25.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_mv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 3.35d
+			y: 25.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_iv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 25.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_uv"
+			rotation: 0.0d
+			width: 0.8d
+			x: 6.35d
+			y: 5.40d
 		}
 	]
 }

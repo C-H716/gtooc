@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gtocore.common.data.GTOItems;
+import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTOMachines;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtooc.GtoocMod;
@@ -53,6 +54,14 @@ public final class AdaptiveHatchRecipes {
                 .inputItems(GTOMachines.THREAD_HATCH[GTValues.UV]));
         GTOOCRecipeTypes.save(uvHatch(AdaptiveHatchKind.ACCELERATE)
                 .inputItems(GTOMachines.ACCELERATE_HATCH[GTValues.UV]));
+        GTOOCRecipeTypes.save(assembler(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.id(), GTValues.LuV, 600)
+                .inputItems(GTOMachines.WIRELESS_INPUT_HATCH_2[GTValues.LuV])
+                .inputItems(GTMachines.HULL[GTValues.LuV])
+                .inputItems(GTItems.SENSOR_LuV, 4)
+                .inputItems(CustomTags.LuV_CIRCUITS, 4)
+                .inputItems(GTOBlocks.INTEGRAL_FRAMEWORK_LUV)
+                .inputFluids(GTOMaterials.MutatedLivingSolder, 576)
+                .outputItems(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.definition().asStack()));
 
         registerMaintenanceHatch();
         registerCircuitEncoder();

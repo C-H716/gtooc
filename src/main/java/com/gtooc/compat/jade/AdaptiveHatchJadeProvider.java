@@ -1,7 +1,6 @@
 package com.gtooc.compat.jade;
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.AdaptiveHatchKind;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
@@ -70,7 +69,7 @@ public final class AdaptiveHatchJadeProvider implements IBlockComponentProvider,
             }
         }
 
-        String value = FormattingUtil.formatNumbers(data.getLong(VALUE));
+        Component value = kind.displayValue(data.getLong(VALUE));
         if (online) {
             tooltip.add(Component.translatable("gtooc.adaptive_hatch.template", kind.label(), value));
         } else {

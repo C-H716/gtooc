@@ -11,6 +11,7 @@ import com.suried.gtoutils.schedule.Task;
 import com.gtooc.common.data.AdaptiveHatchKind;
 import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
+import com.gtooc.common.machine.multiblock.part.AdaptiveIntegralFrameworkMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
@@ -52,7 +53,7 @@ public final class AdaptiveHatchLink extends MachineTrait {
     private Task subscription;
     private Binding binding;
     private boolean terminalAvailable;
-    private long value;
+    private volatile long value;
     private int templateTier = -1;
 
     public AdaptiveHatchLink(MultiblockPartMachine part, AdaptiveHatchKind kind) {
@@ -126,26 +127,41 @@ public final class AdaptiveHatchLink extends MachineTrait {
     public Component status() {
         if (binding == null) return Component.translatable("gtooc.adaptive_hatch.unbound");
         if (!terminalAvailable) return Component.translatable("gtooc.adaptive_hatch.offline");
-        return Component.translatable("gtooc.adaptive_hatch.template", kind.label(), value);
+        return Component.translatable("gtooc.adaptive_hatch.template", kind.label(), kind.displayValue(value));
     }
 
     private void refresh() {
         if (!(part.getLevel() instanceof ServerLevel world)) return;
+        long previousValue = value;
+        if (!updateValue(world)) return;
+        boolean frameworkTierChanged = kind == AdaptiveHatchKind.INTEGRAL_FRAMEWORK && value != previousValue;
+        for (var controller : part.getControllers()) {
+            if (frameworkTierChanged) {
+                // 在重检前更新同一结构中的框架，避免逐个轮询时短暂出现等级不一致。
+                for (var framework : controller.getParts(AdaptiveIntegralFrameworkMachine.class)) {
+                    AdaptiveHatchLink link = find(framework);
+                    if (link != null && link != this) link.updateValue(world);
+                }
+                controller.requestCheck();
+            }
+            if (controller.isFormed() && controller instanceof IRecipeLogicMachine machine) {
+                machine.getRecipeLogic().markLastRecipeDirty();
+                machine.getRecipeLogic().updateTickSubscription();
+            }
+        }
+    }
+
+    private boolean updateValue(ServerLevel world) {
         AdaptiveHatchTerminalMachine terminal = binding == null ? null : binding.resolve(world);
         terminalAvailable = terminal != null && sameTeam(part.getOwnerUUID(), terminal.getOwnerUUID());
         long nextValue = terminalAvailable ? terminal.value(kind) : kind.fallback();
         int nextTier = terminalAvailable ? terminal.tier(kind) : -1;
         boolean nativeValueChanged = (kind == AdaptiveHatchKind.OVERCLOCK
                 || kind == AdaptiveHatchKind.THREAD) && NativeAmount.apply(part, nextValue);
-        if (value == nextValue && templateTier == nextTier && !nativeValueChanged) return;
+        if (value == nextValue && templateTier == nextTier && !nativeValueChanged) return false;
         value = nextValue;
         templateTier = nextTier;
-        for (var controller : part.getControllers()) {
-            if (controller.isFormed() && controller instanceof IRecipeLogicMachine machine) {
-                machine.getRecipeLogic().markLastRecipeDirty();
-                machine.getRecipeLogic().updateTickSubscription();
-            }
-        }
+        return true;
     }
 
     public static boolean sameTeam(UUID first, UUID second) {

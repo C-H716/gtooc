@@ -28,9 +28,9 @@ item_ids:
 
 ### Templates
 
-* The terminal stores one machine template for each adaptive hatch type. Insert compatible templates into the four slots to configure linked hatches.
-* The parallel slot requires **64** compatible hatches. The overclock, thread, and acceleration slots each require **16** matching hatches.
-* The template tier determines the value supplied to linked hatches. Without a valid template, the fallback values for parallel, overclock, thread, and acceleration are **0, 2, 1, and 100**.
+* The terminal stores one template for each adaptive block type. Insert compatible templates into the five slots to configure linked blocks.
+* The parallel slot requires **64** compatible hatches. The overclock, thread, acceleration, and integral framework slots each require **16** matching blocks.
+* The template tier determines the value supplied to linked blocks. Without a valid template, the fallback values for parallel, overclock, thread, acceleration, and integral framework are **0, 2, 1, 100, and ULV**.
 
 </Column>
 

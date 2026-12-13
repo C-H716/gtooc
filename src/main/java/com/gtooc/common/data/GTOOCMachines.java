@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.tooltip.Tips;
+import com.gregtechceu.gtceu.client.renderer.machine.MachineRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredMachineRenderer;
 import com.gregtechceu.gtceu.client.renderer.machine.WorkableTieredHullMachineRenderer;
 import com.gregtechceu.gtceu.common.data.GTItems;
@@ -33,6 +34,7 @@ import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.UltrapureWaterGeneratorMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveHatchTerminalMachine;
+import com.gtooc.common.machine.multiblock.part.AdaptiveIntegralFrameworkMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveMaintenanceHatchMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.part.CircuitEncoderHatchMachine;
@@ -47,6 +49,7 @@ import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.util.function.Function;
@@ -54,6 +57,7 @@ import java.util.function.Function;
 public final class GTOOCMachines {
     private static final GTRegistrate REGISTRATE = GTRegistrate.create(GtoocMod.MOD_ID);
     private static MachineDefinition terminal;
+    private static MachineDefinition adaptiveIntegralFramework;
     private static MachineDefinition adaptiveMaintenanceHatch;
     private static MachineDefinition circuitEncoder;
     private static MachineDefinition wirelessEnergyInputTerminal;
@@ -93,6 +97,31 @@ public final class GTOOCMachines {
         register(AdaptiveHatchKind.OVERCLOCK, nativeFactory(GTOMachines.OVERCLOCK_HATCH));
         register(AdaptiveHatchKind.THREAD, nativeFactory(GTOMachines.THREAD_HATCH));
         register(AdaptiveHatchKind.ACCELERATE, AdaptiveAccelerationHatchMachine::new);
+        adaptiveIntegralFramework = REGISTRATE.machine(
+                        AdaptiveHatchKind.INTEGRAL_FRAMEWORK.id(), holder -> {
+                            AdaptiveIntegralFrameworkMachine machine = new AdaptiveIntegralFrameworkMachine(holder);
+                            new AdaptiveHatchLink(machine, AdaptiveHatchKind.INTEGRAL_FRAMEWORK);
+                            return machine;
+                        })
+                .langValue(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.displayName())
+                .rotationState(RotationState.ALL)
+                .tier(GTValues.MAX)
+                .canMultiShared(false)
+                .editableUI(new EditableMachineUI(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.id(),
+                        GtoocMod.id(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.id()),
+                        () -> new WidgetGroup(0, 0, 176, 25), GTOOCMachines::attachLinkPanel))
+                .renderer(() -> new MachineRenderer(AdaptiveHatchKind.INTEGRAL_FRAMEWORK.front()))
+                .tooltipBuilder((stack, lines) -> {
+                    lines.add(Tips.rightClick(Component.translatable("tooltip.gtooc.adaptive_hatch.link",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription())));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_hatch.link_equipped",
+                            AdaptiveHatchLinkItem.LINK_FLASH.get().getDescription())));
+                    lines.add(Tips.feature(Component.translatable("tooltip.gtooc.adaptive_hatch.integral_framework")));
+                    lines.add(Tips.requirement(Component.translatable(
+                            "tooltip.gtooc.adaptive_hatch.integral_framework_template")));
+                })
+                .register();
+        AdaptiveHatchKind.INTEGRAL_FRAMEWORK.setDefinition(adaptiveIntegralFramework);
         adaptiveMaintenanceHatch = REGISTRATE.machine("adaptive_maintenance_hatch", AdaptiveMaintenanceHatchMachine::new)
                 .langValue("Adaptive Maintenance Hatch")
                 .rotationState(RotationState.ALL)
@@ -244,6 +273,14 @@ public final class GTOOCMachines {
         return terminal;
     }
 
+    public static MachineDefinition adaptiveIntegralFrameworkDefinition() {
+        return adaptiveIntegralFramework;
+    }
+
+    public static Block adaptiveIntegralFrameworkBlock() {
+        return adaptiveIntegralFramework == null ? null : adaptiveIntegralFramework.get();
+    }
+
     public static MachineDefinition adaptiveMaintenanceHatchDefinition() {
         return adaptiveMaintenanceHatch;
     }
@@ -295,7 +332,11 @@ public final class GTOOCMachines {
             throw new IllegalStateException("Adaptive hatch terminal or link flash was not registered");
         }
         for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
-            if (kind.definition() == null || !kind.ability().isApplicable(kind.definition().get())) {
+            if (kind.definition() == null) {
+                throw new IllegalStateException("Adaptive hatch failed to register: " + kind.id());
+            }
+            if (kind != AdaptiveHatchKind.INTEGRAL_FRAMEWORK
+                    && !kind.ability().isApplicable(kind.definition().get())) {
                 throw new IllegalStateException("Adaptive hatch failed to register its ability: " + kind.id());
             }
         }

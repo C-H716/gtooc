@@ -29,6 +29,12 @@ public final class AdaptiveHatchTerminalMachine extends MetaMachine implements I
     @SaveToDisk
     private final ItemStackTransfer templates = new ItemStackTransfer(AdaptiveHatchKind.values().length) {
         @Override
+        public void setSize(int size) {
+            // 旧存档仅记录四个槽位，按当前槽位数读取并保留原有物品索引。
+            super.setSize(AdaptiveHatchKind.values().length);
+        }
+
+        @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return AdaptiveHatchKind.values()[slot].templateTier(stack) >= 0;
         }
@@ -64,7 +70,7 @@ public final class AdaptiveHatchTerminalMachine extends MetaMachine implements I
 
     @Override
     public WidgetGroup createUIWidget() {
-        WidgetGroup group = new WidgetGroup(0, 0, 176, 113);
+        WidgetGroup group = new WidgetGroup(0, 0, 176, 13 + AdaptiveHatchKind.values().length * 25);
         group.setBackground(GuiTextures.BACKGROUND);
         for (AdaptiveHatchKind kind : AdaptiveHatchKind.values()) {
             int y = 7 + kind.ordinal() * 25;
@@ -72,7 +78,8 @@ public final class AdaptiveHatchTerminalMachine extends MetaMachine implements I
                     .setBackground(GuiTextures.SLOT)
                     .setHoverTooltips(kind.labelKey()));
             group.addWidget(new ComponentPanelWidget(32, y + 5, lines -> lines.add(
-                    Component.translatable("gtooc.adaptive_hatch.template", kind.label(), value(kind)))));
+                    Component.translatable("gtooc.adaptive_hatch.template", kind.label(),
+                            kind.displayValue(value(kind))))));
         }
         return group;
     }

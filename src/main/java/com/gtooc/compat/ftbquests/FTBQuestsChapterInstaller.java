@@ -48,7 +48,7 @@ public final class FTBQuestsChapterInstaller {
             FTBQuestsChapterMigration.validate(bundledChapter);
             if (Files.exists(chapterFile)
                     && Files.readString(chapterFile, StandardCharsets.UTF_8)
-                    .contains("将对应模块安装在太空电梯结构上，确认电梯和模块均已成型并满足运行条件。")) return true;
+                    .contains("在 LuV 组装机制造自适配整体框架，并放入多方块结构的整体框架位置。")) return true;
 
             if (Files.exists(chapterFile)) {
                 bundledChapter = FTBQuestsChapterMigration.migrate(

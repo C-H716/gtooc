@@ -120,6 +120,27 @@ function addThreadModifierBudget(controller) {
     return controller;
 }
 
+function wrapIntegralFrameworkPredicate(method) {
+    var nodes = method.instructions.toArray();
+    var count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getOpcode() === Opcodes.ARETURN) {
+            // 结构谓词在返回前经过适配层，以读取自适配整体框架的终端等级。
+            method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
+                'com/gtooc/common/machine/multiblock/part/AdaptiveIntegralFrameworkPredicate', 'extend',
+                '(Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;)'
+                    + 'Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;',
+                ASMAPI.MethodType.STATIC));
+            count++;
+        }
+    }
+    if (count !== 1) {
+        throw new Error('gtooc: expected one return in GTOPredicates.integralFramework(), found ' + count);
+    }
+    ASMAPI.log('INFO', 'gtooc: installed adaptive integral framework structure predicate');
+    return method;
+}
+
 function augmentLampSupplyCounts(method) {
     var nodes = method.instructions.toArray();
     var count = 0;
@@ -213,6 +234,15 @@ var COREMOD = {
             'name': 'com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine'
         },
         'transformer': addThreadModifierBudget
+    },
+    'wrap_integral_framework_predicate': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gtocore.api.pattern.GTOPredicates',
+            'methodName': 'integralFramework',
+            'methodDesc': '()Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;'
+        },
+        'transformer': wrapIntegralFrameworkPredicate
     },
     'count_configured_lamp_supply': {
         'target': {
