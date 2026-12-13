@@ -189,6 +189,25 @@ function completeLampSupplyTake(method) {
     return method;
 }
 
+function scaleResearchStationRecipes(method) {
+    var nodes = method.instructions.toArray();
+    var count = 0;
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getOpcode() !== Opcodes.RETURN) {
+            continue;
+        }
+        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
+            'com/gtooc/common/recipe/RecipeDurationRules', 'scaleAllResearchStationRecipes', '()V',
+            ASMAPI.MethodType.STATIC));
+        count++;
+    }
+    if (count === 0) {
+        throw new Error('gtooc: expected a return in Data.commonInit()V for research station scaling');
+    }
+    ASMAPI.log('INFO', 'gtooc: installed research station duration scaling');
+    return method;
+}
+
 var COREMOD = {
     'register_gtooc_recipe_types': {
         'target': {
@@ -216,6 +235,15 @@ var COREMOD = {
             'methodDesc': '()V'
         },
         'transformer': registerRecipes
+    },
+    'scale_research_station_recipes': {
+        'target': {
+            'type': 'METHOD',
+            'class': 'com.gtocore.data.Data',
+            'methodName': 'commonInit',
+            'methodDesc': '()V'
+        },
+        'transformer': scaleResearchStationRecipes
     },
     'apply_adaptive_maintenance_gravity': {
         'target': {
