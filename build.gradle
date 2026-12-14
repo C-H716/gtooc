@@ -39,6 +39,27 @@ sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/mixin'))
 // GTO dev33 编译依赖单独维护。
 apply from: 'gradle/dev33-compile-dependencies.gradle'
 
+sourceSets {
+    ae2Mixin {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+    ae2SubnetTest {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+tasks.named('compileAe2MixinJava', JavaCompile) {
+    options.release = 17
+}
+
+tasks.register('ae2SubnetTestJar', Jar) {
+    group = 'verification'
+    description = 'Builds the Forge runtime regression test for AE2 GTO subnet extraction.'
+    from sourceSets.ae2SubnetTest.output
+    archiveFileName = 'gtooc-ae2-subnet-test.jar'
+    destinationDirectory = layout.projectDirectory.dir('.planning/ae2-subnet-2292')
+}
+
 legacyForge {
     version = project.minecraft_version + '-' + project.forge_version
     parchment {
@@ -101,8 +122,9 @@ processResources {
 }
 
 jar {
+    from sourceSets.ae2Mixin.output
     manifest {
-        attributes('MixinConfigs': 'gtooc.mixins.json')
+        attributes('MixinConfigs': 'gtooc.mixins.json,gtooc.ae2.mixins.json')
     }
 }
 
