@@ -4,6 +4,9 @@
   "package": "com.gtooc.mixin.ae2",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "NetworkStorageMixin"
+    "GenericStackInvMixin",
+    "InterfaceLogicMixin",
+    "NetworkStorageMixin",
+    "StorageTargetResolverMixin"
   ]
 }
