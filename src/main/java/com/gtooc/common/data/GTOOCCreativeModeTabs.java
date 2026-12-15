@@ -64,6 +64,10 @@ public final class GTOOCCreativeModeTabs {
                             if (laboratory != null) {
                                 sectionOutput.accept(laboratory.asStack());
                             }
+                            MachineDefinition cleanroom = GTOOCMachines.matrixCleanroomDefinition();
+                            if (cleanroom != null) {
+                                sectionOutput.accept(cleanroom.asStack());
+                            }
                         })),
                 new CreativeTabSections.Section(
                         Component.translatable("itemGroup.gtooc.section.blocks"),

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["COL", "XMP", "COL"],
+  "key": {
+    "C": { "item": "gtceu:tin_single_cable" },
+    "O": { "item": "gtceu:lv_voltage_coil" },
+    "L": { "item": "gtceu:lubricant_bucket" },
+    "X": { "tag": "gtceu:circuits/lv" },
+    "M": { "item": "gtceu:cleanroom" },
+    "P": { "item": "gtceu:lv_electric_pump" }
+  },
+  "result": { "item": "gtooc:matrix_cleanroom" }
+}

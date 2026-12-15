@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "gtocore:chemical_grade_glass",
+    "gtocore:electron_permeable_amprosium_coated_glass",
+    "gtocore:omni_purpose_infinity_fused_glass",
+    "gtocore:non_photonic_matter_exclusion_glass",
+    "gtocore:hawking_radiation_realignment_focus",
+    "gtocore:quantum_glass",
+    "gtocore:antimatter_containment_casing",
+    { "id": "#elevatorid:elevators", "required": false }
+  ]
+}

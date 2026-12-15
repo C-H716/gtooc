@@ -30,6 +30,7 @@ import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.LightningSpireMachine;
+import com.gtooc.common.machine.multiblock.MatrixCleanroomMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import com.gtooc.common.machine.multiblock.UltrapureWaterGeneratorMachine;
 import com.gtooc.common.machine.multiblock.part.AdaptiveAccelerationHatchMachine;
@@ -68,6 +69,7 @@ public final class GTOOCMachines {
     private static MultiblockMachineDefinition arcanicAstrograph;
     private static MultiblockMachineDefinition ultrapureWaterGenerator;
     private static MultiblockMachineDefinition lightningSpire;
+    private static MultiblockMachineDefinition matrixCleanroom;
     private static MultiblockMachineDefinition biologicalSimulationLaboratory;
 
     private GTOOCMachines() {}
@@ -177,6 +179,7 @@ public final class GTOOCMachines {
         GTOOCBlocks.register(REGISTRATE);
         lightningSpire = LightningSpireMachine.register(REGISTRATE);
         biologicalSimulationLaboratory = BiologicalSimulationLaboratory.register(REGISTRATE);
+        matrixCleanroom = MatrixCleanroomMachine.register(REGISTRATE);
     }
 
     public static MultiblockMachineDefinition ultrapureWaterGeneratorDefinition() {
@@ -185,6 +188,10 @@ public final class GTOOCMachines {
 
     public static MultiblockMachineDefinition lightningSpireDefinition() {
         return lightningSpire;
+    }
+
+    public static MultiblockMachineDefinition matrixCleanroomDefinition() {
+        return matrixCleanroom;
     }
 
     public static MultiblockMachineDefinition biologicalSimulationLaboratoryDefinition() {
