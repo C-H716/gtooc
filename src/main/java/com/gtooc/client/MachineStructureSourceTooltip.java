@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.client.util.TooltipHelper;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
+import com.gtooc.common.machine.multiblock.EyeOfWoodMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
@@ -34,6 +35,7 @@ public final class MachineStructureSourceTooltip {
                     ? "结构来源：GTLAdditions；鸿蒙之眼 MBS 布局参考 GTOCore/GTOLib"
                     : "Structure source: GTLAdditions; Eye of Harmony MBS layout references GTOCore/GTOLib");
             case LightningSpireMachine.ID -> Component.translatable("tooltip.gtooc.lightning_spire.structure_source");
+            case EyeOfWoodMachine.ID -> Component.translatable("tooltip.gtooc.eye_of_wood.structure_source");
             case BiologicalSimulationLaboratory.ID ->
                     Component.translatable("tooltip.gtooc.biological_simulation_laboratory.structure_source");
             default -> null;

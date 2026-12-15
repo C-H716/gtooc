@@ -20,6 +20,7 @@ public final class GTOOCRecipeTypes {
         UltrapureWaterGeneratorRecipes.registerType();
         LightningSpireRecipes.registerType();
         BiologicalSimulationRecipes.registerType();
+        EyeOfWoodRecipes.registerType();
     }
 
     static GTRecipeType register(ResourceLocation id, int itemInputs, int itemOutputs, int fluidInputs, int fluidOutputs) {

@@ -28,6 +28,7 @@ import com.gtooc.common.item.AdaptiveHatchLinkItem;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.common.machine.multiblock.ArcanicAstrographMachine;
 import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
+import com.gtooc.common.machine.multiblock.EyeOfWoodMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.LightningSpireMachine;
 import com.gtooc.common.machine.multiblock.MatrixCleanroomMachine;
@@ -44,6 +45,7 @@ import com.gtooc.common.machine.multiblock.part.SuperParallelHatchMachine;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.trait.AdaptiveHatchLink;
 import com.gtooc.data.recipe.BiologicalSimulationRecipes;
+import com.gtooc.data.recipe.EyeOfWoodRecipes;
 import com.gtooc.data.recipe.LanthanideRefiningRecipes;
 import com.gtooc.data.recipe.MineralLiberationFlotationRecipes;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
@@ -71,6 +73,7 @@ public final class GTOOCMachines {
     private static MultiblockMachineDefinition lightningSpire;
     private static MultiblockMachineDefinition matrixCleanroom;
     private static MultiblockMachineDefinition biologicalSimulationLaboratory;
+    private static MultiblockMachineDefinition eyeOfWood;
 
     private GTOOCMachines() {}
 
@@ -179,6 +182,7 @@ public final class GTOOCMachines {
         GTOOCBlocks.register(REGISTRATE);
         lightningSpire = LightningSpireMachine.register(REGISTRATE);
         biologicalSimulationLaboratory = BiologicalSimulationLaboratory.register(REGISTRATE);
+        eyeOfWood = EyeOfWoodMachine.register(REGISTRATE);
         matrixCleanroom = MatrixCleanroomMachine.register(REGISTRATE);
     }
 
@@ -196,6 +200,10 @@ public final class GTOOCMachines {
 
     public static MultiblockMachineDefinition biologicalSimulationLaboratoryDefinition() {
         return biologicalSimulationLaboratory;
+    }
+
+    public static MultiblockMachineDefinition eyeOfWoodDefinition() {
+        return eyeOfWood;
     }
 
     public static MachineDefinition wirelessEnergyInputTerminal() {
@@ -331,6 +339,9 @@ public final class GTOOCMachines {
         }
         if (biologicalSimulationLaboratory == null || BiologicalSimulationRecipes.type() == null) {
             throw new IllegalStateException("Biological Simulation Laboratory failed to register");
+        }
+        if (eyeOfWood == null || EyeOfWoodRecipes.type() == null) {
+            throw new IllegalStateException("Eye of Wood failed to register");
         }
         if (arcanicAstrograph == null || !AstralArrayItem.ORDINARY.isPresent() || !AstralArrayItem.COMPRESSED.isPresent()) {
             throw new IllegalStateException("Arcanic Astrograph or its Astral Arrays failed to register");

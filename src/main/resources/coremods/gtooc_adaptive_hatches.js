@@ -66,6 +66,8 @@ function registerRecipes(method) {
                 'com/gtooc/data/recipe/LightningSpireRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/BiologicalSimulationRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
+            method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
+                'com/gtooc/data/recipe/EyeOfWoodRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));
             // 在 GTOLib 重建配方表前登记，确保附属配方参与原生索引构建。
             method.instructions.insertBefore(node, ASMAPI.buildMethodCall(
                 'com/gtooc/data/recipe/AdaptiveHatchRecipes', 'register', '()V', ASMAPI.MethodType.STATIC));

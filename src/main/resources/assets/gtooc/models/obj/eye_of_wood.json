@@ -1,0 +1,11 @@
+{
+  "loader": "forge:obj",
+  "model": "gtooc:models/obj/eye_of_wood.obj",
+  "mtl_override": "gtooc:models/obj/eye_of_wood.mtl",
+  "automatic_culling": false,
+  "flip_v": true,
+  "textures": {
+    "texture0": "gtooc:effect/eye_of_wood",
+    "particle": "gtooc:effect/eye_of_wood"
+  }
+}

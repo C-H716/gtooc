@@ -64,6 +64,10 @@ public final class GTOOCCreativeModeTabs {
                             if (laboratory != null) {
                                 sectionOutput.accept(laboratory.asStack());
                             }
+                            MachineDefinition eyeOfWood = GTOOCMachines.eyeOfWoodDefinition();
+                            if (eyeOfWood != null) {
+                                sectionOutput.accept(eyeOfWood.asStack());
+                            }
                             MachineDefinition cleanroom = GTOOCMachines.matrixCleanroomDefinition();
                             if (cleanroom != null) {
                                 sectionOutput.accept(cleanroom.asStack());

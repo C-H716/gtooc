@@ -1,0 +1,5 @@
+newmtl Skin
+map_Kd #texture0
+
+newmtl Face
+map_Kd #texture0
