@@ -21,6 +21,7 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IWorkableMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.misc.ComputationProviderList;
 import com.gregtechceu.gtceu.api.misc.EnergyContainerList;
+import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.content.KeyIngredient;
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
@@ -61,6 +62,7 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
     private CompoundTag pendingTransfer = new CompoundTag();
     @SyncToClient(scheduleUpdate = true)
     private boolean powered;
+    private int cleanroomTier;
 
     private Collection<ICleanroomReceiver> receivers = List.of();
     private Task operationTick;
@@ -83,6 +85,7 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
                         GTCEu.id("block/multiblock/cleanroom"), false)
                 .tips(Tips.summary(Component.translatable(TIP + "intro")),
                         Tips.requirement(Component.translatable(TIP + "structure")),
+                        Tips.feature(Component.translatable(TIP + "filter_levels")),
                         Tips.requirement(Component.translatable(TIP + "shell")),
                         Tips.stat(Component.translatable(TIP + "power")),
                         Tips.feature(Component.translatable(TIP + "transfer")),
@@ -111,6 +114,8 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
         energyContainer = EnergyContainerList.EMPTY;
         computationProviderList = ComputationProviderList.EMPTY;
         super.onStructureFormed();
+        cleanroomTier = getAssembly().getOrDefault(Predicates.DataKey.FILTER_TYPE,
+                CleanroomFilterType.FILTER_CASING.getCleanroomTier());
         for (IMultiPart part : getParts()) previousParts.remove(part);
         previousParts.forEach(part -> part.removedFromController(this));
         unbindReceivers();
@@ -126,6 +131,7 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
     public void onStructureInvalid() {
         operationTick = Task.cancel(operationTick);
         unbindReceivers();
+        cleanroomTier = 0;
         setCleanliness(0);
         setPowered(false);
         super.onStructureInvalid();
@@ -135,6 +141,7 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
     public void onUnload() {
         operationTick = Task.cancel(operationTick);
         unbindReceivers();
+        cleanroomTier = 0;
         super.onUnload();
     }
 
@@ -215,7 +222,7 @@ public final class MatrixCleanroomMachine extends WorkableElectricMultiblockMach
 
     @Override
     public int getCleanroomTier() {
-        return CleanroomFilterType.FILTER_CASING.getCleanroomTier();
+        return cleanroomTier;
     }
 
     @Override

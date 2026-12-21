@@ -4,6 +4,7 @@
  */
 package com.gtooc.common.machine.multiblock;
 
+import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.capability.ICleanroomReceiver;
@@ -43,7 +44,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Collection;
 import java.util.function.Predicate;
 
-import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.BACK;
 import static com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.DOWN;
 import static com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.FRONT;
@@ -109,7 +109,7 @@ final class MatrixCleanroomStructure {
                 () -> new Block[] {GTBlocks.PLASTCRETE.get()});
         var symbols = Symbols.create()
                 .where('C', Predicates.controller(definition))
-                .where('F', blocks(GTBlocks.FILTER_CASING.get()))
+                .where('F', Predicates.cleanroomFilters())
                 .where('E', shell)
                 .where('W', wall)
                 .where('K', floorCenter)
@@ -254,10 +254,17 @@ final class MatrixCleanroomStructure {
     private static int edge(MultiblockState state, BlockPos origin, int dx, int dz) {
         for (int distance = 1; distance <= MAX_RADIUS; distance++) {
             BlockPos pos = origin.offset(dx * distance, 0, dz * distance);
-            if (!state.blockStateAt(pos).is(GTBlocks.FILTER_CASING.get())) {
+            if (!isFilter(state.blockStateAt(pos))) {
                 return dx == 0 ? pos.getZ() : pos.getX();
             }
         }
         return dx == 0 ? origin.getZ() + dz * MAX_RADIUS : origin.getX() + dx * MAX_RADIUS;
+    }
+
+    private static boolean isFilter(BlockState state) {
+        for (var supplier : GTCEuAPI.CLEANROOM_FILTERS.values()) {
+            if (state.is(supplier.get())) return true;
+        }
+        return false;
     }
 }

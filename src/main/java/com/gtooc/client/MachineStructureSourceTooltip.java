@@ -7,6 +7,7 @@ import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
 import com.gtooc.common.machine.multiblock.EyeOfWoodMachine;
 import com.gtooc.common.machine.multiblock.LanthanideRefiningHub;
 import com.gtooc.common.machine.multiblock.LightningSpireMachine;
+import com.gtooc.common.machine.multiblock.MatrixCleanroomMachine;
 import com.gtooc.common.machine.multiblock.MineralLiberationFlotationMachine;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -36,6 +37,7 @@ public final class MachineStructureSourceTooltip {
                     : "Structure source: GTLAdditions; Eye of Harmony MBS layout references GTOCore/GTOLib");
             case LightningSpireMachine.ID -> Component.translatable("tooltip.gtooc.lightning_spire.structure_source");
             case EyeOfWoodMachine.ID -> Component.translatable("tooltip.gtooc.eye_of_wood.structure_source");
+            case MatrixCleanroomMachine.ID -> Component.translatable("tooltip.gtooc.matrix_cleanroom.structure_source");
             case BiologicalSimulationLaboratory.ID ->
                     Component.translatable("tooltip.gtooc.biological_simulation_laboratory.structure_source");
             default -> null;
