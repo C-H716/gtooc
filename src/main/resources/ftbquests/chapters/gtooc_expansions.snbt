@@ -74,7 +74,7 @@
 				"0BC54524D8FFBD67"
 			]
 			description: [
-				"真空环境、稀土精炼、矿物浮选、宇宙模拟、超净水与生物数据模拟。"
+				"按制造电压分列展示环境控制、武德之眼、矩阵超净间、稀土精炼、矿物浮选、宇宙模拟、超净水与生物数据模拟。"
 			]
 			icon: "gtooc:arcanic_astrograph"
 			id: "5A1D345693C14DCA"
@@ -88,6 +88,48 @@
 			title: "高阶多方块"
 			x: -6.0d
 			y: 12.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在 LV 组装机制造控制器，并按 33 × 33 × 33 结构搭建；机器不需要能源仓。"
+				"每 20 tick 收集水和岩浆，每次运行消耗全部储备并固定耗时 1,200 tick；两种流体各储存 256,000 mB 时成功率最高为 75%，失败时产出蒸汽。"
+			]
+			icon: "gtooc:eye_of_wood"
+			id: "0A44657E1FF8BB8D"
+			tasks: [
+				{
+					id: "0BDCF3BBD2E1A76F"
+					item: "gtooc:eye_of_wood"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】武德之眼（LV）"
+			x: -2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"5A1D345693C14DCA"
+			]
+			description: [
+				"在工作台制造控制器并放在结构顶部中央；外部长宽 3–63 格、高 4–64 格。"
+				"至少使用 20 个塑料混凝土，其他合法外壳默认不超过 30%；消耗 10 EU/t，每 20 tick 恢复至 100% 洁净度，并按位置转运输入总线与输入仓中的物品和流体。"
+			]
+			icon: "gtooc:matrix_cleanroom"
+			id: "3E1C4679E72657BC"
+			tasks: [
+				{
+					id: "06F7BB004E730C96"
+					item: "gtooc:matrix_cleanroom"
+					type: "item"
+				}
+			]
+			title: "【高阶多方块】矩阵超净间（LV）"
+			x: -2.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -109,7 +151,7 @@
 			]
 			title: "太空电梯"
 			x: -6.0d
-			y: 15.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -417,7 +459,7 @@
 				}
 			]
 			title: "【机器与环境】四级真空覆盖板"
-			x: -2.0d
+			x: 2.0d
 			y: 12.0d
 		}
 		{
@@ -438,7 +480,7 @@
 				}
 			]
 			title: "【高阶多方块】镧系联萃精炼中枢（LuV）"
-			x: 2.0d
+			x: 6.0d
 			y: 12.0d
 		}
 		{
@@ -459,7 +501,7 @@
 				}
 			]
 			title: "【高阶多方块】澄渊研浮联合机（UHV）"
-			x: 10.0d
+			x: 14.0d
 			y: 12.0d
 		}
 		{
@@ -480,7 +522,7 @@
 				}
 			]
 			title: "【高阶多方块】奥术星图"
-			x: 18.0d
+			x: 22.0d
 			y: 12.0d
 		}
 		{
@@ -503,7 +545,7 @@
 			]
 			title: "【高阶多方块】压缩星阵"
 			x: 22.0d
-			y: 12.0d
+			y: 15.0d
 		}
 		{
 			dependencies: [
@@ -523,7 +565,7 @@
 				}
 			]
 			title: "【高阶多方块】超净水生成器（UXV）"
-			x: 14.0d
+			x: 18.0d
 			y: 12.0d
 		}
 		{
@@ -544,7 +586,7 @@
 				}
 			]
 			title: "【高阶多方块】生物数据模拟室（ZPM）"
-			x: 6.0d
+			x: 10.0d
 			y: 12.0d
 		}
 		{
@@ -566,7 +608,7 @@
 			]
 			title: "【太空电梯】星域勘采枢纽"
 			x: -2.0d
-			y: 15.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -587,7 +629,7 @@
 			]
 			title: "【太空电梯】巨型星域勘采枢纽"
 			x: 2.0d
-			y: 15.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -608,7 +650,7 @@
 			]
 			title: "【太空电梯】星穹铸造枢纽"
 			x: 6.0d
-			y: 15.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -629,7 +671,7 @@
 			]
 			title: "【太空电梯】巨型星穹铸造枢纽"
 			x: 10.0d
-			y: 15.0d
+			y: 18.0d
 		}
 		{
 			dependencies: [
@@ -649,7 +691,7 @@
 			]
 			title: "【太空电梯】星阵"
 			x: -2.0d
-			y: 18.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -670,7 +712,7 @@
 			]
 			title: "【太空电梯】线程修正仓"
 			x: 2.0d
-			y: 18.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -690,7 +732,7 @@
 			]
 			title: "能源"
 			x: -6.0d
-			y: 21.0d
+			y: 24.0d
 		}
 		{
 			dependencies: [
@@ -711,7 +753,7 @@
 			]
 			title: "【能源】闪电尖塔（IV）"
 			x: -2.0d
-			y: 21.0d
+			y: 24.0d
 		}
 		{
 			dependencies: [
@@ -766,6 +808,22 @@
 	]
 	title: "GTOOC 扩展"
 	images: [
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_lv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 11.40d
+		}
+		{
+			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_lv"
+			rotation: 0.0d
+			width: 0.8d
+			x: -2.65d
+			y: 14.40d
+		}
 		{
 			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_hv"
@@ -843,7 +901,7 @@
 			image: "gtocore:item/circuit/suprachronal_hv"
 			rotation: 0.0d
 			width: 0.8d
-			x: -2.65d
+			x: 1.35d
 			y: 11.40d
 		}
 		{
@@ -851,7 +909,7 @@
 			image: "gtocore:item/circuit/suprachronal_luv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 1.35d
+			x: 5.35d
 			y: 11.40d
 		}
 		{
@@ -859,15 +917,7 @@
 			image: "gtocore:item/circuit/suprachronal_uhv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 9.35d
-			y: 11.40d
-		}
-		{
-			height: 0.8d
-			image: "gtocore:item/circuit/suprachronal_max"
-			rotation: 0.0d
-			width: 0.8d
-			x: 17.35d
+			x: 13.35d
 			y: 11.40d
 		}
 		{
@@ -880,10 +930,18 @@
 		}
 		{
 			height: 0.8d
+			image: "gtocore:item/circuit/suprachronal_max"
+			rotation: 0.0d
+			width: 0.8d
+			x: 21.35d
+			y: 14.40d
+		}
+		{
+			height: 0.8d
 			image: "gtocore:item/circuit/suprachronal_uxv"
 			rotation: 0.0d
 			width: 0.8d
-			x: 13.35d
+			x: 17.35d
 			y: 11.40d
 		}
 		{
@@ -891,7 +949,7 @@
 			image: "gtocore:item/circuit/suprachronal_zpm"
 			rotation: 0.0d
 			width: 0.8d
-			x: 5.35d
+			x: 9.35d
 			y: 11.40d
 		}
 		{
@@ -900,7 +958,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 14.40d
+			y: 17.40d
 		}
 		{
 			height: 0.8d
@@ -908,7 +966,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: 1.35d
-			y: 14.40d
+			y: 17.40d
 		}
 		{
 			height: 0.8d
@@ -916,7 +974,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: 5.35d
-			y: 14.40d
+			y: 17.40d
 		}
 		{
 			height: 0.8d
@@ -924,7 +982,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: 9.35d
-			y: 14.40d
+			y: 17.40d
 		}
 		{
 			height: 0.8d
@@ -932,7 +990,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 17.40d
+			y: 20.40d
 		}
 		{
 			height: 0.8d
@@ -940,7 +998,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: 1.35d
-			y: 17.40d
+			y: 20.40d
 		}
 		{
 			height: 0.8d
@@ -948,7 +1006,7 @@
 			rotation: 0.0d
 			width: 0.8d
 			x: -2.65d
-			y: 20.40d
+			y: 23.40d
 		}
 		{
 			height: 0.8d

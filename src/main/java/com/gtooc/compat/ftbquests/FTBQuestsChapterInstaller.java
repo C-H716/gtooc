@@ -48,7 +48,7 @@ public final class FTBQuestsChapterInstaller {
             FTBQuestsChapterMigration.validate(bundledChapter);
             if (Files.exists(chapterFile)
                     && Files.readString(chapterFile, StandardCharsets.UTF_8)
-                    .contains("受控放电发电与能源供应。")) return true;
+                    .contains("按制造电压分列展示环境控制、武德之眼、矩阵超净间、稀土精炼、矿物浮选、宇宙模拟、超净水与生物数据模拟。")) return true;
 
             if (Files.exists(chapterFile)) {
                 bundledChapter = FTBQuestsChapterMigration.migrate(
