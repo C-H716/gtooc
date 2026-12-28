@@ -1,6 +1,6 @@
 # GTOOC
 
-GTOOC 是面向 GTO 0.6.0-dev33 的 Minecraft 1.20.1 Forge 扩展模组。
+GTOOC 是面向 GTO 0.6.0-dev38 的 Minecraft 1.20.1 Forge 扩展模组。
 
 ## 运行环境
 
@@ -9,14 +9,14 @@ GTOOC 是面向 GTO 0.6.0-dev33 的 Minecraft 1.20.1 Forge 扩展模组。
 | Minecraft | 1.20.1 |
 | Forge | 47.4.29 |
 | GuideME | 20.1.15（随 GTOOC 内嵌） |
-| GTOCore / GTOLib | 26.11.10 |
-| GTORenders | 26.10.5 |
-| GTCEu | 26.11.26 |
-| GTOUtils | 26.11.7 |
-| AE2 | 15.2611.17 |
+| GTOCore / GTOLib | 26.12.11 |
+| GTORenders | 26.12.1 |
+| GTCEu | 26.12.10 |
+| GTOUtils | 26.12.2 |
+| AE2 | 15.2612.10 |
 | LDLib | 1.0.52.a |
 
-表中 GTO 组件版本对应 dev33 本机实例。除 Forge 与 Minecraft 外，`mods.toml` 声明的必需模组为 GuideME、GTOCore、GTOLib、GTCEu、AE2 和 LDLib。GuideME 20.1.15 已随 GTOOC 内嵌，无需单独安装；Curios 5.14.1 与 Jade 11.13.3 及以上为可选依赖。安装 Curios 后绑定闪存可装备在饰品栏中。
+表中 GTO 组件版本对应 dev38 本机实例。除 Forge 与 Minecraft 外，`mods.toml` 声明的必需模组为 GuideME、GTOCore、GTOLib、GTCEu、AE2 和 LDLib。GuideME 20.1.15 已随 GTOOC 内嵌，无需单独安装；Curios 5.14.1 与 Jade 11.13.3 及以上为可选依赖。安装 Curios 后绑定闪存可装备在饰品栏中。
 
 ## 添加内容
 
@@ -103,17 +103,17 @@ GTOOC 配置界面可从 Forge 模组列表打开，提供以下设置：
 
 ## 安装
 
-将 `gtooc-<版本>.jar` 放入使用上述环境的 Forge `mods` 目录，并确保整合包中的必需模组版本符合表格。GTOOC 是针对 GTO 0.6.0-dev33 构建的扩展，不应与其他 GTO 版本混用。
+将 `gtooc-<版本>.jar` 放入使用上述环境的 Forge `mods` 目录，并确保整合包中的必需模组版本符合表格。GTOOC 是针对 GTO 0.6.0-dev38 构建的扩展，不应与其他 GTO 版本混用。
 
 ## 构建
 
-构建使用 Java 21、Gradle Wrapper 和 `libs/` 中的 dev33 映射模组 JAR。GuideME 由 Modrinth Maven 提供，并以 Jar-in-Jar 形式内嵌于最终 JAR。也可通过 `gtoDev33ModsDirectory` 指定其他包含 dev33 JAR 的目录：
+构建使用 Java 21、Gradle Wrapper 和 `libs/` 中的 dev38 映射模组 JAR。GuideME 由 Modrinth Maven 提供，并以 Jar-in-Jar 形式内嵌于最终 JAR。也可通过 `gtoDev38ModsDirectory` 指定其他包含 dev38 JAR 的目录：
 
 ```powershell
-.\gradlew.bat build "-PgtoDev33ModsDirectory=libs"
+.\gradlew.bat build "-PgtoDev38ModsDirectory=libs"
 ```
 
-GitHub Actions 构建与发布使用仓库 `libs/` 目录中的 dev33 编译依赖，并从 Modrinth Maven 解析 GuideME。
+GitHub Actions 构建与发布使用仓库 `libs/` 目录中的 dev38 编译依赖，并从 Modrinth Maven 解析 GuideME。
 
 ## 作者与版权
 

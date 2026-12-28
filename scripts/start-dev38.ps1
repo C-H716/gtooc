@@ -6,7 +6,7 @@ param (
 
 $ErrorActionPreference = 'Stop'
 $projectDirectory = Split-Path -Parent $PSScriptRoot
-$gameDirectory = Join-Path $projectDirectory 'run/dev33'
+$gameDirectory = Join-Path $projectDirectory 'run/dev38'
 $runtimeDirectory = Join-Path $gameDirectory '.runtime'
 $libraries = Join-Path $runtimeDirectory 'libraries'
 $natives = Join-Path $runtimeDirectory 'natives'
@@ -43,7 +43,7 @@ $tokens = @{
     natives_directory = $natives
     version_name = $forgeVersion
     launcher_name = 'GTOOC'
-    launcher_version = 'dev33'
+    launcher_version = 'dev38'
     classpath_separator = [IO.Path]::PathSeparator
     classpath = $classpath
 }
@@ -75,8 +75,8 @@ if (-not (Test-Path -LiteralPath $installedAddon -PathType Leaf) -or
 }
 
 $launchArguments = @(
-    '-Xms2G'
-    '-Xmx10G'
+    '-Xms1G'
+    '-Xmx8G'
     '-Dfile.encoding=UTF-8'
     $jvmArguments
     $forgeMetadata.mainClass
@@ -106,4 +106,4 @@ $startArguments = @{
     RedirectStandardError = (Join-Path $runtimeDirectory "client-$stamp.stderr.log")
 }
 $client = Start-Process @startArguments
-Write-Output "GTO dev33 已启动，进程 ID $($client.Id)"
+Write-Output "GTO dev38 已启动，进程 ID $($client.Id)"

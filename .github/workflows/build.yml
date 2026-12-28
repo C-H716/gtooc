@@ -52,7 +52,7 @@ jobs:
         if: hashFiles('gradlew') != ''
         run: chmod +x ./gradlew
 
-      - name: Validate pinned GTO dev33 compile dependencies
+      - name: Validate pinned GTO dev38 compile dependencies
         run: |
           set -euo pipefail
           mods_directory="${GITHUB_WORKSPACE}/libs"
@@ -63,26 +63,26 @@ jobs:
             moremorelang-1.0.5.jar
             modernui-forge-1.20.1-3.12.0.1-universal.jar
             patchouli-1.20.1-85-forge.jar
-            gtocore-forge-1.20.1-26.11.10.jar
-            gtceu-1.20.1-forge-1.20.1-26.11.26.jar
-            gtoutils-forge-1.20.1-26.11.7.jar
-            datasynclib-forge-1.20.1-26.11.2.jar
+            gtocore-forge-1.20.1-26.12.11.jar
+            gtceu-1.20.1-forge-1.20.1-26.12.10.jar
+            gtoutils-forge-1.20.1-26.12.2.jar
+            datasynclib-forge-1.20.1-26.11.4.jar
             ldlib-forge-1.20.1-1.0.52.a.jar
-            appliedenergistics2-forge-1.20.1-15.2611.17.jar
+            appliedenergistics2-forge-1.20.1-15.2612.10.jar
             curios-forge-5.14.1+1.20.1.jar
             fastrecipesearch-1.20.1-26.8.4-forge.jar
           )
           for file in "${required_files[@]}"; do
             if [[ ! -s "${mods_directory}/${file}" ]]; then
-              echo "::error::libs/ 缺少 dev33 编译依赖 ${file}。"
+              echo "::error::libs/ 缺少 dev38 编译依赖 ${file}。"
               exit 1
             fi
           done
 
-          echo "GTO_DEV33_MODS_DIRECTORY=${mods_directory}" >> "${GITHUB_ENV}"
+          echo "GTO_DEV38_MODS_DIRECTORY=${mods_directory}" >> "${GITHUB_ENV}"
 
       - name: Build with Gradle
-        run: ./gradlew --no-daemon -PgtoDev33ModsDirectory="${GTO_DEV33_MODS_DIRECTORY}" build
+        run: ./gradlew --no-daemon -PgtoDev38ModsDirectory="${GTO_DEV38_MODS_DIRECTORY}" build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

@@ -5,14 +5,14 @@ import java.nio.file.StandardCopyOption
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 
-def dev33RunDirectory = layout.projectDirectory.dir('run/dev33').asFile
+def dev38RunDirectory = layout.projectDirectory.dir('run/dev38').asFile
 
-// dev33 正式模组使用运行时混淆映射，Gradle 的 userdev 启动目标无法直接加载这些 JAR。
+// dev38 正式模组使用运行时混淆映射，Gradle 的 userdev 启动目标无法直接加载这些 JAR。
 tasks.named('runClient') {
     setDependsOn([tasks.named('reobfJar')])
     actions.clear()
     doLast {
-        def runtimeDirectory = new File(dev33RunDirectory, '.runtime')
+        def runtimeDirectory = new File(dev38RunDirectory, '.runtime')
         def librariesDirectory = new File(runtimeDirectory, 'libraries')
         def nativesDirectory = new File(runtimeDirectory, 'natives')
         def forgeVersion = project.minecraft_version + '-forge-' + project.forge_version
@@ -20,7 +20,7 @@ tasks.named('runClient') {
         def forgeMetadataFile = new File(runtimeDirectory, "versions/${forgeVersion}/${forgeVersion}.json")
         [baseMetadataFile, forgeMetadataFile].each { metadataFile ->
             if (!metadataFile.isFile()) {
-                throw new GradleException('GTO dev33 launch metadata is missing: ' + metadataFile)
+                throw new GradleException('GTO dev38 launch metadata is missing: ' + metadataFile)
             }
         }
 
@@ -76,7 +76,7 @@ tasks.named('runClient') {
             if (!artifactPath) return
             def artifact = new File(librariesDirectory, artifactPath)
             if (!artifact.isFile()) {
-                throw new GradleException('GTO dev33 launch library is missing: ' + artifact)
+                throw new GradleException('GTO dev38 launch library is missing: ' + artifact)
             }
             classpathEntries.add(artifact.absolutePath)
         }
@@ -86,7 +86,7 @@ tasks.named('runClient') {
                 natives_directory: nativesDirectory.absolutePath,
                 version_name: forgeVersion,
                 launcher_name: 'GTOOC',
-                launcher_version: 'dev33',
+                launcher_version: 'dev38',
                 classpath_separator: File.pathSeparator,
                 classpath: classpath
         ]
@@ -96,7 +96,7 @@ tasks.named('runClient') {
             while (matcher.find()) {
                 def tokenName = matcher.group(1)
                 if (!tokens.containsKey(tokenName)) {
-                    throw new GradleException('Unknown GTO dev33 launch argument token: ' + tokenName)
+                    throw new GradleException('Unknown GTO dev38 launch argument token: ' + tokenName)
                 }
                 matcher.appendReplacement(result, Matcher.quoteReplacement(tokens[tokenName].toString()))
             }
@@ -115,7 +115,7 @@ tasks.named('runClient') {
         ] + jvmArguments + [forgeMetadata.mainClass] + gameArguments + [
                 '--username', 'GTOOCDev',
                 '--version', forgeVersion,
-                '--gameDir', dev33RunDirectory.absolutePath,
+                '--gameDir', dev38RunDirectory.absolutePath,
                 '--assetsDir', assetsDirectory.absolutePath,
                 '--assetIndex', baseMetadata.assetIndex.id,
                 '--accessToken', '0',
@@ -127,13 +127,13 @@ tasks.named('runClient') {
         if (!addonJar.isFile()) {
             throw new GradleException('Reobfuscated GTOOC JAR is missing: ' + addonJar)
         }
-        def installedAddon = new File(dev33RunDirectory, 'mods/gtooc.jar')
+        def installedAddon = new File(dev38RunDirectory, 'mods/gtooc.jar')
         Files.copy(addonJar.toPath(), installedAddon.toPath(), StandardCopyOption.REPLACE_EXISTING)
         Files.createDirectories(nativesDirectory.toPath())
 
         def argumentDirectory = layout.buildDirectory.dir('tmp/runClient').get().asFile
         Files.createDirectories(argumentDirectory.toPath())
-        def argumentFile = new File(argumentDirectory, 'dev33.args')
+        def argumentFile = new File(argumentDirectory, 'dev38.args')
         def escapedArguments = launchArguments.collect { argument ->
             '"' + argument.toString().replace('\\', '\\\\').replace('"', '\\"') + '"'
         }
@@ -144,18 +144,18 @@ tasks.named('runClient') {
         def defaultJavaPath = javaHome
                 ? new File(javaHome, '.jdks/zulu25.30.17-ca-jdk25.0.1-win_x64/bin/java.exe').path
                 : 'java'
-        def javaPath = providers.gradleProperty('gtoDev33JavaPath').getOrElse(defaultJavaPath)
+        def javaPath = providers.gradleProperty('gtoDev38JavaPath').getOrElse(defaultJavaPath)
         def javaExecutable = file(javaPath)
         if (!javaExecutable.isFile()) {
-            throw new GradleException('GTO dev33 Java executable is missing: ' + javaExecutable +
-                    '. Set -PgtoDev33JavaPath to the Java 25 executable path.')
+            throw new GradleException('GTO dev38 Java executable is missing: ' + javaExecutable +
+                    '. Set -PgtoDev38JavaPath to the Java 25 executable path.')
         }
 
-        logger.lifecycle('Starting GTO dev33 through Gradle runClient: ' + dev33RunDirectory)
+        logger.lifecycle('Starting GTO dev38 through Gradle runClient: ' + dev38RunDirectory)
         exec {
             executable javaExecutable.absolutePath
             args '@' + argumentFile.absolutePath
-            workingDir dev33RunDirectory
+            workingDir dev38RunDirectory
             standardInput = System.in
             standardOutput = System.out
             errorOutput = System.err

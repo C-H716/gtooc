@@ -31,13 +31,13 @@ dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
-def dev33RunDirectory = layout.projectDirectory.dir('run/dev33').asFile
+def dev38RunDirectory = layout.projectDirectory.dir('run/dev38').asFile
 def mixinRefmap = layout.buildDirectory.file('generated/mixin/gtooc.refmap.json')
 def mixinMappings = layout.buildDirectory.file('generated/mixin-mappings/namedToIntermediate.srg')
 sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/mixin'))
 
-// GTO dev33 编译依赖单独维护。
-apply from: 'gradle/dev33-compile-dependencies.gradle'
+// GTO dev38 编译依赖单独维护。
+apply from: 'gradle/dev38-compile-dependencies.gradle'
 
 sourceSets {
     ae2Mixin {
@@ -69,7 +69,7 @@ legacyForge {
     runs {
         client {
             client()
-            gameDirectory.set(dev33RunDirectory)
+            gameDirectory.set(dev38RunDirectory)
         }
     }
     mods {
@@ -78,7 +78,7 @@ legacyForge {
 }
 
 // 开发客户端启动配置单独维护，以保持主构建脚本聚焦于插件、依赖和资源处理。
-apply from: 'gradle/dev33-run-client.gradle'
+apply from: 'gradle/dev38-run-client.gradle'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
