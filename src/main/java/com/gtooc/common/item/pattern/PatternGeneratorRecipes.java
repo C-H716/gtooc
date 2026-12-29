@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.content.ContentList;
 import com.gregtechceu.gtceu.api.recipe.content.KeyIngredient;
+import com.gregtechceu.gtceu.api.recipe.extension.RecipeExtension;
 import com.gregtechceu.gtceu.api.transfer.key.Keys;
 import com.gregtechceu.gtceu.common.item.IntCircuitBehaviour;
 import com.hepdd.gtmthings.common.item.VirtualProviderData;
@@ -118,9 +119,12 @@ final class PatternGeneratorRecipes {
         var encodedInputs = new ArrayList<GenericStack>();
         var encodedOutputs = new ArrayList<GenericStack>();
         int circuit = appendItems(recipe.itemInputs, inputs, encodedInputs, true);
-        for (var extension : recipe.recipeExtensions) {
+        for (RecipeExtension<?> extension : recipe.recipeExtensions) {
             // GTOLib 将催化剂存放在独立的配方扩展中，原生样板编码也将其作为输入。
-            if ("catalyst".equals(extension.name) && recipe.data.getData(extension) instanceof ContentList catalysts) {
+            if (!"catalyst".equals(extension.name)) continue;
+            // recipeExtensions 为原始类型数组，通配类型使 getData 的泛型参数可推断，避免未检查调用与转换。
+            Object data = recipe.data.getData(extension);
+            if (data instanceof ContentList catalysts) {
                 appendItems(catalysts, inputs, encodedInputs, true);
             }
         }
