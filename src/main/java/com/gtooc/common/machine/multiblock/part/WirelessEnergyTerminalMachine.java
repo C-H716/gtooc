@@ -9,8 +9,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.WorkableTieredIOPartMac
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gto.datasynclib.annotations.SaveToDisk;
-import com.gtolib.\u3164\u08f2\u08e3\u08fc;
-import com.gtolib.\u3164\u08f2\u08f4\u08fd;
+import com.gtolib.\u3164\u08ee\u08f9\u08fb;
+import com.gtolib.\u3164\u08e3\u08e7\u08f1;
 import com.hepdd.gtmthings.api.capability.IBindable;
 import com.suried.gtoutils.schedule.Task;
 import net.minecraft.core.BlockPos;
@@ -36,15 +36,15 @@ public final class WirelessEnergyTerminalMachine extends WorkableTieredIOPartMac
     private static final int OUTPUT_FLUSH_INTERVAL = 20;
 
     @SaveToDisk
-    private final \u3164\u08f2\u08e3\u08fc energyContainer;
+    private final \u3164\u08ee\u08f9\u08fb energyContainer;
     private Task outputSubscription;
 
     public WirelessEnergyTerminalMachine(MetaMachineBlockEntity holder, IO io) {
         super(holder, GTValues.MAX, io);
         // dev33 原生无线能源容器的两个工厂分别登记能源输出和输入能力。
         energyContainer = io == IO.OUT
-                ? \u3164\u08f2\u08e3\u08fc.\u3164\u08f5\u08e5\u08e6(this, CAPACITY, VOLTAGE, AMPERAGE)
-                : \u3164\u08f2\u08e3\u08fc.\u3164\u08ec\u08fe\u08fa(this, CAPACITY, VOLTAGE, AMPERAGE);
+                ? \u3164\u08ee\u08f9\u08fb.\u3164\u08f6\u08fd\u08f0(this, CAPACITY, VOLTAGE, AMPERAGE)
+                : \u3164\u08ee\u08f9\u08fb.\u3164\u08f0\u08fb\u08fe(this, CAPACITY, VOLTAGE, AMPERAGE);
     }
 
     @Override
@@ -91,7 +91,7 @@ public final class WirelessEnergyTerminalMachine extends WorkableTieredIOPartMac
     private void scheduleOutput() {
         // 原生容器按缓冲阈值唤醒端口。周期检查使低于阈值的发电量也能提交电网。
         if (getOwnerUUID() != null && isWorkingEnabled() && energyContainer.getEnergyStored() > 0) {
-            energyContainer.\u3164\u08f5\u08e5\u08e6().\u3164\u08f3\u08e5\u08f1();
+            energyContainer.\u3164\u08f6\u08fd\u08f0().\u3164\u08fb\u08e8\u08ed();
         }
     }
 
@@ -101,7 +101,7 @@ public final class WirelessEnergyTerminalMachine extends WorkableTieredIOPartMac
         if (energyContainer == null || isRemote()) return;
         onChanged();
         // 更新原生端口的账户与配方控制器的订阅，使绑定变更在当前结构生效。
-        energyContainer.\u3164\u08f5\u08e5\u08e6().\u3164\u08f3\u08e5\u08f1();
+        energyContainer.\u3164\u08f6\u08fd\u08f0().\u3164\u08fb\u08e8\u08ed();
         for (var controller : getControllers()) {
             if (controller instanceof IRecipeLogicMachine machine) {
                 machine.getRecipeLogic().updateTickSubscription();
@@ -115,7 +115,7 @@ public final class WirelessEnergyTerminalMachine extends WorkableTieredIOPartMac
         if (!player.getItemInHand(hand).is(GTItems.TOOL_DATA_STICK.asItem())) {
             return InteractionResult.PASS;
         }
-        return isRemote() || \u3164\u08f2\u08f4\u08fd.\u3164\u08f5\u08e5\u08e6(this, player, true)
+        return isRemote() || \u3164\u08e3\u08e7\u08f1.\u3164\u08f6\u08fd\u08f0(this, player, true)
                 ? InteractionResult.sidedSuccess(isRemote()) : InteractionResult.FAIL;
     }
 
@@ -123,7 +123,7 @@ public final class WirelessEnergyTerminalMachine extends WorkableTieredIOPartMac
     public boolean onLeftClick(Player player, Level level, InteractionHand hand, BlockPos pos, Direction side) {
         if (!player.getItemInHand(hand).is(GTItems.TOOL_DATA_STICK.asItem())) return false;
         if (!isRemote()) {
-            \u3164\u08f2\u08f4\u08fd.\u3164\u08f5\u08e5\u08e6(this, player, false);
+            \u3164\u08e3\u08e7\u08f1.\u3164\u08f6\u08fd\u08f0(this, player, false);
         }
         return true;
     }

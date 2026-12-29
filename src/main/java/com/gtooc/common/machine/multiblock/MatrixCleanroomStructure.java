@@ -10,16 +10,16 @@ import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.capability.ICleanroomReceiver;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.PortKey;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Size;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Slot;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureIssue;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructurePortKey;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.composition.StructureSize;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.composition.StructureSlot;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.assembly.StructureIssue;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
 import com.gregtechceu.gtceu.api.pattern.MultiblockState;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
-import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.machine.electric.HullMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DiodePartMachine;
@@ -68,16 +68,16 @@ final class MatrixCleanroomStructure {
             PartAbility.DUAL_INPUT, PartAbility.DUAL_OUTPUT, PartAbility.MAINTENANCE, PartAbility.PASSTHROUGH_HATCH
     };
 
-    private static final TraceabilityPredicate INTERIOR = interior(state -> true);
-    private static final TraceabilityPredicate INTERIOR_CENTER = interior(state -> {
+    private static final StructureCellPredicate INTERIOR = interior(state -> true);
+    private static final StructureCellPredicate INTERIOR_CENTER = interior(state -> {
         BlockPos controller = state.controllerPos;
         if (state.getPos().getY() > controller.getY() - 3) return true;
         return !isFloorInterior(state, edge(state, controller, -1, 0), edge(state, controller, 1, 0),
                 edge(state, controller, 0, -1), edge(state, controller, 0, 1), state.getPos().getY());
     });
 
-    private static TraceabilityPredicate interior(Predicate<MultiblockState> predicate) {
-        return new TraceabilityPredicate(predicate, null, null) {
+    private static StructureCellPredicate interior(Predicate<MultiblockState> predicate) {
+        return new StructureCellPredicate(predicate, null, null) {
             @Override
             public boolean testOnly() {
                 return true;
@@ -97,17 +97,17 @@ final class MatrixCleanroomStructure {
 
     private MatrixCleanroomStructure() {}
 
-    static Structure create(MultiblockMachineDefinition definition) {
-        var shell = new TraceabilityPredicate(MatrixCleanroomStructure::isShell,
+    static StructureDefinition create(MultiblockMachineDefinition definition) {
+        var shell = new StructureCellPredicate(MatrixCleanroomStructure::isShell,
                 () -> BlockInfo.fromBlockState(GTBlocks.PLASTCRETE.getDefaultState()),
                 () -> new Block[] {GTBlocks.PLASTCRETE.get(), GTBlocks.CLEANROOM_GLASS.get()});
-        var wall = new TraceabilityPredicate(state -> isShell(state) || isDoor(state.getBlockState()),
+        var wall = new StructureCellPredicate(state -> isShell(state) || isDoor(state.getBlockState()),
                 () -> BlockInfo.fromBlockState(GTBlocks.PLASTCRETE.getDefaultState()),
                 () -> new Block[] {GTBlocks.PLASTCRETE.get(), GTBlocks.CLEANROOM_GLASS.get()});
-        var floorCenter = new TraceabilityPredicate(state -> isShell(state) && validateShell(state),
+        var floorCenter = new StructureCellPredicate(state -> isShell(state) && validateShell(state),
                 () -> BlockInfo.fromBlockState(GTBlocks.PLASTCRETE.getDefaultState()),
                 () -> new Block[] {GTBlocks.PLASTCRETE.get()});
-        var symbols = Symbols.create()
+        var symbols = StructureConstraints.create()
                 .where('C', Predicates.controller(definition))
                 .where('F', Predicates.cleanroomFilters())
                 .where('E', shell)
@@ -115,14 +115,14 @@ final class MatrixCleanroomStructure {
                 .where('K', floorCenter)
                 .where('I', INTERIOR_CENTER)
                 .where(' ', INTERIOR);
-        var ceiling = Piece.sized(size -> Piece.start(LEFT, FRONT, DOWN)
-                .aisle(layer(size, 'E', 'F', 'C', false)).portAfter(PortKey.OUT).build());
-        var ring = Piece.sized(size -> Piece.start(LEFT, FRONT, DOWN)
+        var ceiling = StructureShape.sized(size -> StructureShape.start(LEFT, FRONT, DOWN)
+                .aisle(layer(size, 'E', 'F', 'C', false)).portAfter(StructurePortKey.OUT).build());
+        var ring = StructureShape.sized(size -> StructureShape.start(LEFT, FRONT, DOWN)
                 .aisle(layer(size, 'W', ' ', 'I', true))
-                .portBefore(PortKey.IN).portAfter(PortKey.OUT).build());
-        var floor = Piece.sized(size -> Piece.start(LEFT, FRONT, DOWN)
-                .aisle(layer(size, 'E', 'E', 'K', false)).portBefore(PortKey.IN).build());
-        return Structure.root(ceiling).symbols(symbols)
+                .portBefore(StructurePortKey.IN).portAfter(StructurePortKey.OUT).build());
+        var floor = StructureShape.sized(size -> StructureShape.start(LEFT, FRONT, DOWN)
+                .aisle(layer(size, 'E', 'E', 'K', false)).portBefore(StructurePortKey.IN).build());
+        return StructureDefinition.root(ceiling).constraints(symbols)
                 .measure(m -> m.param(LEFT_DIST).toward(LEFT).until('E').range(1, MAX_RADIUS).preset(2))
                 .measure(m -> m.param(RIGHT_DIST).toward(RIGHT).until('E').range(1, MAX_RADIUS).preset(2))
                 .measure(m -> m.param(FRONT_DIST).toward(FRONT).until('E').range(1, MAX_RADIUS).preset(2))
@@ -131,12 +131,12 @@ final class MatrixCleanroomStructure {
                         Math.abs(size.get(FRONT_DIST) - size.get(BACK_DIST)) <= 1)
                 .centered(WIDTH, LEFT_DIST, RIGHT_DIST, 1, 3, 63)
                 .centered(DEPTH, FRONT_DIST, BACK_DIST, 1, 3, 63)
-                .atPort(PortKey.OUT, Slot.chain(ring, PortKey.IN, PortKey.OUT, PortKey.IN)
-                        .count(RINGS, 2, 62).backtrack().atPort(PortKey.OUT, Slot.one(floor, PortKey.IN)))
+                .atPort(StructurePortKey.OUT, StructureSlot.chain(ring, StructurePortKey.IN, StructurePortKey.OUT, StructurePortKey.IN)
+                        .count(RINGS, 2, 62).backtrack().atPort(StructurePortKey.OUT, StructureSlot.one(floor, StructurePortKey.IN)))
                 .build();
     }
 
-    private static String[] layer(Size size, char edge, char inner, char center, boolean corners) {
+    private static String[] layer(StructureSize size, char edge, char inner, char center, boolean corners) {
         int width = size.get(LEFT_DIST) + size.get(RIGHT_DIST) + 1;
         int depth = size.get(FRONT_DIST) + size.get(BACK_DIST) + 1;
         int centerColumn = size.get(RIGHT_DIST);

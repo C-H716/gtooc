@@ -7,10 +7,10 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IWorkableMultiController;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
-import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.handler.IRecipeHandlerHolder;
@@ -85,7 +85,7 @@ public final class LanthanideRefiningHub {
         return recipe;
     }
 
-    private static Structure structure(MultiblockMachineDefinition definition) {
+    private static StructureDefinition structure(MultiblockMachineDefinition definition) {
         Block casing = GTBlocks.COMPUTER_CASING.get();
         var ports = blocks(casing)
                 .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
@@ -94,8 +94,8 @@ public final class LanthanideRefiningHub {
                 .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1));
-        return Structure.root(readBlueprint())
-                .symbols(Symbols.create()
+        return StructureDefinition.root(readBlueprint())
+                .constraints(StructureConstraints.create()
                         .where(' ', any())
                         .where('C', controller(definition))
                         .where('X', ports)
@@ -110,7 +110,7 @@ public final class LanthanideRefiningHub {
                 .build();
     }
 
-    private static TraceabilityPredicate litLamp(DyeColor color) {
+    private static StructureCellPredicate litLamp(DyeColor color) {
         LampBlock lamp = GTBlocks.LAMPS.get(color).get();
         var preview = lamp.defaultBlockState()
                 .setValue(LampBlock.BLOOM, false)
@@ -125,12 +125,12 @@ public final class LanthanideRefiningHub {
         }, () -> new Block[]{lamp});
     }
 
-    private static Piece readBlueprint() {
+    private static StructureShape readBlueprint() {
         InputStream resource = LanthanideRefiningHub.class.getResourceAsStream(BLUEPRINT);
         if (resource == null) {
             throw new IllegalStateException("Missing multiblock blueprint " + BLUEPRINT);
         }
-        var builder = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT);
+        var builder = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT);
         try (resource; var reader = new BufferedReader(
                 new InputStreamReader(new GZIPInputStream(resource), StandardCharsets.US_ASCII))) {
             if (!(WIDTH + " " + HEIGHT + " " + DEPTH).equals(reader.readLine())) {

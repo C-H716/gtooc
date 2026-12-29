@@ -7,11 +7,11 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.handler.IO;
 import com.gregtechceu.gtceu.api.recipe.handler.RecipeHandlerUnit;
 import com.gregtechceu.gtceu.utils.GTUtil;
-import com.gtocore.\u3164\u08e4\u08eb\u08ef;
-import com.gtocore.\u3164\u08fc\u08e8\u08f8;
+import com.gtocore.\u3164\u08f0\u08f8\u08fb;
+import com.gtocore.\u3164\u08fe\u08ec\u08e8;
 import com.gtocore.common.data.GTORecipeDataKeys;
 import com.gto.datasynclib.annotations.SaveToDisk;
-import com.gtolib.\u3164\u08e3\u08e6\u08f7;
+import com.gtolib.\u3164\u08f4\u08f1\u08ed;
 import com.gtolib.api.machine.feature.multiblock.ICrossRecipeElectricMachine;
 import net.minecraft.network.chat.Component;
 
@@ -21,9 +21,9 @@ import java.util.List;
  * 复用 dev33 的电梯模块控制器。巨型控制器仅转发构造参数，
  * 普通与巨型模块的挂载范围由各自注册的协议约束。
  */
-final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICrossRecipeElectricMachine {
+final class SpaceElevatorModule extends \u3164\u08fe\u08ec\u08e8 implements ICrossRecipeElectricMachine {
     @SaveToDisk
-    private final \u3164\u08e3\u08e6\u08f7 crossRecipeTrait;
+    private final \u3164\u08f4\u08f1\u08ed crossRecipeTrait;
 
     private final ReaperRecipeSupport reaperRecipes;
     private final int baseThreads;
@@ -31,14 +31,14 @@ final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICro
 
     SpaceElevatorModule(MetaMachineBlockEntity holder, boolean reaper, int baseThreads) {
         super(holder, true, machine -> ((SpaceElevatorModule) machine).elevatorParallelLimit());
-        crossRecipeTrait = new \u3164\u08e3\u08e6\u08f7(this, false, false,
+        crossRecipeTrait = new \u3164\u08f4\u08f1\u08ed(this, false, false,
                 machine -> ((SpaceElevatorModule) machine).baseParallel());
         reaperRecipes = reaper ? new ReaperRecipeSupport() : null;
         this.baseThreads = baseThreads;
     }
 
     @Override
-    public \u3164\u08e3\u08e6\u08f7 getCrossRecipeTrait() {
+    public \u3164\u08f4\u08f1\u08ed getCrossRecipeTrait() {
         return crossRecipeTrait;
     }
 
@@ -100,13 +100,13 @@ final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICro
     }
 
     private long elevatorParallelLimit() {
-        var elevator = \u3164\u08e7\u08f0\u08e7();
-        if (elevator == null || \u3164\u08f5\u08f0\u08ed() < 8) {
+        var elevator = getController();
+        if (elevator == null || \u3164\u08f7\u08e6\u08fd() < 8) {
             return 0;
         }
         int powerTier = elevator.getCasingTier(GTORecipeDataKeys.POWER_MODULE_TIER);
         if (powerTier < 1) return 0;
-        int factor = elevator instanceof \u3164\u08fc\u08e8\u08f8 ? 12 : 8;
+        int factor = elevator instanceof \u3164\u08f0\u08f8\u08fb ? 12 : 8;
         long parallel = 1;
         for (int tier = 1; tier < powerTier; tier++) {
             parallel = RecipeScaleBudget.saturatedMultiply(parallel, factor);
@@ -153,9 +153,9 @@ final class SpaceElevatorModule extends \u3164\u08e4\u08eb\u08ef implements ICro
     public GTRecipe getRealRecipe(RecipeHandlerUnit unit, GTRecipe recipe) {
         GTRecipe modified = reaperRecipes == null ? baseRecipe(unit, recipe) : reaperRecipes.prepare(this, unit, recipe);
         if (modified != null) {
-            // GTOLib 26.11.10 使用这两个字段扣减本轮线程与并行预算。
-            crossRecipeTrait.\u3164\u08f4\u08ea\u08ef = 1;
-            crossRecipeTrait.\u3164\u08e6\u08e8\u08fb = modified.parallels;
+            // GTOLib 26.12.11 使用这两个字段扣减本轮线程与并行预算。
+            crossRecipeTrait.\u3164\u08fa\u08ed\u08f4 = 1;
+            crossRecipeTrait.\u3164\u08fe\u08ed\u08fc = modified.parallels;
         }
         return modified;
     }

@@ -8,17 +8,17 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.content.Chance;
 import com.gregtechceu.gtceu.common.data.GTItems;
-import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gtocore.common.data.GTOMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import com.gtocore.\u3164\u08ed\u08fc\u08fb;
+import com.gtocore.\u3164\u08ec\u08ef\u08fb;
 import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.data.machines.MultiBlockD;
-import com.gtolib.\u3164\u08fe\u08eb\u08e8;
+import com.gtolib.\u3164\u08e6\u08fa\u08ee;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.machine.multiblock.BiologicalSimulationLaboratory;
@@ -71,10 +71,10 @@ public final class BiologicalSimulationRecipes {
     private BiologicalSimulationRecipes() {}
 
     static void registerType() {
-        var recipeType = (\u3164\u08fe\u08eb\u08e8) GTOOCRecipeTypes.register(GtoocMod.id("biological_simulation"), 3, 7, 2, 0);
+        var recipeType = (\u3164\u08e6\u08fa\u08ee) GTOOCRecipeTypes.register(GtoocMod.id("biological_simulation"), 3, 7, 2, 0);
         // 维度数据在原生索引中按维度编码，查询物品与配方原料必须采用同一套转换。
-        recipeType.\u3164\u08f5\u08e5\u08e6(\u3164\u08ed\u08fc\u08fb.\u3164\u08f5\u08f0\u08ed);
-        recipeType.\u3164\u08ec\u08fe\u08fa(\u3164\u08ed\u08fc\u08fb.\u3164\u08e7\u08f0\u08e7);
+        recipeType.\u3164\u08f6\u08fd\u08f0(\u3164\u08ec\u08ef\u08fb.\u3164\u08f7\u08e6\u08fd);
+        recipeType.\u3164\u08f0\u08fb\u08fe(\u3164\u08ec\u08ef\u08fb.\u3164\u08f4\u08ee\u08f4);
         type = recipeType.setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
                 .setSound(GTSoundEntries.ARC)
                 .addDataInfo((recipe, info) -> {
@@ -129,8 +129,8 @@ public final class BiologicalSimulationRecipes {
         GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id("equipment/" + BiologicalSimulationLaboratory.ID),
                 GTRecipeTypes.ASSEMBLER_RECIPES)
                 .inputItems(MultiBlockD.SLAUGHTERHOUSE, 32)
-                .inputItems(GTMachines.WORLD_ACCELERATOR[GTValues.IV], 8)
-                .inputItems(GTMachines.WORLD_ACCELERATOR[GTValues.LuV], 8)
+                .inputItems(GTOMachines.WORLD_ACCELERATOR[GTValues.IV], 8)
+                .inputItems(GTOMachines.WORLD_ACCELERATOR[GTValues.LuV], 8)
                 .inputItems(CustomTags.UV_CIRCUITS, 8)
                 .inputItems(GTItems.FIELD_GENERATOR_ZPM, 4)
                 .inputItems(GTItems.EMITTER_ZPM, 4)
@@ -195,7 +195,7 @@ public final class BiologicalSimulationRecipes {
     }
 
     private static ItemStack dimensionData(ResourceKey<Level> dimension, int count) {
-        return GTOItems.DIMENSION_DATA.get().\u3164\u08f5\u08f0\u08ed(dimension).copyWithCount(count);
+        return GTOItems.DIMENSION_DATA.get().\u3164\u08f7\u08e6\u08fd(dimension).copyWithCount(count);
     }
 
     private static Mob mob(String id, Item egg, int tier, Drop... drops) {

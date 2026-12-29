@@ -1,8 +1,8 @@
 package com.gtooc.common.machine.multiblock.part;
 
-import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureIssue;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.assembly.StructureIssue;
 import com.gregtechceu.gtceu.api.pattern.MultiblockState;
-import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate;
 import com.gregtechceu.gtceu.api.pattern.predicates.SimplePredicate;
 import com.gto.datasynclib.datastream.DataComponentKey;
 import com.gtocore.common.data.GTORecipeDataKeys;
@@ -20,7 +20,7 @@ public final class AdaptiveIntegralFrameworkPredicate {
 
     private AdaptiveIntegralFrameworkPredicate() {}
 
-    public static TraceabilityPredicate extend(TraceabilityPredicate original) {
+    public static StructureCellPredicate extend(StructureCellPredicate original) {
         if (original.common.size() != 1 || !original.limited.isEmpty()) {
             throw new IllegalStateException("Unexpected GTOCore integral framework predicate");
         }

@@ -5,14 +5,14 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.tooltip.Tips;
 import com.gregtechceu.gtceu.client.renderer.machine.OverlayTieredActiveMachineRenderer;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.machines.MultiBlockD;
 import com.gtocore.common.data.machines.MultiBlockH;
-import com.gtolib.\u3164\u08ea\u08ee\u08f1;
+import com.gtolib.\u3164\u08ea\u08ed\u08f0;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.AdaptiveHatchKind;
 import net.minecraft.network.chat.Component;
@@ -62,10 +62,10 @@ public final class SpaceElevatorMachines {
 
     private static MultiblockMachineDefinition registerModule(
             GTRegistrate registrate, String id, String name, MultiblockMachineDefinition original,
-            Function<MultiblockMachineDefinition, Structure> structure, boolean giant, boolean reaper,
+            Function<MultiblockMachineDefinition, StructureDefinition> structure, boolean giant, boolean reaper,
             int baseThreads) {
         var builder = registrate.multiblock(id, holder -> new SpaceElevatorModule(holder, reaper, baseThreads))
-                .definition(\u3164\u08ea\u08ee\u08f1::\u3164\u08f5\u08e5\u08e6)
+                .definition(\u3164\u08ea\u08ed\u08f0::\u3164\u08f6\u08fd\u08f0)
                 .langValue(name)
                 .nonYAxisRotation()
                 .recipeTypes(original.getRecipeTypes())

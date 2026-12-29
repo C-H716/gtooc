@@ -130,8 +130,8 @@ function wrapIntegralFrameworkPredicate(method) {
             // 结构谓词在返回前经过适配层，以读取自适配整体框架的终端等级。
             method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
                 'com/gtooc/common/machine/multiblock/part/AdaptiveIntegralFrameworkPredicate', 'extend',
-                '(Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;)'
-                    + 'Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;',
+                '(Lcom/gregtechceu/gtceu/api/machine/multiblockpro/constraint/StructureCellPredicate;)'
+                    + 'Lcom/gregtechceu/gtceu/api/machine/multiblockpro/constraint/StructureCellPredicate;',
                 ASMAPI.MethodType.STATIC));
             count++;
         }
@@ -140,73 +140,6 @@ function wrapIntegralFrameworkPredicate(method) {
         throw new Error('gtooc: expected one return in GTOPredicates.integralFramework(), found ' + count);
     }
     ASMAPI.log('INFO', 'gtooc: installed adaptive integral framework structure predicate');
-    return method;
-}
-
-function augmentLampSupplyCounts(method) {
-    var nodes = method.instructions.toArray();
-    var count = 0;
-    for (var i = 0; i < nodes.length; i++) {
-        if (nodes[i].getOpcode() !== Opcodes.RETURN) {
-            continue;
-        }
-        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 0));
-        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 1));
-        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 2));
-        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
-            'com/gtooc/common/machine/multiblockpro/LampSupplySupport', 'countConfiguredLamps',
-            '(Lcom/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply;'
-                + 'Lit/unimi/dsi/fastutil/objects/Reference2LongOpenHashMap;Ljava/lang/Iterable;)V',
-            ASMAPI.MethodType.STATIC));
-        count++;
-    }
-    if (count !== 1) {
-        throw new Error('gtooc: expected one return in PlayerSupply.countNetwork, found ' + count);
-    }
-    ASMAPI.log('INFO', 'gtooc: installed configured lamp counting for AE player supply');
-    return method;
-}
-
-function completeLampSupplyTake(method) {
-    var nodes = method.instructions.toArray();
-    var count = 0;
-    for (var i = 0; i < nodes.length; i++) {
-        if (nodes[i].getOpcode() !== Opcodes.ARETURN) {
-            continue;
-        }
-        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 0));
-        method.instructions.insertBefore(nodes[i], new VarInsnNode(Opcodes.ALOAD, 1));
-        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
-            'com/gtooc/common/machine/multiblockpro/LampSupplySupport', 'completeTake',
-            '(Lnet/minecraft/world/item/ItemStack;'
-                + 'Lcom/gregtechceu/gtceu/api/machine/multiblockpro/PlayerSupply;'
-                + 'Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/ItemStack;',
-            ASMAPI.MethodType.STATIC));
-        count++;
-    }
-    if (count !== 1) {
-        throw new Error('gtooc: expected one return in PlayerSupply.take, found ' + count);
-    }
-    ASMAPI.log('INFO', 'gtooc: installed configured lamp extraction for AE player supply');
-    return method;
-}
-
-function scaleResearchStationRecipes(method) {
-    var nodes = method.instructions.toArray();
-    var count = 0;
-    for (var i = 0; i < nodes.length; i++) {
-        if (nodes[i].getOpcode() !== Opcodes.RETURN) {
-            continue;
-        }
-        method.instructions.insertBefore(nodes[i], ASMAPI.buildMethodCall(
-            'com/gtooc/common/recipe/RecipeDurationRules', 'scaleAllResearchStationRecipes', '()V',
-            ASMAPI.MethodType.STATIC));
-        count++;
-    }
-    if (count === 0) {
-        throw new Error('gtooc: expected a return in Data.commonInit()V for research station scaling');
-    }
-    ASMAPI.log('INFO', 'gtooc: installed research station duration scaling');
     return method;
 }
 
@@ -238,15 +171,6 @@ var COREMOD = {
         },
         'transformer': registerRecipes
     },
-    'scale_research_station_recipes': {
-        'target': {
-            'type': 'METHOD',
-            'class': 'com.gtocore.data.Data',
-            'methodName': 'commonInit',
-            'methodDesc': '()V'
-        },
-        'transformer': scaleResearchStationRecipes
-    },
     'apply_adaptive_maintenance_gravity': {
         'target': {
             'type': 'METHOD',
@@ -270,28 +194,9 @@ var COREMOD = {
             'type': 'METHOD',
             'class': 'com.gtocore.api.pattern.GTOPredicates',
             'methodName': 'integralFramework',
-            'methodDesc': '()Lcom/gregtechceu/gtceu/api/pattern/TraceabilityPredicate;'
+            'methodDesc': '()Lcom/gregtechceu/gtceu/api/machine/multiblockpro/constraint/StructureCellPredicate;'
         },
         'transformer': wrapIntegralFrameworkPredicate
-    },
-    'count_configured_lamp_supply': {
-        'target': {
-            'type': 'METHOD',
-            'class': 'com.gregtechceu.gtceu.api.machine.multiblockpro.PlayerSupply',
-            'methodName': 'countNetwork',
-            'methodDesc': '(Lit/unimi/dsi/fastutil/objects/Reference2LongOpenHashMap;'
-                + 'Ljava/lang/Iterable;)V'
-        },
-        'transformer': augmentLampSupplyCounts
-    },
-    'complete_configured_lamp_take': {
-        'target': {
-            'type': 'METHOD',
-            'class': 'com.gregtechceu.gtceu.api.machine.multiblockpro.PlayerSupply',
-            'methodName': 'take',
-            'methodDesc': '(Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/ItemStack;'
-        },
-        'transformer': completeLampSupplyTake
     }
 };
 

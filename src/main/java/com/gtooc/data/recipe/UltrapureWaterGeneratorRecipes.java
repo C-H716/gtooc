@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtocore.common.data.machines.MultiBlockB;
+import com.gtocore.data.techtree.BaseNodes;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.machine.multiblock.UltrapureWaterGeneratorMachine;
@@ -83,8 +84,8 @@ public final class UltrapureWaterGeneratorRecipes {
 
     private static void registerController() {
         var finalUnit = MultiBlockB.ABSOLUTE_BARYONIC_PERFECTION_PURIFICATION_UNIT;
-        GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id("equipment/" + UltrapureWaterGeneratorMachine.ID),
-                GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+        var builder = GTOOCRecipeTypes.builder(GTRecipeTypes.ASSEMBLY_LINE_RECIPES,
+                GtoocMod.id("equipment/" + UltrapureWaterGeneratorMachine.ID))
                 .inputItems(MultiBlockB.CLARIFIER_PURIFICATION_UNIT)
                 .inputItems(MultiBlockB.OZONATION_PURIFICATION_UNIT)
                 .inputItems(MultiBlockB.FLOCCULATION_PURIFICATION_UNIT)
@@ -101,10 +102,7 @@ public final class UltrapureWaterGeneratorRecipes {
                 .inputFluids(GTOMaterials.StableBaryonicMatter, 8_000)
                 .inputFluids(GTMaterials.SolderingAlloy, 2_304)
                 .outputItems(GTOOCMachines.ultrapureWaterGeneratorDefinition())
-                .researchStation(research -> research.researchStack(finalUnit.asStack())
-                        .dataStack(new ItemStack(GTItems.TOOL_DATA_MODULE.get()))
-                        .researchId("gtooc_ultrapure_water_generator")
-                        .EUt(GTValues.VA[GTValues.UIV]).CWUt(32_768, 4_194_304))
-                .tier(GTValues.UXV).EUt(GTValues.VA[GTValues.UXV]).duration(7_200));
+                .tier(GTValues.UXV).EUt(GTValues.VA[GTValues.UXV]).duration(7_200);
+        GTOOCRecipeTypes.save(GTOOCRecipeTypes.researchNode(builder, BaseNodes.SupracausalTech));
     }
 }

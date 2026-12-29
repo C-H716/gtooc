@@ -12,6 +12,8 @@ import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.api.data.tag.GTOTagPrefix;
+import com.gtocore.api.research.techtree.TechNode;
+import com.gtocore.data.techtree.SpaceNodes;
 import com.gtooc.GtoocMod;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -25,7 +27,8 @@ public final class SpaceElevatorRecipes {
     private SpaceElevatorRecipes() {}
 
     public static void register() {
-        GTOOCRecipeTypes.save(assembly("astral_foundry_nexus", GTValues.OpV, 9600, 32_768, "assembler_module", 4096)
+        GTOOCRecipeTypes.save(assembly("astral_foundry_nexus", GTValues.OpV, 9600, 32_768,
+                SpaceNodes.SpaceElevator)
                 .inputItems(gto("space_elevator"), 8)
                 .inputItems(gto("assembler_module"), 16)
                 .inputItems(CustomTags.OpV_CIRCUITS, 16)
@@ -47,7 +50,8 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.Echoite, 2048)
                 .inputFluids(GTMaterials.Lubricant, 5760));
 
-        GTOOCRecipeTypes.save(assembly("stellar_prospecting_nexus", GTValues.UIV, 3600, 20_480, "resource_collection_module", 1024)
+        GTOOCRecipeTypes.save(assembly("stellar_prospecting_nexus", GTValues.UIV, 3600, 20_480,
+                SpaceNodes.SpaceElevator)
                 .inputItems(gto("space_elevator"), 8)
                 .inputItems(gto("resource_collection_module"), 32)
                 .inputItems(gto("advanced_infinite_driller"), 16)
@@ -120,7 +124,7 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.CosmicComputingMixture, 16_384)
                 .inputFluids(GTOMaterials.Eternity, 4096));
 
-        GTOOCRecipeTypes.save(supraAssembly("astral_array", GTValues.MAX, 12_000, gto("eye_of_harmony"), 16_384)
+        GTOOCRecipeTypes.save(supraAssembly("astral_array", GTValues.MAX, 12_000)
                 .inputItems(gto("eye_of_harmony"), 128)
                 .inputItems(GTOItems.STABILIZED_WORMHOLE_GENERATOR, 128)
                 .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 64)
@@ -135,8 +139,7 @@ public final class SpaceElevatorRecipes {
                 .inputFluids(GTOMaterials.TemporalFluid, 32_768)
                 .inputFluids(GTOMaterials.Eternity, 16_384));
 
-        GTOOCRecipeTypes.save(supraAssembly("thread_modifier_hatch", GTValues.MAX, 12_000,
-                item(GtoocMod.id("astral_array")), 16_384)
+        GTOOCRecipeTypes.save(supraAssembly("thread_modifier_hatch", GTValues.MAX, 12_000)
                 .inputItems(GTOItems.SUPRACAUSAL_MAINFRAME, 4096)
                 .inputItems(GTOItems.SUPRACHRONAL_MAINFRAME_COMPLEX, 4)
                 .inputItems(GTOItems.MAX_FIELD_GENERATOR, 4096)
@@ -154,32 +157,26 @@ public final class SpaceElevatorRecipes {
     }
 
     private static GTRecipeBuilder upgrade(String result, String module, String nativeModule, int tier, int solder) {
-        GTRecipeBuilder recipe = assembly(result, tier, 7200, solder, nativeModule, 4096)
+        GTRecipeBuilder recipe = assembly(result, tier, 7200, solder, SpaceNodes.SpaceElevator5)
                 .inputItems(item(GtoocMod.id(module)))
                 .inputItems(gto(nativeModule));
         return recipe;
     }
 
-    private static GTRecipeBuilder assembly(String result, int tier, int duration, int solder,
-                                            String researchItem, int cwu) {
-        return new GTRecipeBuilder(GtoocMod.id(result), GTRecipeTypes.ASSEMBLY_LINE_RECIPES)
+    private static GTRecipeBuilder assembly(String result, int tier, int duration, int solder, TechNode researchNode) {
+        return GTOOCRecipeTypes.researchNode(GTOOCRecipeTypes.builder(GTRecipeTypes.ASSEMBLY_LINE_RECIPES,
+                GtoocMod.id(result)), researchNode)
                 .EUt(GTValues.VA[tier]).duration(duration).tier(tier)
                 .inputFluids(GTOMaterials.SuperMutatedLivingSolder, solder)
-                .outputItems(item(GtoocMod.id(result)))
-                .researchStation(research -> research.researchStack(new ItemStack(gto(researchItem)))
-                        .researchId(GtoocMod.MOD_ID + "_" + result)
-                        .EUt(GTValues.VA[tier]).CWUt(cwu));
+                .outputItems(item(GtoocMod.id(result)));
     }
 
-    private static GTRecipeBuilder supraAssembly(String result, int tier, int duration,
-                                                 Item researchItem, int cwu) {
-        return new GTRecipeBuilder(GtoocMod.id(result), GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES)
+    private static GTRecipeBuilder supraAssembly(String result, int tier, int duration) {
+        return GTOOCRecipeTypes.researchNode(GTOOCRecipeTypes.builder(
+                        GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES, GtoocMod.id(result)),
+                        SpaceNodes.SpaceElevator5)
                 .EUt(GTValues.VA[tier]).duration(duration).tier(tier)
-                .outputItems(item(GtoocMod.id(result)))
-                .researchStation(research -> research.researchStack(new ItemStack(researchItem))
-                        .dataStack(new ItemStack(GTItems.TOOL_DATA_MODULE.get()))
-                        .researchId(GtoocMod.MOD_ID + "_" + result)
-                        .EUt(GTValues.VA[tier]).CWUt(cwu));
+                .outputItems(item(GtoocMod.id(result)));
     }
 
     private static Item gto(String path) {

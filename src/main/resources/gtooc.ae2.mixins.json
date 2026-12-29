@@ -6,7 +6,6 @@
   "mixins": [
     "GenericStackInvMixin",
     "InterfaceLogicMixin",
-    "NetworkStorageMixin",
     "StorageTargetResolverMixin"
   ]
 }

@@ -12,6 +12,7 @@ import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTOMaterials;
 import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.data.machines.MultiBlockD;
+import com.gtocore.data.techtree.BaseNodes;
 import com.gtooc.GtoocMod;
 import com.gtooc.common.data.GTOOCMachines;
 import com.gtooc.common.item.AstralArrayItem;
@@ -65,8 +66,8 @@ public final class ArcanicAstrographRecipes {
                 .outputItems(AstralArrayItem.COMPRESSED.get()));
 
         var eye = MultiBlockD.EYE_OF_HARMONY;
-        GTOOCRecipeTypes.save(new GTRecipeBuilder(GtoocMod.id(ArcanicAstrographMachine.ID),
-                GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES)
+        var arcanicBuilder = GTOOCRecipeTypes.builder(GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES,
+                GtoocMod.id(ArcanicAstrographMachine.ID))
                 .inputItems(eye.asStack(64))
                 .inputItems(TagPrefix.block, GTOMaterials.MagnetohydrodynamicallyConstrainedStarMatter, 64)
                 .inputItems(TagPrefix.block, GTOMaterials.Cosmic, 64)
@@ -88,13 +89,10 @@ public final class ArcanicAstrographRecipes {
                 .inputFluids(GTOMaterials.Chaos, 6_553_600)
                 .inputFluids(GTOMaterials.DimensionallyTranscendentResidue, Integer.MAX_VALUE)
                 .outputItems(GTOOCMachines.arcanicAstrographDefinition().asStack())
-                .researchStation(research -> research.researchStack(eye.asStack())
-                        .dataStack(new ItemStack(GTOItems.MICROCOSM.get()))
-                        .researchId("gtooc_arcanic_astrograph")
-                        .EUt(MAX_EUT).CWUt(131_072, 288_000))
                 .tier(GTValues.MAX)
                 .EUt(262_144L * MAX_EUT)
-                .duration(288_000));
+                .duration(288_000);
+        GTOOCRecipeTypes.save(GTOOCRecipeTypes.researchNode(arcanicBuilder, BaseNodes.CosmicTech));
     }
 
     private static GTRecipeBuilder compressedArrayRecipe(String route, GTRecipeType type, int batches) {

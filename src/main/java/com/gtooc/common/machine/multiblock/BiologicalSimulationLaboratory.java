@@ -9,14 +9,14 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.ParamKey;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.PortKey;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Slot;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureIssue;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
-import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.composition.StructureParameterKey;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructurePortKey;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.composition.StructureSlot;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.assembly.StructureIssue;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.ContentList;
@@ -37,8 +37,8 @@ import com.gregtechceu.gtceu.uiwidgets.multiblock.MultiblockPage;
 import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
 import com.gtocore.common.data.GTOBlocks;
-import com.gtolib.\u3164\u08ea\u08ee\u08f1;
-import com.gtolib.\u3164\u08f0\u08fd\u08fe;
+import com.gtolib.\u3164\u08ea\u08ed\u08f0;
+import com.gtolib.\u3164\u08f9\u08f3\u08f0;
 import com.gtooc.common.machine.multiblock.space.SpaceElevatorMachines;
 import com.gtooc.common.machine.multiblock.space.ThreadModifierPartMachine;
 import com.gtooc.data.recipe.BiologicalSimulationRecipes;
@@ -63,7 +63,7 @@ import static com.gregtechceu.gtceu.api.pattern.Predicates.controller;
 /**
  * 基础结构与证书升级参数参考 GTLAdditions，来源见 META-INF/NOTICE-GTOOC.txt。
  */
-public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08fe implements IMachineLife {
+public final class BiologicalSimulationLaboratory extends \u3164\u08f9\u08f3\u08f0 implements IMachineLife {
     public static final String ID = "biological_simulation_laboratory";
     private static final String TOOLTIP = "tooltip.gtooc." + ID + ".";
     private static final String STATUS = "gtooc.biological_simulation.";
@@ -71,7 +71,7 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
     private static final int CERTIFICATE_THREADS = 128;
     private static final int BASIC_FORM = 1;
     private static final int CERTIFICATE_FORM = 2;
-    private static final ParamKey STRUCTURE_FORM = ParamKey.of(STATUS + "structure_form", STATUS + "structure_form.desc");
+    private static final StructureParameterKey STRUCTURE_FORM = StructureParameterKey.of(STATUS + "structure_form", STATUS + "structure_form.desc");
 
     private volatile boolean certificateStructure;
 
@@ -138,7 +138,7 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
 
     public static MultiblockMachineDefinition register(GTRegistrate registrate) {
         return registrate.multiblock(ID, BiologicalSimulationLaboratory::new)
-                .definition(\u3164\u08ea\u08ee\u08f1::\u3164\u08f5\u08e5\u08e6)
+                .definition(\u3164\u08ea\u08ed\u08f0::\u3164\u08f6\u08fd\u08f0)
                 .langValue("Biological Simulation Laboratory")
                 .tier(GTValues.ZPM)
                 .allRotation()
@@ -159,15 +159,15 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
                 .register();
     }
 
-    private static Structure structure(MultiblockMachineDefinition definition) {
-        var base = readBlueprint(ID).port('I', PortKey.OUT, RelativeDirection.UP).build();
-        var basicShape = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
-                .aisle("-").port('-', PortKey.IN, RelativeDirection.DOWN).build();
+    private static StructureDefinition structure(MultiblockMachineDefinition definition) {
+        var base = readBlueprint(ID).port('I', StructurePortKey.OUT, RelativeDirection.UP).build();
+        var basicShape = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+                .aisle("-").port('-', StructurePortKey.IN, RelativeDirection.DOWN).build();
         var certificateShape = readBlueprint(ID + "_certificate")
-                .port('+', PortKey.IN, RelativeDirection.DOWN).build();
+                .port('+', StructurePortKey.IN, RelativeDirection.DOWN).build();
         var computerCasing = blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get());
-        return Structure.root(base)
-                .symbols(Symbols.create()
+        return StructureDefinition.root(base)
+                .constraints(StructureConstraints.create()
                         .where('~', controller(definition))
                         .where(' ', any())
                         .where('A', blocks(GTOBlocks.NAQUADAH_ALLOY_CASING.get())
@@ -187,15 +187,15 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
                         .where('L', blocks(GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get()))
                         .where('-', structureMode(false))
                         .where('+', structureMode(true)))
-                .atPort(PortKey.OUT, Slot.choice(
-                        Slot.one(basicShape, PortKey.IN),
-                        Slot.one(certificateShape, PortKey.IN)).count(STRUCTURE_FORM))
+                .atPort(StructurePortKey.OUT, StructureSlot.choice(
+                        StructureSlot.one(basicShape, StructurePortKey.IN),
+                        StructureSlot.one(certificateShape, StructurePortKey.IN)).count(STRUCTURE_FORM))
                 .build();
     }
 
-    private static TraceabilityPredicate structureMode(boolean withCertificate) {
+    private static StructureCellPredicate structureMode(boolean withCertificate) {
         // 模式判定使用主体中的未约束位置，不占用或替换任何实物方块。
-        return new TraceabilityPredicate(state -> {
+        return new StructureCellPredicate(state -> {
             if (!(state.controller instanceof BiologicalSimulationLaboratory laboratory)) return false;
             boolean installed = state.world.isClientSide ? laboratory.boost() == Boost.CERTIFICATE
                     : laboratory.certificateStructure;
@@ -211,8 +211,8 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
         };
     }
 
-    private static Piece.Builder readBlueprint(String id) {
-        var piece = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT);
+    private static StructureShape.Builder readBlueprint(String id) {
+        var piece = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT);
         var path = BLUEPRINT_DIRECTORY + id + ".json";
         var resource = Objects.requireNonNull(BiologicalSimulationLaboratory.class.getResourceAsStream(path),
                 "Missing multiblock blueprint " + path);
@@ -231,8 +231,8 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
     }
 
     @Override
-    protected void addPageContent(MultiblockPage page) {
-        super.addPageContent(page);
+    public void addScreenReadouts(MultiblockPage page) {
+        super.addScreenReadouts(page);
         var slot = ItemSlot.of(upgrade, 0);
         slot.setHoverTooltips(STATUS + "upgrade_slot");
         page.addSection(UIElement.centeredRow(ItemSlot.SIZE).layout(style -> style.columnGap(4))
@@ -323,7 +323,7 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
         long eut = Math.max(1, Math.round(recipe.eut * (boost.energyPercent / 100.0)));
         int duration = Math.max(1, (int) ((long) recipe.duration * boost.durationPercent / 100));
         long parallelLimit = certificate
-                ? Math.min(getCrossRecipeTrait().\u3164\u08ec\u08fe\u08fa,
+                ? Math.min(getCrossRecipeTrait().\u3164\u08fe\u08ed\u08fc,
                         (long) ((power * (double) (Integer.MAX_VALUE - 1) - batchEnergy) / (eut * (double) duration)))
                 : Math.min(boost.parallel, power / eut);
         if (parallelLimit < 1) return null;
@@ -345,7 +345,7 @@ public final class BiologicalSimulationLaboratory extends \u3164\u08f0\u08fd\u08
             getRecipeLogic().setIdleReasonSupplier(() -> Component.translatable(STATUS + "output_full"));
             return null;
         }
-        getCrossRecipeTrait().\u3164\u08e6\u08e8\u08fb = recipe.parallels;
+        getCrossRecipeTrait().\u3164\u08fe\u08ed\u08fc = recipe.parallels;
         return recipe;
     }
 

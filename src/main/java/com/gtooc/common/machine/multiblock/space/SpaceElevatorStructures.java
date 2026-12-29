@@ -2,9 +2,9 @@ package com.gtooc.common.machine.multiblock.space;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gtocore.api.pattern.GTOPredicates;
@@ -26,7 +26,7 @@ import static com.gregtechceu.gtceu.api.pattern.Predicates.heatingCoils;
 final class SpaceElevatorStructures {
     private SpaceElevatorStructures() {}
 
-    static Structure pattern(MultiblockMachineDefinition definition) {
+    static StructureDefinition pattern(MultiblockMachineDefinition definition) {
         Block casing = GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get();
         Block moduleBase = GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get();
         Block moduleConnector = GTOBlocks.MODULE_CONNECTOR.get();
@@ -38,10 +38,10 @@ final class SpaceElevatorStructures {
                 .or(autoAbilities(definition.getRecipeTypes(), false, true, true, true, true, true))
                 .or(energy).or(laser).or(power)
                 .or(abilities(SpaceElevatorMachines.THREAD_MODIFIER).setMaxGlobalLimited(1));
-        return Structure.root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
+        return StructureDefinition.root(StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
                 .aisle("a", "b", "b", "b", "b")
                 .aisle("a", "b", "b", "b", "b")
-                .aisle("c", "b", "b", "~", "b").build()).symbols(Symbols.create()
+                .aisle("c", "b", "b", "~", "b").build()).constraints(StructureConstraints.create()
                 .where('~', controller(definition))
                 .where('a', blocks(moduleBase))
                 .where('c', blocks(moduleConnector))
@@ -51,12 +51,12 @@ final class SpaceElevatorStructures {
                 .build();
     }
 
-    static Structure megaReaperPattern(MultiblockMachineDefinition definition) {
+    static StructureDefinition megaReaperPattern(MultiblockMachineDefinition definition) {
         var casingOrParts = blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
                 .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
                 .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
                 .or(abilities(SpaceElevatorMachines.THREAD_MODIFIER).setMaxGlobalLimited(1));
-        return Structure.root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP,
+        return StructureDefinition.root(StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP,
                         RelativeDirection.FRONT)
                 .aisle("ABBBA", "CCCCC", "CFFFC", "CFJFC", "CFFFC", "CCCCC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "EHJHE", "DGKGD", "CDDDC")
@@ -72,7 +72,7 @@ final class SpaceElevatorStructures {
                 .aisle("BBBBB", "CDDDC", "DG GD", "EHJHE", "DGKGD", "CDDDC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "EHJHE", "DGKGD", "CDDDC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "EHJHE", "DGKGD", "CDDDC")
-                .aisle("ABBBA", "CCICC", "CFFFC", "CFJFC", "CFFFC", "CCCCC").build()).symbols(Symbols.create()
+                .aisle("ABBBA", "CCICC", "CFFFC", "CFJFC", "CFFFC", "CCCCC").build()).constraints(StructureConstraints.create()
                 .where('A', blocks(GTOBlocks.MODULE_CONNECTOR.get()))
                 .where('B', blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get()))
                 .wherePart('C', casingOrParts)
@@ -88,12 +88,12 @@ final class SpaceElevatorStructures {
                 ).build();
     }
 
-    static Structure megaAstralConvergenceNexusPattern(MultiblockMachineDefinition definition) {
+    static StructureDefinition megaAstralConvergenceNexusPattern(MultiblockMachineDefinition definition) {
         var casingOrParts = blocks(GTOBlocks.SPACE_ELEVATOR_MECHANICAL_CASING.get())
                 .or(GTOPredicates.autoLaserAbilities(definition.getRecipeTypes()))
                 .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
                 .or(abilities(SpaceElevatorMachines.THREAD_MODIFIER).setMaxGlobalLimited(1));
-        return Structure.root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP,
+        return StructureDefinition.root(StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP,
                         RelativeDirection.FRONT)
                 .aisle("ABBBA", "CCCCC", "CFFFC", "CFFFC", "CFFFC", "CCCCC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "DHJHD", "DG GD", "CDDDC")
@@ -109,7 +109,7 @@ final class SpaceElevatorStructures {
                 .aisle("BBBBB", "CDDDC", "EG GE", "EHJHE", "EG GE", "CDDDC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "DHJHD", "DG GD", "CDDDC")
                 .aisle("BBBBB", "CDDDC", "DG GD", "DHJHD", "DG GD", "CDDDC")
-                .aisle("ABBBA", "CCICC", "CFFFC", "CFFFC", "CFFFC", "CCCCC").build()).symbols(Symbols.create()
+                .aisle("ABBBA", "CCICC", "CFFFC", "CFFFC", "CFFFC", "CCCCC").build()).constraints(StructureConstraints.create()
                 .where('A', blocks(GTOBlocks.MODULE_CONNECTOR.get()))
                 .where('B', blocks(GTOBlocks.SPACE_ELEVATOR_MODULE_BASE.get()))
                 .wherePart('C', casingOrParts)

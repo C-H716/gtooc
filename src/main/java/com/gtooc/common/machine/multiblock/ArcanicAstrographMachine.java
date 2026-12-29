@@ -8,8 +8,8 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IMachineModifyDrops;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
@@ -23,7 +23,7 @@ import com.gregtechceu.gtceu.uipro.window.WindowAnchor;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gto.datasynclib.annotations.SaveToDisk;
 import com.gto.datasynclib.annotations.SyncToClient;
-import com.gtocore.\u3164\u08f6\u08e4\u08e9;
+import com.gtocore.\u3164\u08fb\u08f6\u08fb;
 import com.gtocore.common.data.GTOBlocks;
 import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTORecipeDataKeys;
@@ -31,10 +31,10 @@ import com.gtocore.common.data.GTORecipeTypes;
 import com.gtocore.common.wireless.energy.GridReadouts;
 import com.gtocore.common.wireless.energy.WirelessIdle;
 import com.gtooc.client.renderer.machine.ArcanicAstrographRenderer;
-import com.gtolib.\u3164\u08f7\u08fc\u08e4;
-import com.gtolib.\u3164\u08fa\u08f7\u08ee;
-import com.gtolib.\u3164\u08fb\u08e7\u08fe;
-import com.gtolib.\u3164\u08fe\u08e6\u08f4;
+import com.gtolib.\u3164\u08fb\u08e9\u08ee;
+import com.gtolib.\u3164\u08fe\u08ee\u08fa;
+import com.gtolib.\u3164\u08e8\u08f0\u08fe;
+import com.gtolib.\u3164\u08ef\u08f8\u08fd;
 import com.gtooc.common.item.AstralArrayItem;
 import com.gtooc.data.recipe.ArcanicAstrographRecipes;
 import com.hepdd.gtmthings.utils.TeamUtil;
@@ -69,7 +69,7 @@ import static com.gtooc.common.item.AstralArrayItem.COMPRESSION_RATIO;
 /**
  * 奥术星图改编自 GTLAdditions，许可见 META-INF/NOTICE-GTOOC.txt。
  */
-public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe implements IMachineModifyDrops {
+public final class ArcanicAstrographMachine extends \u3164\u08e8\u08f0\u08fe implements IMachineModifyDrops {
     public static final String ID = "arcanic_astrograph";
     private static final String TEXT = "tooltip.gtooc." + ID + ".";
     private static final int BASE_PARALLEL = 2048;
@@ -104,7 +104,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     private int harmonyRuns;
 
     private final ConditionalSubscriptionHandler reserves;
-    private final \u3164\u08f7\u08fc\u08e4 wirelessPort;
+    private final \u3164\u08fb\u08e9\u08ee wirelessPort;
     private int overclockStage;
     @Nullable
     private GTRecipe renderedRecipe;
@@ -113,7 +113,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         super(holder);
         reserves = new ConditionalSubscriptionHandler(this, this::update, 20, this::isFormed);
         // 无线能源账户默认使用 GTCEu 在放置控制器时记录的所有者；已有星阵所有者数据优先保留。
-        wirelessPort = new \u3164\u08f7\u08fc\u08e4(\u3164\u08fe\u08e6\u08f4.HARMONY, new WirelessContext(), 0);
+        wirelessPort = new \u3164\u08fb\u08e9\u08ee(\u3164\u08ef\u08f8\u08fd.HARMONY, new WirelessContext(), 0);
     }
 
     public static MultiblockMachineDefinition register(GTRegistrate registrate) {
@@ -147,16 +147,16 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
                 .register();
     }
 
-    private static Structure structure(MultiblockMachineDefinition definition) {
+    private static StructureDefinition structure(MultiblockMachineDefinition definition) {
         var parts = blocks(GTBlocks.HIGH_POWER_CASING.get())
-                .or(abilities(PartAbility.IMPORT_ITEMS, \u3164\u08f6\u08e4\u08e9.IMPORT_ITEMS)
+                .or(abilities(PartAbility.IMPORT_ITEMS, \u3164\u08fb\u08f6\u08fb.IMPORT_ITEMS)
                         .setMaxGlobalLimited(1).setPreviewCount(1))
-                .or(abilities(PartAbility.EXPORT_ITEMS, \u3164\u08f6\u08e4\u08e9.EXPORT_ITEMS).setPreviewCount(1))
-                .or(abilities(PartAbility.IMPORT_FLUIDS, \u3164\u08f6\u08e4\u08e9.IMPORT_FLUIDS).setPreviewCount(1))
-                .or(abilities(PartAbility.EXPORT_FLUIDS, \u3164\u08f6\u08e4\u08e9.EXPORT_FLUIDS).setPreviewCount(1));
+                .or(abilities(PartAbility.EXPORT_ITEMS, \u3164\u08fb\u08f6\u08fb.EXPORT_ITEMS).setPreviewCount(1))
+                .or(abilities(PartAbility.IMPORT_FLUIDS, \u3164\u08fb\u08f6\u08fb.IMPORT_FLUIDS).setPreviewCount(1))
+                .or(abilities(PartAbility.EXPORT_FLUIDS, \u3164\u08fb\u08f6\u08fb.EXPORT_FLUIDS).setPreviewCount(1));
         // GTOLib 从 GTOCore 的 MBS 资源读取布局和方向；奥术星图独立定义外壳及仓位条件。
-        var piece = \u3164\u08fa\u08f7\u08ee.\u3164\u08f5\u08e5\u08e6("eye_of_harmony").build();
-        return Structure.root(piece).symbols(Symbols.create()
+        var piece = \u3164\u08fe\u08ee\u08fa.\u3164\u08f6\u08fd\u08f0("eye_of_harmony").build();
+        return StructureDefinition.root(piece).constraints(StructureConstraints.create()
                 .where('~', controller(definition))
                 .where(' ', any())
                 .where('A', blocks(GTOBlocks.CREATE_CASING.get()))
@@ -295,11 +295,11 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
 
     BigInteger getWirelessStored() {
         // 对应 GTOCore 26.11.10 API 的 EnergyPort.account().totalStorage()；dev33 运行时 JAR 混淆了相关成员名，编译调用须匹配其二进制名称。
-        return wirelessPort.\u3164\u08e6\u08e8\u08fb().\u3164\u08e5\u08f3\u08f0();
+        return wirelessPort.\u3164\u08fe\u08ed\u08fc().\u3164\u08e5\u08fc\u08e5();
     }
 
     Component getWirelessStorageReadout() {
-        return GridReadouts.storage(wirelessPort.\u3164\u08e6\u08e8\u08fb());
+        return GridReadouts.storage(wirelessPort.\u3164\u08fe\u08ed\u08fc());
     }
 
     @Override
@@ -326,7 +326,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
     public void onUnload() {
         reserves.unsubscribe();
         if (getLevel() instanceof ServerLevel) {
-            wirelessPort.\u3164\u08e5\u08f6\u08f2();
+            wirelessPort.\u3164\u08e5\u08fc\u08e5();
         }
         super.onUnload();
     }
@@ -394,8 +394,8 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         }
         int duration = compression ? recipe.duration : 4800 >> overclockStage;
         BigInteger cost = startupCost(compression);
-        var availability = wirelessPort.\u3164\u08f5\u08e5\u08e6(cost, 0, duration);
-        if (!availability.\u3164\u08f5\u08e5\u08e6()) {
+        var availability = wirelessPort.\u3164\u08f6\u08fd\u08f0(cost, 0, duration);
+        if (!availability.\u3164\u08f6\u08fd\u08f0()) {
             WirelessIdle.report(this, availability, wirelessPort, 0, cost.doubleValue());
             return null;
         }
@@ -420,7 +420,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             return false;
         }
         // 输入处理失败或抛出异常时撤销本次无线结算，储备与等级进度仅在成功后更新。
-        if (!wirelessPort.\u3164\u08ec\u08fe\u08fa(startupCost(compression), 0, recipe.duration).\u3164\u08f5\u08e5\u08e6()) {
+        if (!wirelessPort.\u3164\u08f0\u08fb\u08fe(startupCost(compression), 0, recipe.duration).\u3164\u08f6\u08fd\u08f0()) {
             return false;
         }
         boolean consumed = false;
@@ -428,7 +428,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             consumed = super.handleRecipeInput(unit, recipe);
         } finally {
             if (!consumed) {
-                wirelessPort.\u3164\u08ed\u08e9\u08f6();
+                wirelessPort.\u3164\u08e6\u08fe\u08ee();
             }
         }
         if (!consumed) {
@@ -619,7 +619,7 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
             lines.add(Component.translatable(TEXT + "owner_unbound").withStyle(ChatFormatting.RED));
         } else if (getLevel() instanceof ServerLevel level) {
             lines.add(Component.translatable(TEXT + "owner", TeamUtil.getName(level, owner)));
-            lines.add(GridReadouts.storage(wirelessPort.\u3164\u08e6\u08e8\u08fb()));
+            lines.add(GridReadouts.storage(wirelessPort.\u3164\u08fe\u08ed\u08fc()));
         }
         boolean compression = isCompressionModeSelected();
         if (compression) {
@@ -643,26 +643,26 @@ public final class ArcanicAstrographMachine extends \u3164\u08fb\u08e7\u08fe imp
         }
     }
 
-    private final class WirelessContext implements \u3164\u08f7\u08fc\u08e4.\u3164\u08f8\u08e9\u08fb {
+    private final class WirelessContext implements \u3164\u08fb\u08e9\u08ee.\u3164\u08ef\u08fc\u08fb {
         @Override
         @Nullable
-        public UUID \u3164\u08f5\u08e5\u08e6() {
+        public UUID \u3164\u08f6\u08fd\u08f0() {
             return wirelessOwner();
         }
 
         @Override
         @Nullable
-        public Level \u3164\u08ec\u08fe\u08fa() {
+        public Level \u3164\u08f0\u08fb\u08fe() {
             return getLevel();
         }
 
         @Override
-        public MetaMachine \u3164\u08ee\u08ed\u08fa() {
+        public MetaMachine \u3164\u08fe\u08ed\u08fc() {
             return ArcanicAstrographMachine.this;
         }
 
         @Override
-        public void \u3164\u08e6\u08e8\u08fb() {
+        public void \u3164\u08e9\u08e3\u08e4() {
             getRecipeLogic().updateTickSubscription();
         }
     }

@@ -40,7 +40,7 @@ public final class ThreadModifierPartMachine extends MultiblockPartMachine imple
     public static int getThreadBudget(WorkableMultiblockMachine machine) {
         if (!(machine instanceof ICrossRecipeMachine controller)) return 1;
         // GTOLib 26.11.10 的默认线程数由 CrossRecipeTrait 提供。
-        int nativeThreads = controller.getCrossRecipeTrait().\u3164\u08e6\u08e8\u08fb();
+        int nativeThreads = controller.getCrossRecipeTrait().\u3164\u08fe\u08ed\u08fc();
         if (!controller.isFormed()) return nativeThreads;
         var modifiers = controller.getParts(ThreadModifierPartMachine.class);
         if (modifiers.length == 0) return nativeThreads;

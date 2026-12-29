@@ -2,10 +2,10 @@ package com.gtooc.common.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
-import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureCellPredicate;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.common.block.LampBlock;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
@@ -39,13 +39,13 @@ final class UltrapureWaterGeneratorStructure {
 
     private UltrapureWaterGeneratorStructure() {}
 
-    static Structure create(MultiblockMachineDefinition definition) {
+    static StructureDefinition create(MultiblockMachineDefinition definition) {
         var casing = GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING.get();
         var ports = blocks(casing)
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1));
-        return Structure.root(readBlueprint())
-                .symbols(Symbols.create()
+        return StructureDefinition.root(readBlueprint())
+                .constraints(StructureConstraints.create()
                         .where('C', controller(definition))
                         .where('P', ports)
                         .where('S', blocks(casing))
@@ -76,7 +76,7 @@ final class UltrapureWaterGeneratorStructure {
                 .build();
     }
 
-    private static TraceabilityPredicate litLamp(DyeColor color) {
+    private static StructureCellPredicate litLamp(DyeColor color) {
         LampBlock lamp = GTBlocks.LAMPS.get(color).get();
         var litState = lamp.defaultBlockState()
                 .setValue(LampBlock.BLOOM, false)
@@ -90,14 +90,14 @@ final class UltrapureWaterGeneratorStructure {
                 () -> new BlockInfo(litState, false, previewStack.copy(), null), () -> new Block[]{lamp});
     }
 
-    private static TraceabilityPredicate waterSource() {
+    private static StructureCellPredicate waterSource() {
         return custom(state -> {
             var block = state.getBlockState();
             return block.is(Blocks.WATER) && block.getFluidState().isSource();
         }, () -> BlockInfo.fromBlock(Blocks.WATER), () -> new Block[]{Blocks.WATER});
     }
 
-    private static TraceabilityPredicate waterfall() {
+    private static StructureCellPredicate waterfall() {
         // 仅将入水格列为建造材料，落水段由原版流体更新填充。
         return custom(state -> {
             var block = state.getBlockState();
@@ -105,12 +105,12 @@ final class UltrapureWaterGeneratorStructure {
         }, () -> BlockInfo.EMPTY, () -> new Block[]{Blocks.AIR});
     }
 
-    private static Piece readBlueprint() {
+    private static StructureShape readBlueprint() {
         InputStream resource = UltrapureWaterGeneratorStructure.class.getResourceAsStream(BLUEPRINT);
         if (resource == null) {
             throw new IllegalStateException("Missing multiblock blueprint " + BLUEPRINT);
         }
-        var builder = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+        var builder = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         try (resource; var reader = new BufferedReader(
                 new InputStreamReader(new GZIPInputStream(resource), StandardCharsets.US_ASCII))) {
             if (!(WIDTH + " " + HEIGHT + " " + DEPTH).equals(reader.readLine())) {

@@ -6,9 +6,9 @@ package com.gtooc.common.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gtooc.common.data.GTOOCBlocks;
 import net.minecraft.core.BlockPos;
@@ -55,14 +55,14 @@ final class LightningSpireStructure {
 
     private LightningSpireStructure() {}
 
-    static Structure create(MultiblockMachineDefinition definition) {
+    static StructureDefinition create(MultiblockMachineDefinition definition) {
         var ports = blocks(GTOOCBlocks.teslaBase())
                 .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(2))
                 .or(ability(PartAbility.OUTPUT_ENERGY).setExactLimit(1).setPreviewCount(1));
-        return Structure.root(createTower())
-                .symbols(Symbols.create()
+        return StructureDefinition.root(createTower())
+                .constraints(StructureConstraints.create()
                         .where('~', controller(definition))
                         .where('A', blocks(GTOOCBlocks.teslaPrimary()))
                         .where('B', ports)
@@ -76,8 +76,8 @@ final class LightningSpireStructure {
         return controller.relative(front.getOpposite(), CONTROLLER_OFFSET).above(HEIGHT - CONTROLLER_HEIGHT);
     }
 
-    private static Piece createTower() {
-        var builder = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+    private static StructureShape createTower() {
+        var builder = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         for (int z = 0; z < WIDTH; z++) {
             String[] rows = new String[HEIGHT];
             for (int y = 0; y < HEIGHT; y++) {

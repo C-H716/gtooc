@@ -6,8 +6,8 @@ import appeng.api.stacks.GenericStack;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.transfer.key.KeyInventory;
-import com.gtocore.\u3164\u08ec\u08e4\u08e5;
-import com.gtocore.\u3164\u08fa\u08ef\u08e6;
+import com.gtocore.common.machine.multiblock.part.ae.MEPatternPartMachine;
+import com.gtocore.common.machine.multiblock.part.ae.MEPatternBufferPartMachineV2;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -28,20 +28,20 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 /** 使用 dev33 的样板终端库存通知，将 GTOCore 的混淆访问器集中在同一适配类。 */
 final class PatternBufferTransfer {
     private static final ResourceLocation WILDCARD = ResourceLocation.tryParse("gtocore:me_wildcard_pattern_buffer");
-    private static final Field PROXIES = ObfuscationReflectionHelper.findField(\u3164\u08fa\u08ef\u08e6.class, "proxies");
+    private static final Field PROXIES = ObfuscationReflectionHelper.findField(MEPatternBufferPartMachineV2.class, "proxies");
     private static final Method HAS_INCOMPLETE_PATTERN = ObfuscationReflectionHelper.findMethod(
-            \u3164\u08ec\u08e4\u08e5.class, "\u3164\u08f8\u08f2\u08fd", int.class);
+            MEPatternPartMachine.class, "hasIncompleteEditorPattern", int.class);
 
-    private final \u3164\u08fa\u08ef\u08e6 buffer;
+    private final MEPatternBufferPartMachineV2 buffer;
     private final InternalInventory patterns;
 
-    private PatternBufferTransfer(\u3164\u08fa\u08ef\u08e6 buffer) {
+    private PatternBufferTransfer(MEPatternBufferPartMachineV2 buffer) {
         this.buffer = buffer;
         this.patterns = buffer.getTerminalPatternInventory();
     }
 
     static PatternBufferTransfer find(Level level, BlockPos pos) {
-        if (MetaMachine.getMachine(level, pos) instanceof \u3164\u08fa\u08ef\u08e6 buffer
+        if (MetaMachine.getMachine(level, pos) instanceof MEPatternBufferPartMachineV2 buffer
                 && !WILDCARD.equals(buffer.getDefinition().getId())) {
             return new PatternBufferTransfer(buffer);
         }
@@ -52,7 +52,7 @@ final class PatternBufferTransfer {
         if (hasProxies()) return "linked";
         if (!isIdle()) return "busy";
         if (hasUnfinishedPattern()) return "unfinished";
-        var slots = buffer.\u3164\u08fe\u08fd\u08e9();
+        var slots = buffer.getInternalInventory();
         var savedPatterns = new ListTag();
         for (int i = 0; i < patterns.size(); i++) {
             ItemStack pattern = patterns.getStackInSlot(i);
@@ -65,14 +65,14 @@ final class PatternBufferTransfer {
             var saved = new CompoundTag();
             saved.putInt("slot", i);
             saved.put("pattern", pattern.save(new CompoundTag()));
-            saved.putBoolean("enabled", slot.e_());
+            saved.putBoolean("enabled", slot.isRecipeProcessingEnabled());
             saved.put("stock", stock);
             savedPatterns.add(saved);
         }
         var shared = saveStock(sharedStock());
         if (savedPatterns.isEmpty() && shared.isEmpty()) return "empty_source";
 
-        String name = buffer.\u3164\u08fd\u08e5\u08fd();
+        String name = buffer.getCustomName();
         var payload = new CompoundTag();
         payload.put("patterns", savedPatterns);
         payload.put("shared", shared);
@@ -138,7 +138,7 @@ final class PatternBufferTransfer {
         for (var entry : placed) {
             patterns.setItemDirect(entry.slot(), entry.pattern());
         }
-        var slots = buffer.\u3164\u08fe\u08fd\u08e9();
+        var slots = buffer.getInternalInventory();
         if (placed.stream().anyMatch(entry -> !entry.stock().isEmpty() && slots[entry.slot()].isLock())) {
             for (var entry : placed) patterns.setItemDirect(entry.slot(), ItemStack.EMPTY);
             return "incompatible";
@@ -157,7 +157,7 @@ final class PatternBufferTransfer {
         for (var controller : buffer.getControllers()) {
             if (controller instanceof IRecipeLogicMachine machine && !machine.getRecipeLogic().isIdle()) return false;
         }
-        for (var slot : buffer.\u3164\u08fe\u08fd\u08e9()) {
+        for (var slot : buffer.getInternalInventory()) {
             if (!slot.itemInventory.isEmpty() || !slot.fluidInventory.isEmpty()) return false;
         }
         return true;
@@ -193,13 +193,13 @@ final class PatternBufferTransfer {
     }
 
     private void setSlotEnabled(int slot, boolean enabled) {
-        \u3164\u08ec\u08e4\u08e5<?> base = buffer;
-        base.\u3164\u08f5\u08f0\u08ed(slot, enabled);
+        MEPatternPartMachine<?> base = buffer;
+        base.setPatternSlotActive(slot, enabled);
     }
 
     private void setName(String name) {
-        \u3164\u08ec\u08e4\u08e5<?> base = buffer;
-        base.\u3164\u08f5\u08f0\u08ed(name);
+        MEPatternPartMachine<?> base = buffer;
+        base.setCustomName(name);
     }
 
     private Map<String, KeyInventory<?>> sharedStock() {
@@ -208,7 +208,7 @@ final class PatternBufferTransfer {
     }
 
     private Map<String, KeyInventory<?>> slotStock(int index) {
-        var slot = buffer.\u3164\u08fe\u08fd\u08e9()[index];
+        var slot = buffer.getInternalInventory()[index];
         return Map.of("items", slot.shareInventory.storage, "fluids", slot.shareTank.storage,
                 "circuit", slot.circuitInventory.storage);
     }

@@ -6,9 +6,9 @@ package com.gtooc.common.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Piece;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Structure;
-import com.gregtechceu.gtceu.api.machine.multiblockpro.Symbols;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.shape.StructureShape;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.StructureDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblockpro.constraint.StructureConstraints;
 import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import net.minecraft.tags.BlockTags;
@@ -62,14 +62,14 @@ final class EyeOfWoodStructure {
 
     private EyeOfWoodStructure() {}
 
-    static Structure create(MultiblockMachineDefinition definition) {
+    static StructureDefinition create(MultiblockMachineDefinition definition) {
         var ports = blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
                 .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1));
-        return Structure.root(createEye())
-                .symbols(Symbols.create()
+        return StructureDefinition.root(createEye())
+                .constraints(StructureConstraints.create()
                         .where('~', controller(definition))
                         .where('A', ports)
                         .where('B', blocks(Blocks.LAPIS_BLOCK))
@@ -81,8 +81,8 @@ final class EyeOfWoodStructure {
                 .build();
     }
 
-    private static Piece createEye() {
-        var builder = Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+    private static StructureShape createEye() {
+        var builder = StructureShape.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         for (int z = 0; z < SIZE; z++) {
             String[] rows = new String[SIZE];
             for (int y = 0; y < SIZE; y++) {

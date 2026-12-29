@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gtocore.common.data.GTOItems;
 import com.gtocore.common.data.GTOMaterials;
+import com.gtocore.data.techtree.BaseNodes;
 import com.gtooc.common.data.GTOOCMachines;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -23,11 +24,11 @@ public final class SuperParallelHatchRecipes {
     public static void register() {
         var hatch = GTOOCMachines.superParallelHatchDefinition();
         int tier = GTValues.UIV;
-        var recipe = new GTRecipeBuilder(hatch.getId(), GTRecipeTypes.ASSEMBLY_LINE_RECIPES);
+        var recipe = GTOOCRecipeTypes.builder(GTRecipeTypes.ASSEMBLY_LINE_RECIPES, hatch.getId());
         for (int hatchTier = GTValues.IV; hatchTier <= GTValues.MAX; hatchTier++) {
             recipe.inputItems(new ItemStack(parallelHatch(hatchTier), 64));
         }
-        GTOOCRecipeTypes.save(recipe
+        GTOOCRecipeTypes.save(GTOOCRecipeTypes.researchNode(recipe
                 .inputItems(GTOItems.INFINITY_SINGULARITY, 64)
                 .inputItems(GTOItems.CHAOTIC_ENERGY_CORE, 16)
                 .inputItems(GTOItems.CREATE_ULTIMATE_BATTERY, 16)
@@ -39,11 +40,8 @@ public final class SuperParallelHatchRecipes {
                 .inputFluids(GTOMaterials.WhiteDwarfMatter, 65_536_000)
                 .inputFluids(GTOMaterials.BlackDwarfMatter, 65_536_000)
                 .outputItems(hatch.asStack())
-                .tier(tier).EUt(GTValues.VA[tier]).duration(5120)
-                .researchStation(research -> research.researchStack(new ItemStack(parallelHatch(GTValues.MAX)))
-                        .dataStack(new ItemStack(GTItems.TOOL_DATA_MODULE.get()))
-                        .researchId("gtooc_super_parallel_hatch")
-                        .EUt(GTValues.VA[GTValues.MAX]).CWUt(67_108_864, Integer.MAX_VALUE)));
+                .tier(tier).EUt(GTValues.VA[tier]).duration(5120),
+                BaseNodes.SuprachronalCircuits));
     }
 
     private static Item parallelHatch(int tier) {
